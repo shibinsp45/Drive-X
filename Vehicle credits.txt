@@ -1,0 +1,12 @@
+Drive X • Vehicle credits
+Models embedded as supplied. Runtime changes include scaling, wheel animation, paint, plates and Porsche RS-style bodywork. Model adaptations retain the respective licenses below.
+
+2022 Porsche 911 GT3 (992)
+Ddiaz Design (https://sketchfab.com/ddiaz-design)
+https://sketchfab.com/3d-models/2022-porsche-911-gt3-992-ba01afbaf32846e598db315be3507db3
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+2018 BMW M5
+Ddiaz Design (https://sketchfab.com/ddiaz-design)
+https://sketchfab.com/3d-models/2018-bmw-m5-785e6ad50fae4df5a4abb6a39fcc6fcc
+CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
