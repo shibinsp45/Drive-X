@@ -1,5 +1,5 @@
 Drive X • Vehicle credits
-Models embedded as supplied. Runtime changes include scaling, wheel animation, paint, plates and Porsche RS-style bodywork. Model adaptations retain the respective licenses below.
+Models embedded as supplied. Runtime changes include scaling, placement, materials, custom plates, working dials, screens and mirrors, and a black and grey M5 interior with a redrawn badge. Model adaptations retain the respective licenses below.
 
 2022 Porsche 911 GT3 (992)
 Ddiaz Design (https://sketchfab.com/ddiaz-design)

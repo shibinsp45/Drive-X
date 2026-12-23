@@ -3,3 +3,12 @@ outputs/
 node_modules/
 .DS_Store
 Thumbs.db
+/original/
+/shots/
+/drive-x/
+/site/
+/src/bake/*.f32
+/src/bake/*.pgm
+/src/bake/*.jpg
+/.claude/
+/.gstack/

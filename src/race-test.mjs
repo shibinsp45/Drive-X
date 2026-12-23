@@ -1,0 +1,38 @@
+// node src/race-test.mjs <html> : an autopilot drives whole races (sped up) and checks the results every time.
+// PART=free   every road, difficulty and mode from the Race page     PART=career   all twelve levels in order: goals, stars, unlocking, perks     SKILL=0.8 drives slower
+import path from 'node:path'; import os from 'node:os'; import {pathToFileURL} from 'node:url'; import {createRequire} from 'node:module';
+const {chromium} = createRequire(path.join(os.homedir(), '.claude/skills/gstack/package.json'))('playwright');
+const b = await chromium.launch({headless: true, channel: 'chromium', args: ['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']});
+setTimeout(async () => { console.log('TIME LIMIT reached, closing'); await b.close().catch(() => {}); process.exit(2); }, (+process.env.LIMIT || 58) * 1000).unref();
+const pg = await b.newPage({viewport: {width: 960, height: 540}}), errs = []; pg.on('pageerror', e => errs.push(e.message));
+await pg.addInitScript(() => { try { localStorage.driveXPilot = 'Soul'; localStorage.driveXSave = JSON.stringify({film: Date.now()}); } catch {} });
+await pg.goto(pathToFileURL(path.resolve(process.argv[2])).href, {waitUntil: 'commit'}); await pg.waitForFunction('typeof ready!=="undefined"&&ready', null, {timeout: 40000});
+await pg.evaluate(skill => { bootDone = true; for (const e of document.querySelectorAll('#entry,#trailer')) { e.hidden = true; e.style.display = 'none'; }
+  $('shop').inert = false;
+  window.autopilot = (opt = {}) => { let n = 0, live = null, most = 0, used = 0, draft = 0;
+    while (state === 1 && n++ < 90000) { const look = 6 + v * .55, bend = angle(s + look) - angle(s), curve = Math.max(...[.4, .9, 1.5, 2.2, 3].map(q => Math.abs(angle(s + v * q + 6) - angle(s + v * q)) / 6)), top = Math.sqrt(9.5 * mods.grip / Math.max(curve, .0015)) * (opt.skill || skill), want = bend - yaw - w * .06 + (opt.wobble ? Math.sin(t * 1.7) * .05 : 0);
+      K = {}; if (v > top + 1) K.KeyS = 1; else if (v < top) K.KeyW = 1; if (want > .02) K.KeyD = 1; else if (want < -.02) K.KeyA = 1; if (mods.nitro && v > 15 && v < top - 6) K.ShiftLeft = 1;
+      tick(.008); used += +nitroOn; draft = Math.max(draft, drafting); most = Math.max(most, v * 3.6); if (!live && s > L * lapCount * .5 && raceMode) live = racers().map(q => q.place + q.name + '+' + q.gap.toFixed(1)).join(' '); }
+    K = {}; return {state, t, place: ranking(), live, hits, topKmh, most, nitro: used * .008, draft, raceMode, duel, circuit, L, laps: lapCount, course: courseId, live_level: Career.live, head: $('result').textContent, award: $('award').innerText.replace(/\s*\n\s*/g, ' | '), next: $('nextLevel').hidden ? '' : $('nextLevel').textContent, rows: [...document.querySelectorAll('#board tbody tr')].map(tr => [...tr.cells].map(c => c.innerText.trim()))}; };
+}, +(process.env.SKILL || 1));
+let bad = 0; const LV = ['Beginner','Easy','Medium','Hard'], NAMES = ['Lake Run','Pine Ring','Sunset Bay','Summit Pass'], MODE = ['time trial','race','duel'], sec = x => { const [m, q] = x.split(':'); return m * 60 + +q; };
+const go = async () => { await pg.waitForFunction('state===1&&!waitingRoute', null, {timeout: 20000}); return pg.evaluate(() => autopilot()); };
+function table(r, cars) { const times = r.rows.map(q => sec(q[2])); return !cars ? !r.rows.length : r.rows.length === cars && times.every((q, i) => q > 0 && (!i || q >= times[i - 1])) && r.rows.map(q => q[0]).join() === ['1st','2nd','3rd','4th'].slice(0, cars).join() && r.rows[r.place - 1][1].startsWith('Soul') && Math.abs(times[r.place - 1] - r.t) < .011 && r.rows.every((q, i) => !i || Math.abs(+q[3] - (times[i] - times[0])) < .021); }
+const part = process.env.PART || 'free';
+if (part === 'free') for (const [course, lv, laps, mode] of [[2,0,2,1],[2,1,2,1],[2,3,2,1],[1,2,1,1],[1,1,2,2],[0,2,1,1],[3,1,1,1],[3,3,1,2],[0,0,1,0],[3,0,1,0]]) {
+  await pg.evaluate(([c, l, n, m]) => { showroom(); Career.page('race'); $('course').value = c; $('course').onchange(); $('mode').value = m; $('mode').onchange(); if (m) { $('difficulty').value = l; $('difficulty').onchange(); } $('laps').value = n; $('race').onclick(); }, [course, lv, laps, mode]);
+  const r = await go(), cars = [0, 4, 2][mode], ok = r.state === 3 && r.course === course && r.laps === (r.circuit ? laps : 1) && r.live_level === -1 && !r.award && table(r, cars);
+  if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', NAMES[course], MODE[mode], mode ? LV[lv] : '', r.laps + ' lap', '|', r.head, '| top', r.topKmh | 0, 'km/h, rail', r.hits, r.live ? '\n   half way: ' + r.live + '\n   ' + r.rows.map(q => q.slice(0, 3).join(' ').replace(/\s+/g, ' ')).join(' | ') : ''); }
+else if (part === 'scan') for (const i of (process.env.LEVELS || '0,4,6').split(',').map(Number)) { // what drivers of different skill reach on a level, for setting its targets
+  const perks = await pg.evaluate(i => { Save.set('career:Soul', {stars: Array(i).fill(1), on: (+i > 5 ? ['tyres', 'nitro'] : i > 1 ? ['nitro'] : [])}); Career.fit(); return Save.get('career:Soul').on.join('+'); }, i), out = [];
+  for (const skill of [.6, .8, 1, 1.12, 1.22]) { await pg.evaluate(i => { showroom(); Career.page('levels'); document.querySelectorAll('#levels .lvl')[i].click(); $('race').onclick(); }, i); await pg.waitForFunction('state===1&&!waitingRoute', null, {timeout: 20000}); const r = await pg.evaluate(k => autopilot({skill: k}), skill); out.push(`${skill}: ${r.t.toFixed(0)}s P${r.place} rail ${r.hits} top ${r.topKmh | 0}${r.rows.length ? ' gap ' + (r.t - Math.min(...r.rows.filter(q => !q[1].startsWith('Soul')).map(q => { const [m, s] = q[2].split(':'); return m * 60 + +s; }))).toFixed(1) : ''}`); }
+  console.log('level', i + 1, '(' + (perks || 'no perks') + ')', out.join(' | ')); }
+else { const from = +(process.env.FROM || 0), to = +(process.env.TO || 12);
+  if (from) await pg.evaluate(n => { Save.set('career:Soul', {stars: Array(n).fill(1), on: []}); Career.fit(); }, from);
+  for (let i = from; i < to; i++) {
+    const shut = await pg.evaluate(i => { showroom(); Career.page('levels'); const b = document.querySelectorAll('#levels .lvl'); b[i].click(); const open = b[i].disabled ? 'shut' : 'open'; $('race').onclick(); return [open, i + 1 < b.length ? b[i + 1].disabled : null]; }, i);
+    const r = await go(), after = await pg.evaluate(i => ({stars: Career.stars(i), next: i + 1 < LEVELS.length ? Career.open(i + 1) : null, on: Save.get('career:Soul').on, perk: LEVELS[i].perk || '', owned: LEVELS[i].perk ? Career.owns(LEVELS[i].perk) : null, goal: LEVELS[i].goal, at: LEVELS[i].at, mode: LEVELS[i].mode, title: LEVELS[i].title}), i);
+    const cars = [0, 4, 2][after.mode], won = after.stars > 0, ok = r.state === 3 && shut[0] === 'open' && shut[1] !== false && r.live_level === i && table(r, cars) && (after.next === null || after.next === won) && (after.owned === null || after.owned === won) && !!r.next === (won && i < 11);
+    if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', i + 1, after.title, '| stars', after.stars, after.goal, after.at.join('/'), '| time', r.t.toFixed(1), 'place', r.place, 'rail', r.hits, 'top', r.topKmh | 0, 'nitro', r.nitro.toFixed(1) + 's', 'draft', r.draft.toFixed(2), r.rows.length ? '| ' + r.rows.map(q => q[1].split(' ')[0].split('\n')[0] + ' ' + q[2]).join(', ') : '', '| fitted', after.on.join('+') || '-', '|', r.award);
+    if (!won) await pg.evaluate(i => { const d = Save.get('career:Soul') || {stars: [], on: []}; for (let k = 0; k <= i; k++) d.stars[k] = d.stars[k] || 1; Save.set('career:Soul', d); }, i); } }
+console.log(bad ? bad + ' FAILED' : 'all passed', '| errors', errs.length, errs[0] || ''); await b.close(); process.exit(bad || errs.length ? 1 : 0);

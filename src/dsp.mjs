@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+export function load(f){const b=fs.readFileSync(f);let i=12;while(b.toString('ascii',i,i+4)!=='data')i+=8+b.readUInt32LE(i+4);const n=b.readUInt32LE(i+4)/2|0,x=new Float32Array(n);for(let k=0;k<n;k++)x[k]=b.readInt16LE(i+8+k*2)/32768;return x}
+export function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let l=2;l<=n;l<<=1){const a=-2*Math.PI/l,h=l>>1,cw=new Float64Array(h),sw=new Float64Array(h);for(let k=0;k<h;k++){cw[k]=Math.cos(a*k);sw[k]=Math.sin(a*k)}for(let i=0;i<n;i+=l)for(let k=0;k<h;k++){const p=i+k,q=p+h,r=re[q]*cw[k]-im[q]*sw[k],s=re[q]*sw[k]+im[q]*cw[k];re[q]=re[p]-r;im[q]=im[p]-s;re[p]+=r;im[p]+=s}}}
+export function mag(x,c,n){const re=new Float64Array(n),im=new Float64Array(n);for(let k=0;k<n;k++)re[k]=(x[c-(n>>1)+k]||0)*(.5-.5*Math.cos(2*Math.PI*k/n));fft(re,im);const m=new Float64Array(n>>1);for(let k=0;k<n/2;k++)m[k]=Math.hypot(re[k],im[k]);return m}

@@ -1,0 +1,124 @@
+<div id=entry>
+<style>
+@font-face{font-family:Race;src:url(data:font/woff2;base64,@@BLOB_004@@);font-style:italic;font-weight:900}
+@font-face{font-family:Road;src:url(data:font/woff2;base64,@@BLOB_005@@);font-weight:600}
+:root{--y:#daff39;--ice:#83e9ff}
+/* ---- start-up: wheel loader, film, DRIVE X title, driver set-up ---- */
+#entry{overflow:hidden}
+#boot,#trailer,#titleCard,#pilotForm{position:absolute}
+#boot{inset:0;z-index:3;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse 70% 90% at 50% 116%,#22405580,#0a1522 58%,#04080f);will-change:opacity}
+#boot .rig{--d:min(52vh,42vw,520px);position:relative;width:var(--d);height:var(--d);will-change:transform}
+#boot .rig>*{position:absolute;inset:0}
+#boot .track{border-radius:50%;box-shadow:inset 0 0 0 calc(var(--d)*.022) #1b2b3b}
+#boot .half{overflow:hidden}#boot .half.r{clip-path:inset(-4% -4% -4% 50%)}#boot .half.l{clip-path:inset(-4% 50% -4% -4%)}
+#boot .half div{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 calc(var(--d)*.022) var(--y);will-change:transform}
+#boot .half.r div{clip-path:inset(0 50% 0 0)}#boot .half.l div{clip-path:inset(0 0 0 50%)}
+#boot svg{width:100%;height:100%;display:block}#bootSpin{will-change:transform}
+#boot .read{display:flex;align-items:baseline;gap:.5em;margin-top:min(3.4vh,30px);color:#cbd9e8;font:600 clamp(12px,1.5vw,18px) Road;letter-spacing:.34em}
+#boot .odo{height:1.3em;line-height:1.3;overflow:hidden;font:italic 900 clamp(30px,8.4vh,64px) Race;letter-spacing:0;color:#fff;width:1.62em;text-align:right;font-variant-numeric:tabular-nums}
+#boot .odo div{will-change:transform}#boot .odo span{display:block;height:1.3em}
+#boot .read .pc{font:italic 900 clamp(18px,4.6vh,36px) Race;color:var(--y);letter-spacing:0;margin-left:-.35em}
+#entry #trailer{--w:max(100vw,206vh);inset:auto auto calc(var(--w)*-.0372) calc((100vw - var(--w))*.1);width:var(--w);max-width:none;height:calc(var(--w)*.5625);object-fit:fill;background:#02050b}
+#moviePlay{z-index:2;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:13px 24px;background:var(--y);color:#08101b}
+#skipFilm{z-index:4}
+#titleCard{inset:0;z-index:2;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 60%,#0b1928e0,#03070dfa 75%);animation:tcDim .5s ease-out both}
+#titleCard .word{display:flex;align-items:center;gap:min(2.4vw,30px);font:italic 900 min(17vw,34vh,250px)/.86 Race;color:#fff;animation:tcDrift 2.6s cubic-bezier(.2,.6,.3,1) both}
+#titleCard .word>span{display:flex;overflow:hidden;padding:.05em .09em .05em .04em}
+#titleCard .word>span>span{display:block;animation:tcRise .62s cubic-bezier(.16,1,.3,1) both;will-change:transform}
+#titleCard svg{height:.78em;width:.78em;overflow:visible}
+#titleCard svg .sl{animation:tcSlash .42s .34s cubic-bezier(.2,.9,.25,1) both;transform-origin:4px 96px;will-change:transform}
+#titleCard svg .cu{animation:tcCut .36s .56s cubic-bezier(.2,.9,.25,1) both;will-change:transform,opacity}
+#titleCard .line{margin-top:min(3.4vh,28px);width:min(62vw,780px);height:3px;background:linear-gradient(90deg,transparent,var(--y),transparent);animation:tcLine .8s .5s cubic-bezier(.2,.8,.2,1) both}
+#titleCard .sub{margin-top:min(2.8vh,22px);font:600 clamp(11px,1.5vw,19px) Road;letter-spacing:.62em;text-indent:.62em;color:#c3d6e8;animation:tcFade .7s .72s ease-out both}
+@keyframes tcDim{from{opacity:0}}@keyframes tcDrift{from{transform:scale(.965)}to{transform:scale(1.02)}}@keyframes tcRise{from{transform:translate3d(-.12em,108%,0)}}
+@keyframes tcSlash{from{transform:translate(-70px,104px) scale(.2);opacity:0}}@keyframes tcCut{from{transform:translate(-26px,-60px);opacity:0}}@keyframes tcLine{from{transform:scaleX(0)}}@keyframes tcFade{from{opacity:0}}
+#entry.leaving{animation:tcFade .42s ease-in reverse both;pointer-events:none}
+/* driver set-up, three short steps */
+#entry.naming{background:linear-gradient(90deg,#050b14f7,#081422d9 40%,#07111e26 78%),url(data:image/jpeg;base64,@@BLOB_001@@) 60% 50%/max(118vw,210vh) auto}
+#entry #pilotForm{position:relative;margin:0 auto 0 7vw;width:min(600px,86vw);max-width:none;max-height:96vh;display:flex;flex-direction:column;gap:clamp(10px,2.4vh,22px);color:#fff;font:600 15px Road}
+#entry #pilotForm[data-step="3"]{width:min(980px,90vw)}
+#entry #pilotForm[hidden]{display:none}
+#entry.typing{place-items:start}#entry.typing #pilotForm{margin-top:10px}#entry.typing .steps,#entry.typing .big,#entry.typing .note,#entry.typing #plateStyles{display:none}
+#pilotForm .steps{display:flex;gap:6px;margin:0;padding:0;list-style:none;font-size:12px;letter-spacing:.14em;color:#8fa5bb}
+#pilotForm .steps li{flex:0 1 150px;padding-top:7px;border-top:3px solid #33475c}#pilotForm .steps .on{color:#fff;border-color:var(--y)}#pilotForm .steps .did{border-color:#87a51f;color:#c5d3e0}
+#pilotForm .st{display:none;flex-direction:column;gap:clamp(9px,2.1vh,18px)}#pilotForm .st.on{display:flex}
+#pilotForm .big{font:italic 900 clamp(32px,10vh,84px)/.95 Race;letter-spacing:0}#pilotForm .big em{color:var(--y)}
+#pilotForm .note{margin:0;color:#b6c8d9;font-size:clamp(13px,1.05vw,16px);line-height:1.45;letter-spacing:.2px}
+#pilotForm label{font-size:12px;letter-spacing:.14em;color:#c6d4e2}
+#pilotForm input{font-size:clamp(18px,1.6vw,24px);max-width:460px}
+#plateShow,#plateChip{position:static;inset:auto}#entry #plateShow{width:min(430px,70vw,92vh);height:auto;border-radius:8px;box-shadow:0 10px 30px #0009;display:block}
+#pilotForm .chips{display:flex;flex-wrap:wrap;gap:7px}
+#pilotForm .chips button,#pilotForm .quiet{font:600 clamp(12px,1vw,14px) Road;letter-spacing:.06em;color:#e3ecf5;background:#13212fe0;border:1px solid #4d6479;padding:9px 13px;clip-path:none;border-radius:3px;cursor:pointer}
+#pilotForm .chips button[aria-pressed=true]{border-color:var(--y);color:var(--y);background:#1d2b12}
+#pilotForm .chips button:disabled{opacity:.5;cursor:default}
+#pilotForm .go{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#pilotForm #enterGarage{font:italic 900 clamp(20px,3.6vh,27px) Race;padding:.5em 1.3em}
+#pilotForm .quiet{background:none;border-color:transparent;color:#cfdbe6}#pilotForm .quiet[hidden]{display:none}
+#pilotForm button:focus-visible,#pilotForm input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#keyList{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(118px,15vw,170px),1fr));gap:8px}
+#keyList .k{display:flex;align-items:center;gap:11px;padding:clamp(7px,1.7vh,14px) 12px;background:#0e1b2ae0;border:1px solid #33485d;border-radius:4px;text-align:left;font:600 14px Road;color:#e9f1f8;clip-path:none;cursor:default}
+#keyList .k .cap{flex:none;min-width:36px;height:34px;padding:0 6px;box-sizing:border-box;display:grid;place-items:center;border-radius:5px;background:#e9eff5;color:#0b1622;font:700 14px Road;letter-spacing:0;box-shadow:0 3px 0 #8b9aa9}
+#keyList .k .t{line-height:1.25}#keyList .k .t span{display:block;font-size:12px;color:#9fb3c6}
+@media(max-height:470px){#entry #pilotForm{gap:9px;margin-left:5vw}#pilotForm .steps{font-size:10px}#pilotForm .steps li{padding-top:4px}#pilotForm input{padding:7px 12px;margin-top:4px}#pilotForm .note{font-size:12px;line-height:1.3}#plateShow{width:min(300px,60vh)}#pilotForm .chips button{padding:7px 10px;font-size:11px}#keyList{gap:6px}#keyList .k{font-size:12px;gap:8px;padding:6px 9px}#keyList .k .t span{font-size:10.5px}#keyList .k .cap{height:28px;min-width:32px;font-size:12px}
+ #pilotForm .plateRow{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;align-items:center}}
+@media(min-width:1500px) and (min-height:800px){#entry #pilotForm,#boot .read{zoom:1.35}#skipFilm{font-size:18px;padding:14px 24px}}
+@media(min-width:2200px) and (min-height:1200px){#entry #pilotForm,#boot .read{zoom:1.8}}
+@media(prefers-reduced-motion:reduce){#titleCard *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<div id=boot role=progressbar aria-valuemin=0 aria-valuemax=100 aria-valuenow=0 aria-label="Loading Drive X">
+<div class=rig id=bootRig><div class=track></div>
+<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id=bwT><stop offset=".72" stop-color="#0a0e13"/><stop offset=".78" stop-color="#1c232b"/><stop offset=".9" stop-color="#141a21"/><stop offset="1" stop-color="#090d12"/></radialGradient><linearGradient id=bwD x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a98a6"/><stop offset=".5" stop-color="#45525f"/><stop offset="1" stop-color="#77858f"/></linearGradient><linearGradient id=bwA x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3f7fb"/><stop offset="1" stop-color="#9fb0c0"/></linearGradient></defs>
+<circle cx="100" cy="100" r="92" fill="url(#bwT)"/><circle cx="100" cy="100" r="66.5" fill="#05080c"/><circle cx="100" cy="100" r="47" fill="url(#bwD)"/><g fill="none" stroke="#303b46" stroke-width="1.1"><circle cx="100" cy="100" r="43"/><circle cx="100" cy="100" r="37"/></g>
+<path d="M141 66a53 53 0 0 1 6 62l-15-8a36 36 0 0 0-4-43z" fill="var(--y)" stroke="#5f7708"/></svg>
+<svg id=bootSpin viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#2b3641" stroke-width="2.4" stroke-dasharray="5 9.2"><circle cx="100" cy="100" r="85"/></g><circle cx="100" cy="100" r="66" fill="none" stroke="url(#bwA)" stroke-width="5.5"/><circle cx="100" cy="100" r="61.6" fill="none" stroke="#6d7d8c" stroke-width="1.2"/>
+<g fill="url(#bwA)" stroke="#5b6a78" stroke-width=".7"><g id=bwS><path d="M95 92 77 41l7.600-2.600L98 88zM105 92l18-51-7.600-2.600L102 88z"/></g><use href="#bwS" transform="rotate(72 100 100)"/><use href="#bwS" transform="rotate(144 100 100)"/><use href="#bwS" transform="rotate(216 100 100)"/><use href="#bwS" transform="rotate(288 100 100)"/></g>
+<circle cx="100" cy="100" r="16" fill="#0b1118" stroke="#c4d0dc" stroke-width="1.6"/><g transform="translate(90.500 90.500) scale(.19)" fill="#daff39"><path d="M4 96H34L96 4H66ZM16 4H44L50.670 19.330 33.650 44.590ZM49.330 80.670 66.350 55.410 84 96H56Z"/></g></svg>
+<div class="half r"><div id=ringR></div></div><div class="half l"><div id=ringL></div></div></div>
+<div class=read><span id=prepText>DRIVERS LOADING</span><div class=odo><div id=odoStrip></div></div><span class=pc>%</span></div></div>
+<button id=moviePlay hidden>PLAY INTRO ▶</button>
+<video id=trailer hidden muted playsinline preload=auto poster="data:image/jpeg;base64,@@BLOB_002@@" src="data:video/mp4;base64,@@BLOB_003@@"></video>
+<div id=titleCard hidden aria-label="Drive X, Alpine Series"><div class=word aria-hidden=true><span><span>D</span><span style="animation-delay:.05s">R</span><span style="animation-delay:.1s">I</span><span style="animation-delay:.15s">V</span><span style="animation-delay:.2s">E</span></span><svg viewBox="0 0 100 100" fill="#daff39"><path class=sl d="M4 96H34L96 4H66Z"/><path class=cu d="M16 4H44L50.670 19.330 33.650 44.590ZM49.330 80.670 66.350 55.410 84 96H56Z"/></svg></div><div class=line></div><div class=sub>ALPINE SERIES</div></div>
+<button id=skipFilm hidden>SKIP ❯</button>
+<form id=pilotForm hidden data-step=1 autocomplete=off>
+<ol class=steps><li>1 · DRIVER</li><li>2 · PLATE</li><li>3 · CONTROLS</li></ol>
+<div class=st data-st=1><div class=big>WHO’S <em>DRIVING?</em></div><label>YOUR NAME<input id=driverName maxlength=18 placeholder="Enter your name" spellcheck=false enterkeyhint=next></label><p class=note>Your name goes on the results board. Name, car colors, plate and levels are saved on this device.</p></div>
+<div class=st data-st=2><div class=big>NUMBER <em>PLATE</em></div><div class=plateRow><canvas id=plateShow width=768 height=174></canvas><div class=st2><label>PLATE TEXT<input maxlength=12 id=tag placeholder="DRIVE X" spellcheck=false enterkeyhint=done></label></div></div><div class=chips><button type=button id=plateName>USE MY NAME</button><button type=button id=plateStock>DEFAULT · DRIVE X</button></div><div class=chips id=plateStyles></div></div>
+<div class=st data-st=3><div class=big>THE <em>CONTROLS</em></div><div id=keyList></div></div>
+<div class=go><button id=enterGarage type=submit>NEXT ❯</button><button class=quiet id=skipSteps type=button hidden>SKIP</button><button class=quiet id=guestBtn type=button>PLAY AS GUEST</button><button class=quiet id=stepBack type=button hidden>BACK</button><button class=quiet id=again type=button>↻ WATCH THE INTRO</button></div>
+</form></div>
+<script>
+// Everything the driver chooses is kept on this device and read back at the next start.
+const Save=(()=>{let d={};try{d=JSON.parse(localStorage.driveXSave||'{}')||{}}catch{}
+ return {get:(k,other)=>k in d?d[k]:other,set(k,value){d[k]=value;try{localStorage.driveXSave=JSON.stringify(d)}catch{}}}})()
+let playerName='',formStep=1;try{playerName=localStorage.driveXPilot||''}catch{}
+let bootLevel=0,bootDone=false,bootClock=performance.now()
+{let strip='';for(let n=0;n<=100;n++)strip+='<span>'+n+'</span>';document.getElementById('odoStrip').innerHTML=strip}
+const bootPart=id=>document.getElementById(id),ringAt=p=>[Math.min(180,p*3.6),Math.max(0,p*3.6-180)]
+function drawProgress(percent){
+ bootLevel=Math.min(100,Math.max(0,percent));const [a,b]=ringAt(bootLevel)
+ bootPart('ringR').style.transform='rotate('+a+'deg)';bootPart('ringL').style.transform='rotate('+b+'deg)'
+ bootPart('odoStrip').style.transform='translateY('+(-Math.floor(bootLevel)/101*100)+'%)'
+ bootPart('boot').setAttribute('aria-valuenow',Math.floor(bootLevel))
+}
+// The browser moves the wheel, the ring and the number by itself, so they stay smooth while the game is busy unpacking.
+let bootMotion=[],bootSpin=null
+function animateLoad(){
+ for(let item of bootMotion)item.cancel()
+ // quick at first, then ever slower, so it never has to stand still on a slow device
+ const timing={duration:26000,easing:'cubic-bezier(.09,.72,.22,1)',fill:'forwards'},half=50/97
+ bootMotion=[
+  bootPart('ringR').animate([{transform:'rotate(0deg)',offset:0},{transform:'rotate(180deg)',offset:half},{transform:'rotate(180deg)',offset:1}],timing),
+  bootPart('ringL').animate([{transform:'rotate(0deg)',offset:0},{transform:'rotate(0deg)',offset:half},{transform:'rotate('+(97*3.6-180)+'deg)',offset:1}],timing),
+  bootPart('odoStrip').animate([{transform:'translateY(0)',easing:'steps(97,end)'},{transform:'translateY('+(-97/101*100)+'%)'}],timing)]
+ if(!bootSpin&&!matchMedia('(prefers-reduced-motion: reduce)').matches)bootSpin=bootPart('bootSpin').animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1500,iterations:Infinity})
+}
+function loadingFrame(now){
+ if(bootDone)return
+ if(!document.getElementById('orientation').hidden){
+  bootClock=now;bootMotion.forEach(a=>a.cancel());bootMotion=[]
+ }else{
+  if(!bootMotion.length){bootClock=now;animateLoad()}
+  drawProgress(97*(bootMotion[0].effect.getComputedTiming().progress||0))
+ }
+ requestAnimationFrame(loadingFrame)
+}

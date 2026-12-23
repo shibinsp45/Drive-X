@@ -1,2 +1,5 @@
+* -text
 index.html -text -diff
+*.b64 -text -diff
 *.jpg binary
+*.png binary

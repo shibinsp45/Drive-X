@@ -1,0 +1,54 @@
+/* levels, roads, perks */
+#setup[hidden],#perks[hidden],#nextUp[hidden],#award[hidden],#nextLevel[hidden]{display:none!important}
+#shop #levels{display:grid;gap:6px}#shop #levels strong{color:#fff}
+#shop #levels button{color:#fff;cursor:pointer;touch-action:pan-y}
+#shop #levels .lvl{display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;text-align:left}
+#levels .no{font:italic 900 24px/1 Race!important;color:#fff!important;text-align:center}#levels .no svg{width:18px;height:18px;max-height:none!important;color:#8ea3b8;grid-row:auto!important}
+#levels .what strong,#levels .road strong{display:block;font:italic 900 19px/1.1 Race;color:#fff;letter-spacing:.2px}#levels .what span{font-size:12px;color:#a9bed3}
+.pips{white-space:nowrap;letter-spacing:1px}#levels .pips span{color:#4a5d70;font-size:15px}#levels .pips .on{color:var(--y)}
+#levels .more{grid-column:2/4;display:grid;gap:4px;font-size:12px;color:#d5e2ee!important;line-height:1.35}#levels .more .lv{margin:0 6px 0 0}
+#levels .rules{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--y)!important}#levels .rules span{color:inherit!important}
+.prize{display:flex;align-items:center;gap:6px;color:var(--ice)!important}#levels .prize svg,.prize svg{width:17px!important;height:17px;max-height:none!important;flex:none;grid-row:auto!important}
+#shop #levels .shut{opacity:.66;cursor:default;background:#0a121cc9}
+#shop #levels .road{grid-template-columns:24% 1fr}#levels .road .best{color:var(--ice)}
+#perks{position:absolute;right:5%;bottom:17%;width:min(560px,56vw);pointer-events:auto;background:#08111ed9;border:1px solid #ffffff22;padding:11px 13px;box-sizing:border-box}
+#perks .eyebrow{margin:0 0 8px}#perks .row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#shop #perks .perk{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 3px 7px;background:#132131;border:1px solid #42576b;color:#eaf2f9;font:600 11.5px/1.15 Road;letter-spacing:.1px;border-radius:3px;clip-path:none;min-width:0;height:auto}
+#perks .perk svg{width:24px;height:24px}#shop #perks .perk[aria-pressed=true]{border-color:var(--y);background:#26330f;color:var(--y)}#shop #perks .perk.shut{color:#8398ac;border-color:#2b3a49;background:#0d1722}
+#perks .need{font-size:10px;color:#a9bccd;letter-spacing:.06em}#perks p{margin:8px 0 0;font:600 12.5px/1.4 Road;color:#c7d6e4;min-height:1.4em;letter-spacing:.1px}
+#shop #nextUp{position:absolute;right:5%;bottom:17%;display:grid;gap:2px;text-align:right;pointer-events:auto;background:#08111ecc;border:0;border-right:3px solid var(--y);padding:9px 14px;color:#fff;font:600 13px Road;cursor:pointer;clip-path:none}
+#nextUp strong{font:italic 900 25px/1.05 Race;letter-spacing:.3px}#nextUp .eyebrow{margin:0;font-size:12px}#nextUp span:last-child{color:#c1d2e2}
+#shop #plateBtn{display:flex;align-items:center;gap:10px;margin-top:12px;padding:0;background:none;border:0;color:#cfdeeb;font:600 12px Road;letter-spacing:.1em;pointer-events:auto;cursor:pointer;clip-path:none}
+#shop #plateChip{height:32px;width:auto;border-radius:3px;box-shadow:0 2px 8px #0008}
+/* on the road */
+#zoneCard,#goalHUD,#nos{position:fixed;left:50%;transform:translateX(-50%);pointer-events:none;color:#fff;z-index:2}
+#zoneCard[hidden],#goalHUD[hidden],#nos[hidden]{display:none}
+#zoneCard{top:27vh;display:grid;justify-items:center;text-align:center;text-shadow:0 2px 14px #000b,0 1px 3px #000a;animation:zoneIn var(--hold,2.4s) linear both;white-space:nowrap}
+#zoneCard span{font:600 clamp(12px,1.1vw,17px) Road;letter-spacing:.42em;text-indent:.42em;color:var(--y)}#zoneCard strong{font:italic 900 clamp(32px,5.2vw,88px)/1 Race}#zoneCard em{font:600 clamp(13px,1.25vw,20px) Road;letter-spacing:.05em}
+@keyframes zoneIn{0%{opacity:0;transform:translateX(-46%)}9%{opacity:1;transform:translateX(-50%)}84%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-53%)}}
+#goalHUD{top:calc(3vh + 46px);color:var(--y);font:600 14px Road;letter-spacing:.06em;white-space:pre;text-shadow:0 1px 3px #000c,0 0 9px #0008}
+#nos{top:calc(3vh + 78px);width:176px;height:9px;border-radius:2px;background:#0a1420d0;border:1px solid #6f8698;overflow:hidden}#nosFill{display:block;width:100%;height:100%;background:#49c9ff;transform-origin:left}#nos.on #nosFill{background:#e9fbff}#nos.low #nosFill{background:#ff7a45}
+#feet #nosBtn{--line:#49c9ff;width:clamp(50px,8vw,72px);height:calc(var(--size)*.64);font-size:clamp(12px,1.6vw,16px)}#feet #nosBtn .shoe{position:relative;overflow:hidden;height:96%;background:linear-gradient(155deg,#26465c,#0e1a26 66%);border-radius:12px;padding:4px;box-shadow:inset 0 1px 1px #ffffff70,0 3px #0a0d11,0 6px 10px #0006}
+#nosPad{position:absolute;inset:0;background:linear-gradient(#5fd3ff,#1c7fb5);transform-origin:bottom;opacity:.85}#nosBtn .word{position:relative;margin:auto;font:italic 900 1.35em Race;text-shadow:0 1px 4px #000a}
+body:not(.hasNitro) #nosBtn,body.withPads #nos{display:none!important}
+#boostVeil{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .18s;background:radial-gradient(ellipse at 50% 46%,transparent 46%,#8fe0ff3d 100%)}
+/* results */
+#award{display:grid;justify-items:start;gap:3px;margin:0 0 14px;padding:11px 14px;background:#101d2bd9;border-left:3px solid #5b7087;font:600 14px/1.35 Road;color:#c9d8e6}#award.won{border-color:var(--y)}
+#award strong{font:italic 900 23px/1.05 Race;color:#fff}#award .stars{display:flex;gap:4px;font-size:34px;line-height:1}#award .stars span{color:#3a4c5e}#award .stars .on{color:var(--y);animation:starIn .42s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes starIn{from{transform:scale(2.4);opacity:0}}
+#menuButtons #nextLevel{grid-column:1/-1;background:var(--y);color:#0c1622;border:0;font:italic 900 23px Race}
+#toast{position:fixed;left:50%;top:12vh;transform:translateX(-50%);z-index:30;padding:11px 22px;background:#0b1725f2;border-bottom:3px solid var(--y);color:#fff;font:italic 900 clamp(18px,1.8vw,28px) Race;pointer-events:none;animation:zoneIn 3s linear both;white-space:nowrap}#toast[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#zoneCard,#toast{animation:none}#award .stars .on{animation:none}}
+@media(max-height:520px),(max-width:980px){
+ #shop #levels{gap:4px}#shop #levels .lvl{grid-template-columns:22px 1fr auto;gap:1px 7px;padding:5px 7px}#levels .no{font-size:17px!important}#levels .no svg{width:14px;height:14px}#levels .what strong,#levels .road strong{font-size:15px}#levels .what span,#levels .more{font-size:10.5px!important}#levels .pips span{font-size:12px}
+ #shop.levels .summary{left:5%!important;width:38%!important;top:15%!important;max-height:66%!important}
+ #perks{bottom:18%;width:49vw;padding:7px 8px}#perks .eyebrow{font-size:10px;margin:0 0 5px}#perks .row{gap:4px}#shop #perks .perk{font-size:9.5px;padding:5px 1px 4px;gap:2px}#perks .perk svg{width:19px;height:19px}#perks p{font-size:10.5px;margin-top:5px;line-height:1.3}#perks .need{font-size:8.5px}
+ #shop #nextUp{bottom:18%;padding:6px 10px;font-size:11px}#nextUp strong{font-size:19px}#nextUp .eyebrow{font-size:10px}#shop #plateChip{height:24px}#shop #plateBtn{margin-top:7px;font-size:10px}
+ #zoneCard{top:24vh}#goalHUD{top:calc(3vh + 32px);font-size:11px}#nos{top:calc(3vh + 56px);width:120px;height:7px}
+ #award{padding:6px 10px;margin:0 0 6px;font-size:11px}#award strong{font-size:16px}#award .stars{font-size:21px}#menuButtons #nextLevel{font-size:17px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#menu[open]{grid-template-rows:auto auto auto 1fr}#menu #menuButtons{grid-row:1/5}}
+@media(min-width:1001px) and (min-height:560px) and (pointer:fine){
+ #shop #nextUp{bottom:9%;padding:clamp(12px,1.1vw,22px) clamp(16px,1.5vw,30px);font-size:clamp(14px,1.1vw,22px);gap:.25em}#nextUp strong{font-size:clamp(28px,2.5vw,52px)}#nextUp .eyebrow{font-size:clamp(13px,1vw,20px)}
+ #perks{bottom:5%;width:clamp(460px,43vw,900px);padding:clamp(13px,1.1vw,22px)}#shop #perks .perk{font-size:clamp(12px,.92vw,19px);padding:.8em .2em .7em}#perks .need{font-size:clamp(10px,.75vw,15px)}#perks .perk svg{width:clamp(26px,2vw,42px);height:clamp(26px,2vw,42px)}#perks p{font-size:clamp(13px,1vw,20px)}
+ #shop #levels .lvl{grid-template-columns:2.2em 1fr auto;font-size:clamp(15px,1.1vw,22px);padding:clamp(9px,.75vw,16px) clamp(11px,.9vw,20px)}#levels .no{font-size:clamp(24px,1.9vw,40px)!important}#shop #levels .what strong,#shop #levels .road strong{font-size:clamp(21px,1.6vw,36px)!important}#levels .what span,#levels .more,#levels .road span{font-size:clamp(13px,.98vw,20px)!important}#levels .pips span{font-size:clamp(16px,1.25vw,27px)!important}
+ #shop #plateChip{height:clamp(34px,2.7vw,56px)}#shop #plateBtn{font-size:clamp(13px,.95vw,19px);margin-top:clamp(12px,1.4vw,24px)}#goalHUD{font-size:clamp(14px,1.05vw,20px)}}

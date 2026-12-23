@@ -1,0 +1,221 @@
+// ---- the two cars: daylight worked out for every point (src/bake.mjs), layered paint, real glass, lamps that light up, and the models' own interiors with live dials ----
+const Cars=(()=>{
+const SHADE=['@@BLOB_shade0@@','@@BLOB_shade1@@']
+// Every car vertex carries how much daylight reaches it. 0 means "not a car", so roads and houses are left alone.
+const chunk=T.ShaderChunk
+chunk.clipping_planes_pars_vertex+='\n#ifdef STANDARD\nattribute float shade;varying float vShade;varying vec3 vCar;\n#endif\n'
+chunk.begin_vertex+='\n#ifdef STANDARD\nvShade=shade;vCar=position;\n#endif\n'
+chunk.clipping_planes_pars_fragment+='\n#ifdef STANDARD\nvarying float vShade;varying vec3 vCar;\n#endif\n'
+chunk.aomap_fragment+=`
+#ifdef STANDARD
+ if(vShade>.001){
+  #ifdef CABIN
+  float lit=.75+2.3*pow(vShade,.55),shine=.10+.90*smoothstep(.02,.50,vShade);
+  reflectedLight.directDiffuse*=smoothstep(.0,.16,vShade);reflectedLight.directSpecular*=smoothstep(.02,.20,vShade);
+  #else
+  float lit=.05+.95*vShade,shine=clamp(pow(dot(geometryNormal,geometryViewDir)+vShade,exp2(-16.*material.roughness-1.))-1.+vShade,.03,1.);
+  reflectedLight.directDiffuse*=mix(.35,1.,smoothstep(.05,.6,vShade));reflectedLight.directSpecular*=smoothstep(.02,.35,vShade);
+  #endif
+  reflectedLight.indirectDiffuse*=lit;reflectedLight.indirectSpecular*=shine;
+  #ifdef USE_CLEARCOAT
+  clearcoatSpecularIndirect*=smoothstep(.02,.5,vShade);clearcoatSpecularDirect*=smoothstep(.02,.35,vShade);
+  #endif
+ }
+#endif
+`
+// ---- finishes ----
+const NOISE='float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}vec3 h33(vec3 p){return vec3(h31(p),h31(p+17.3),h31(p+41.7))-.5;}\n'
+const top=(sh,code)=>{sh.fragmentShader=sh.fragmentShader.replace('void main() {',code+'\nvoid main() {')}
+// Metal flakes under the lacquer: each one tilts its own way. They melt together with distance.
+const flake={value:1}
+function flakes(sh){
+ sh.uniforms.flake=flake;top(sh,NOISE+'uniform float flake;')
+ sh.fragmentShader=sh.fragmentShader.replace('#include <clearcoat_normal_fragment_maps>',`#include <clearcoat_normal_fragment_maps>
+ vec3 cell=vCar*1150.;float near=1.-smoothstep(.35,1.5,length(fwidth(cell)));if(near>.01)normal=normalize(normal+h33(floor(cell))*.30*near*flake);`)
+}
+function lacquer(m){m.clearcoat=1;m.clearcoatRoughness=.035;m.metalness=.52;m.roughness=.36;return m}
+// Glass: clear where you look straight through, a mirror at a flat angle. From the driver's seat it nearly disappears.
+const pane={value:1}
+function glass(m,tint,see=pane){
+ m.userData.glass=tint
+ m.transparent=true;m.depthWrite=false;m.opacity=1;m.transmission=0;m.color.setHex(0x05080a);m.metalness=0;m.roughness=.02
+ m.customProgramCacheKey=()=>'glass'+tint
+ m.onBeforeCompile=sh=>{sh.uniforms.pane=see;top(sh,'uniform float pane;')
+  sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`{vec3 spec=totalSpecular*pane;float a=clamp((vCar.z<-1.3?.05:${tint.toFixed(2)})*mix(.12,1.,pane)+max(spec.r,max(spec.g,spec.b)),0.,1.);diffuseColor.a=a;outgoingLight=(totalDiffuse*.3+spec)/max(a,.001);}
+#include <opaque_fragment>`)}
+}
+// Cabin materials: soft light, and leather with grain. part 1 = seats, 2 = panels.
+const colours={seat:{value:new T.Color(0x151618)},panel:{value:new T.Color(0x3a3d41)},seam:{value:new T.Color(0x51afff)}}
+function cabinFinish(m,leather){
+ m.customProgramCacheKey=()=>'cabin'+leather
+ m.onBeforeCompile=sh=>{
+  sh.fragmentShader='#define CABIN\n'+sh.fragmentShader
+  if(!leather)return
+  Object.assign(sh.uniforms,{seatCol:colours.seat,panelCol:colours.panel,seamCol:colours.seam})
+  sh.vertexShader='attribute float part;varying float vPart;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPart=part;')
+  top(sh,NOISE+`varying float vPart;uniform vec3 seatCol,panelCol,seamCol;
+  float grain(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  // quilting on the middle of each seat: padded ribs with a sewn line between them
+  float rib(vec3 p,out float seam){float x=abs(abs(p.x)-.39),mid=1.-smoothstep(.125,.135,x),along=p.y>.72?p.y:p.z*1.1,q=fract(along*17.);seam=mid*(1.-smoothstep(.04,.09,abs(q-.5)))+(1.-smoothstep(.0012,.0030,abs(x-.13)));return mid*sin(3.14159*fract(q+.5));}`)
+  sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  float seat=step(.5,vPart)*step(vPart,1.5),cloth=step(.5,vPart),seam=0.,pad=seat>.5?rib(vCar,seam):0.;
+  if(cloth>.5){diffuseColor.rgb=mix(panelCol,seatCol,seat)*(.86+.28*grain(vCar*900.));diffuseColor.rgb=mix(diffuseColor.rgb,seamCol*.34,seat*seam*step(.985,1.-abs(abs(abs(vCar.x)-.39)-.13)*4.)*.9);}`)
+  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+  if(cloth>.5){float g=grain(vCar*620.)*.00035+pad*.010-seam*seat*.004;vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float d=dot(sx,r1);vec3 gr=sign(d)*(dFdx(g)*r1+dFdy(g)*r2);normal=normalize(abs(d)*normal+gr);}`)
+  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(cloth>.5)roughnessFactor=.56+.2*grain(vCar*300.);').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nif(cloth>.5)metalnessFactor=0.;')
+ }
+}
+// ---- where things sit in each car, in metres (measured on the models) ----
+const SPEC=[
+ {eye:[-.3405,1.100,.250],look:-.165,fov:54,seats:[[0,1.02,-.40],[0,.80,.30]],board:[768,512],
+  screens:[[[-.3405,.841,-.4872],[0,.114,.994],[.106,.106],[0,0,384,384]],[[.031,.7965,-.4494],[0,.078,.997],[.170,.0964],[384,0,384,218]],[[-.478,.838,-.4622],[.318,.107,.942],[.140,.088],[384,218,192,121]],[[-.203,.838,-.4622],[-.318,.107,.942],[.140,.088],[576,218,192,121]]],
+  mirrors:[[/Coloured/,[-.14,1.08,-.32,.12,1.17,-.22],[-.205,-.144,.968],[.30,.70]],[/Coloured/,[-1.03,.86,-.34,-.81,1.01,-.22],[.339,.081,.937],[.10,.42]],[/Coloured/,[.81,.86,-.34,1.03,1.01,-.22],[-.339,.081,.937],[.58,.90]]]},
+ {eye:[-.390,1.188,.150],look:-.160,fov:54,seats:[[.02,1.20,-.52],[0,.86,.30]],board:[768,560],
+  dials:[/^emis$/,[-.7,.85,-.72,-.15,1.05,-.6],[0,.354,.935],[0,1],(a,b)=>[a,b*290/560]],
+  screens:[[[0,1.016,-.6175],[-.132,.177,.975],[.262,.0965],[0,0,730,268]]],
+  mirrors:[[/ChromeSmooth/,[-.2,1.2,-.5,.2,1.32,-.3],[0,-.02,1],[.30,.70]],[/GlassOpaque_Mirror/,[-1.2,.95,-.7,-.8,1.2,-.4],[.327,.014,.945],[.10,.42]],[/GlassOpaque_Mirror/,[.8,.95,-.7,1.2,1.2,-.4],[-.327,.014,.945],[.58,.90]]],
+  badges:[[[-.392,1.0975,.2635],[0,-.075,-.997],[.112,.036]],[[.392,1.0965,.168],[0,-.075,-.997],[.112,.036]]]}]
+const cabins=[],back=new T.WebGLRenderTarget(1024,256),rear=new T.PerspectiveCamera(27,4,.2,2800)
+const facing=n=>{const z=new V(...n).normalize(),x=new V(0,1,0).cross(z).normalize();return new T.Matrix4().makeBasis(x,z.clone().cross(x),z)}
+function panel(root,[at,n,[w,h]],mat,uv){ // a flat piece laid on a surface that faces n
+ const g=new T.PlaneGeometry(w,h),o=mesh(g,mat,root);o.userData.live=true;o.quaternion.setFromRotationMatrix(facing(n));o.position.set(...at)
+ if(uv){const a=g.attributes.uv;for(let k=0;k<4;k++)a.setXY(k,uv[0]+uv[2]*a.getX(k),uv[1]+uv[3]*a.getY(k))}return o}
+// The slim band of the model that is a mirror, cut out along its flat face
+function face(root,meshes,[re,box,n,[from,to],to01],mat){
+ const N=new V(...n).normalize(),X=new V(0,1,0).cross(N).normalize(),Y=N.clone().cross(X),pts=[],a=new V,b=new V,c=new V,mid=new V
+ for(const o of meshes){if(!re.test(o.material.name))continue;const g=o.geometry,q=g.attributes.position,ix=g.index,m=new T.Matrix4().copy(root.matrixWorld).invert().multiply(o.matrixWorld)
+  for(let k=0;k<ix.count;k+=3){a.fromBufferAttribute(q,ix.getX(k)).applyMatrix4(m);if(a.x<box[0]||a.x>box[3]||a.y<box[1]||a.y>box[4]||a.z<box[2]||a.z>box[5])continue
+   b.fromBufferAttribute(q,ix.getX(k+1)).applyMatrix4(m);c.fromBufferAttribute(q,ix.getX(k+2)).applyMatrix4(m);mid.crossVectors(b.clone().sub(a),c.clone().sub(a)).normalize();if(mid.dot(N)>.965)pts.push(a.clone(),b.clone(),c.clone())}}
+ if(!pts.length)return
+ const u=pts.map(p=>p.dot(X)),v=pts.map(p=>p.dot(Y)),[u0,u1,v0,v1]=[Math.min(...u),Math.max(...u),Math.min(...v),Math.max(...v)],g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pts.flatMap(p=>p.addScaledVector(N,.0012).toArray()),3))
+ g.setAttribute('uv',new T.Float32BufferAttribute(u.flatMap((x,k)=>{const a=(x-u0)/(u1-u0),b=(v[k]-v0)/(v1-v0);return to01?to01(a,b):[1-(from+(to-from)*a),.08+.84*b]}),2));mesh(g,mat,root).userData.live=true
+}
+// The iconic badge: three slanted stripes, then M5 in silver. Drawn as shapes, so it stays sharp.
+function drawM5(c,x,y,h,plate){
+ c.save();c.translate(x,y);c.scale(h/100,h/100)
+ if(plate){c.beginPath();c.roundRect(-34,-26,418,152,20);const g=c.createLinearGradient(0,-26,0,126);g.addColorStop(0,'#c9ced3');g.addColorStop(.5,'#71777e');g.addColorStop(1,'#b8bec4');c.fillStyle=g;c.fill();c.beginPath();c.roundRect(-26,-18,402,136,14);c.fillStyle='#08090b';c.fill()}
+ const leg=(x,w,col)=>{c.beginPath();c.moveTo(x,0);c.lineTo(x+w,0);c.lineTo(x+w+46,100);c.lineTo(x+46,100);c.closePath();c.fillStyle=col;c.fill()}
+ leg(0,25,'#6db1ea');leg(28,25,'#1c4a9c');leg(56,25,'#e2222b')
+ const s=c.createLinearGradient(0,0,0,100);s.addColorStop(0,'#ffffff');s.addColorStop(.48,'#cfd5da');s.addColorStop(.52,'#a7aeb5');s.addColorStop(1,'#eef1f3');c.fillStyle=s
+ c.fill(new Path2D('M84 0H126L164 56L202 0H234V100H202V46L172 90H156L126 46V100H130Z'));c.fill(new Path2D('M250 0H352V24H280V38H330Q354 38 354 60V78Q354 100 330 100H250V76H324V62H250Z'));c.restore()}
+let badge
+function badgeMat(){if(badge)return badge;const t=document.createElement('canvas');t.width=512;t.height=164;drawM5(t.getContext('2d'),46,32,100,true);const x=new T.CanvasTexture(t);x.colorSpace=T.SRGBColorSpace;x.anisotropy=8;return badge=new T.MeshBasicMaterial({map:x,transparent:true})}
+// ---- called for each model as it is loaded, before its parts are merged ----
+function prepare(gltf,rig,root,i){
+ const J=gltf.parser.json,raw=atob(SHADE[i]),first=[];let n=0
+ J.meshes.forEach((m,a)=>{first[a]=[];m.primitives.forEach((q,b)=>{first[a][b]=n;n+=J.accessors[q.attributes.POSITION].count})})
+ if(n!==raw.length)console.error('Car light data does not fit the model',i,n,raw.length)
+ const list=[],ring=[],spec=SPEC[i];rig.traverse(o=>{if(o.isMesh)list.push(o)})
+ const used=new Set
+ for(const o of list){
+  const at=gltf.parser.associations.get(o);if(!at)continue
+  if(used.has(o.geometry))o.geometry=o.geometry.clone();used.add(o.geometry)
+  const g=o.geometry,count=g.attributes.position.count,s=new Float32Array(count),wheel=[],from=first[at.meshes][at.primitives||0];let steer=0
+  for(let k=0;k<count;k++){const b=raw.charCodeAt(from+k);s[k]=Math.max(1,b&127)/127;if(b>127){wheel[k]=1;steer++}}
+  g.setAttribute('shade',new T.BufferAttribute(s,1))
+  if(!steer)continue
+  if(steer===count){ring.push(o);continue}
+  const ix=g.index,keep=[],turn=[];for(let k=0;k<ix.count;k+=3)(wheel[ix.getX(k)]?turn:keep).push(ix.getX(k),ix.getX(k+1),ix.getX(k+2))
+  const two=new T.BufferGeometry,map=new Map,order=[];for(const a of turn)if(!map.has(a)){map.set(a,order.length);order.push(a)}
+  for(const [name,a] of Object.entries(g.attributes)){const d=new Float32Array(order.length*a.itemSize);order.forEach((q,k)=>{for(let c=0;c<a.itemSize;c++)d[k*a.itemSize+c]=a.getComponent(q,c)});two.setAttribute(name,new T.BufferAttribute(d,a.itemSize))}
+  two.setIndex(turn.map(a=>map.get(a)));g.setIndex(keep)
+  const w=new T.Mesh(two,o.material);w.castShadow=o.castShadow;w.receiveShadow=true;o.parent.add(w);w.position.copy(o.position);w.quaternion.copy(o.quaternion);w.scale.copy(o.scale);ring.push(w)
+ }
+ root.updateMatrixWorld(true)
+ // light and dark leather of the M5, told apart by the grey patch of its texture and by place
+ for(const o of list)if(/bM_Interior_Max1/.test(o.material.name)){const g=o.geometry,u=g.attributes.uv,q=g.attributes.position,d=new Float32Array(q.count),a=new V
+  for(let k=0;k<q.count;k++){const x=u.getX(k)-Math.floor(u.getX(k)),y=u.getY(k)-Math.floor(u.getY(k));if(x<.94||x>.971||y<.0148||y>.034)continue;a.fromBufferAttribute(q,k).applyMatrix4(o.matrixWorld);const X=abs(a.x);d[k]=(X>.09&&X<.70&&a.z>-.42&&a.z<.46&&a.y>.40||a.z>.52&&X<.665)?1:2}
+  g.setAttribute('part',new T.BufferAttribute(d,1))}
+ for(const o of ring)if(/bM_Interior_Max1/.test(o.material.name)&&!o.geometry.attributes.part)o.geometry.setAttribute('part',new T.BufferAttribute(new Float32Array(o.geometry.attributes.position.count),1))
+ // the steering column: its axis is the direction in which the ring is thinnest
+ const pts=[];for(const o of ring){o.updateMatrixWorld(true);const q=o.geometry.attributes.position;for(let k=0;k<q.count;k++)pts.push(new V().fromBufferAttribute(q,k).applyMatrix4(o.matrixWorld))}
+ const mid=new V;for(const p of pts)mid.add(p);mid.divideScalar(pts.length);let yy=0,yz=0,zz=0;for(const p of pts){const y=p.y-mid.y,z=p.z-mid.z;yy+=y*y;yz+=y*z;zz+=z*z}
+ const tilt=.5*Math.atan2(2*yz,yy-zz),axis=new V(0,-sin(tilt),cos(tilt)),flat=facing(axis.toArray()),inv=flat.clone().invert(),b=new T.Box3().setFromPoints(pts.map(p=>p.clone().applyMatrix4(inv)))
+ const column=new T.Group,steer=new T.Group;root.add(column);column.add(steer);column.quaternion.setFromRotationMatrix(flat);column.position.copy(b.getCenter(new V).applyMatrix4(flat));column.updateMatrixWorld(true);for(const o of ring)steer.attach(o);batchRigid(steer)
+ // mirrors, dials and screens
+ const view=new T.MeshBasicMaterial({map:back.texture});for(const m of spec.mirrors)face(root,list,m,view)
+ const cv=document.createElement('canvas');[cv.width,cv.height]=spec.board;const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;tx.minFilter=T.LinearFilter;tx.generateMipmaps=false;tx.anisotropy=4
+ const lit=new T.MeshBasicMaterial({map:tx,transparent:true,toneMapped:false}),[W,H]=spec.board
+ for(const [at,nn,size,[x,y,w,h]] of spec.screens)panel(root,[at,nn,size],lit,[x/W,1-(y+h)/H,w/W,h/H])
+ if(spec.dials)face(root,list,spec.dials,lit)
+ for(const q of spec.badges||[])panel(root,q,badgeMat())
+ cabins[i]={steer,board:cv.getContext('2d'),tx,view}
+ // materials
+ const seen=new Set;root.traverse(o=>{if(!o.isMesh||seen.has(o.material))return;const m=o.material;seen.add(m)
+  if(/Interior|ManufacturerPlate/.test(m.name)){cabinFinish(m,i===1);m.userData.cabin=true;if(/Tilling/.test(m.name)){cabins[i].cloth=m;m.map=null;m.vertexColors=false;m.metalness=0;m.specularColor?.set(0xffffff)}}
+  else if(/Glass_WindowFront|Window_Material/.test(m.name))glass(m,.34)
+  else if(/LightGlassNormal_Clear/.test(m.name))glass(m,.06)
+  else if(/RED_GLASS|OuterRed|LightGlass_Red/.test(m.name)){m.color.setHex(0x6a0204);m.opacity=.70;m.roughness=.04;m.metalness=0;m.emissive.setHex(0xff1a0a);m.userData.tail=[.10,1.5];m.emissiveIntensity=.10}
+  else if(/LightA_Material|LightBucket/.test(m.name)){m.emissiveMap=m.map;m.emissive.setHex(0xffffff);m.userData.tail=[.55,3.2];m.emissiveIntensity=.55;lamps(m,i===0)}
+  else if(/Wheel1A/.test(m.name)&&i===0)m.roughness=.62
+ })
+}
+// The white rings and points in the headlights
+const day={value:1}
+function lamps(m,bar){m.customProgramCacheKey=()=>'lamps'+bar;m.onBeforeCompile=sh=>{sh.uniforms.day=day;top(sh,'uniform float day;');sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+(bar?'if(vCar.y>.62&&vCar.z>1.2)diffuseColor.rgb*=vec3(.55,.012,.012);':'')).replace('#include <emissivemap_fragment>',`{float k=dot(texture2D(emissiveMap,vEmissiveMapUv).rgb,vec3(.333));totalEmissiveRadiance=vCar.z<-1.2?vec3(.86,.94,1.)*day*2.4*smoothstep(.62,.95,k):${bar?'vCar.y>.62&&vCar.z>1.2?vec3(1.,.045,.02)*emissive.r*smoothstep(.35,.85,k):':''}vec3(0.);}`)}}
+// After merging, bring the pieces into the car's own space, so that vCar is in metres from the middle of the car
+function settle(rig,root){
+ rig.updateMatrix();for(const o of [...rig.children]){if(!o.isMesh)continue;o.geometry.applyMatrix4(rig.matrix);root.add(o);o.updateMatrixWorld(true)}
+ rig.removeFromParent()
+}
+// Rivals are always seen from outside, so their windows keep their reflections
+function outside(root){const known=new Map;root.traverse(o=>{const g=o.isMesh&&o.material.userData.glass;if(!g)return;if(!known.has(o.material)){const m=o.material.clone();glass(m,g,{value:1});known.set(o.material,m)}o.material=known.get(o.material)})}
+// ---- the garage as the car sees it: a picture of the hall with studio light panels all round, and the car mirrored in the polished floor ----
+function hall(studio){
+ const target=new T.WebGLCubeRenderTarget(512,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),cube=new T.CubeCamera(.05,120,target),panels=new T.Group
+ for(const [x,y,z,w,h,k] of [[0,6.6,0,1.5,9,5],[-3.6,5.6,0,.8,8,7],[3.6,5.6,0,.8,8,7],[-9,2.6,-5,.7,4.2,8],[9,2.6,-5,.7,4.2,8],[-9,2.6,5,.7,4.2,8],[9,2.6,5,.7,4.2,8],[0,3,-11,7,.7,5],[0,3,11,7,.7,5]]){
+  const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({side:T.DoubleSide,color:new T.Color(k,k*1.01,k*1.04)}));o.position.set(x,y,z);o.lookAt(0,y>5?0:1.2,y>5?z:0);if(y>5){o.rotation.set(PI/2,0,0)}panels.add(o)}
+ let seen='';const glossy=new T.WebGLRenderTarget(1024,576,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,samples:4}),low=new T.PerspectiveCamera,tint=new T.Color
+ const uni=Scenery.gloss
+ return {map:target.texture,
+  fresh(car){const key=courseId+$('lightSet').value+(Scenery.ready?1:0);if(key===seen)return;seen=key;car.visible=false;studio.add(panels);const bright=({studio:1,day:.9,night:.34})[$('lightSet').value];panels.children.forEach(o=>{o.userData.c??=o.material.color.clone();o.material.color.copy(o.userData.c).multiplyScalar(bright)});cube.position.set(0,.8,0);cube.update(R,studio);panels.removeFromParent();car.visible=true},
+  look(cam,car){const W=R.domElement.width,H=R.domElement.height,k=Math.min(1,1280/W);if(glossy.width!==Math.round(W*k))glossy.setSize(Math.round(W*k),Math.round(H*k))
+   low.copy(cam,false);low.projectionMatrix.copy(cam.projectionMatrix);low.projectionMatrix.elements[9]*=-1;low.projectionMatrixInverse.copy(low.projectionMatrix).invert();low.position.set(cam.position.x,-cam.position.y,cam.position.z);low.up.set(0,1,0);low.lookAt(0,-.71,0);low.updateMatrixWorld(true)
+   const off=studio.children.filter(o=>o!==car&&!o.isLight&&o.visible);off.forEach(o=>o.visible=false);const fog=studio.fog,a=R.getClearAlpha();R.getClearColor(tint);studio.fog=null;R.setClearColor(0,0);R.setRenderTarget(glossy);R.clear();R.render(studio,low);R.setRenderTarget(null);R.setClearColor(tint,a);studio.fog=fog;off.forEach(o=>o.visible=true)
+   uni.mirror.value=glossy.texture;uni.size.value.set(W,H)}}
+}
+// ---- colours from the Customize page ----
+function dress(u){colours.seat.value.set(u.cabinSeat);colours.seam.value.set(u.trimColor);cabins[0]?.cloth?.color.set(u.cabinSeat)}
+// ---- dials ----
+const TAU=PI*2,text=(c,s,x,y,size,col='#fff',face='Road',al='center')=>{c.textAlign=al;c.fillStyle=col;c.font=(face==='Race'?'italic 900 ':'600 ')+size+'px '+face;c.fillText(s,x,y)}
+function dial(c,x,y,r,o){ // o: a,b sweep · n steps · label · red from
+ const at=k=>o.a+(o.b-o.a)*k/o.n,xy=(k,q)=>[x+sin(at(k))*r*q,y-cos(at(k))*r*q]
+ if(o.red!==undefined){c.beginPath();c.arc(x,y,r*.955,at(o.red)-PI/2,at(o.n)-PI/2);c.strokeStyle='#e3201b';c.lineWidth=r*.055;c.stroke()}
+ for(let k=0;k<=o.n*5;k++){const big=k%5===0,q=k/5;c.beginPath();c.moveTo(...xy(q,.985));c.lineTo(...xy(q,big?.86:.93));c.lineWidth=r*(big?.026:.012);c.strokeStyle=big?'#f4f6f8':o.minor;c.stroke()}
+ c.textBaseline='middle';for(let k=0;k<=o.n;k++)if(!o.skip||k%o.skip===0){const [X,Y]=xy(k,.70);text(c,o.label(k),X,Y,r*o.size,o.red!==undefined&&k>=o.red?'#ff5a4e':'#f2f5f7')}
+ c.textBaseline='alphabetic'}
+function needle(c,x,y,r,o,k,col){const a=o.a+(o.b-o.a)*clamp(k,0,o.n)/o.n;c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(-r*.022,r*.12);c.lineTo(-r*.007,-r*.90);c.lineTo(r*.007,-r*.90);c.lineTo(r*.022,r*.12);c.closePath();c.shadowColor='#000';c.shadowBlur=r*.05;c.fillStyle=col;c.fill();c.restore()}
+// A navigation picture: the road ahead, heading up
+function nav(c,x,y,w,h,col){
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#13202b');g.addColorStop(1,'#0a1118');c.fillStyle=g;c.fillRect(x,y,w,h)
+ const a=angle(s),o=p(s),cx=x+w*.68,cy=y+h*.80,k=h/230;c.beginPath();for(let j=-40;j<=300;j+=6){const m=circuit?s+j:clamp(s+j,0,L),q=p(m).sub(o);c.lineTo(cx+k*(q.x*cos(a)+q.z*sin(a)),cy+k*(q.z*cos(a)-q.x*sin(a)))}
+ c.lineJoin=c.lineCap='round';c.strokeStyle='#e8eef3';c.lineWidth=h*.075;c.stroke();c.strokeStyle=col;c.lineWidth=h*.045;c.stroke()
+ c.beginPath();c.moveTo(cx,cy-h*.07);c.lineTo(cx-h*.05,cy+h*.05);c.lineTo(cx,cy+h*.022);c.lineTo(cx+h*.05,cy+h*.05);c.closePath();c.fillStyle='#fff';c.fill();c.strokeStyle='#0a1118';c.lineWidth=2;c.stroke()
+ text(c,courseLabel(),x+h*.10,y+h*.20,h*.105,'#fff','Road','left');text(c,(Math.max(0,L*lapCount-s)/1000).toFixed(2),x+h*.10,y+h*.52,h*.25,'#fff','Road','left');text(c,'km to go',x+h*.10,y+h*.66,h*.085,'#93a6b5','Road','left');text(c,fmt(t),x+h*.10,y+h*.90,h*.12,'#d9e3ea','Road','left')
+ c.restore()}
+const GT={a:-2.18,b:2.18,n:10,red:9,minor:'#d8b23a',size:.17,label:k=>k},SPD={a:-2.30,b:2.30,n:11,minor:'#8a949c',size:.135,skip:1,label:k=>k*30},REV={a:-2.30,b:2.30,n:8,red:7,minor:'#8a949c',size:.17,label:k=>k}
+function board911(c){
+ c.clearRect(0,0,768,512);c.beginPath();c.arc(192,192,191,0,TAU);const g=c.createRadialGradient(192,192,60,192,192,191);g.addColorStop(0,'#15181b');g.addColorStop(1,'#050607');c.fillStyle=g;c.fill();c.lineWidth=5;c.strokeStyle='#5b6167';c.stroke()
+ dial(c,192,192,178,GT);text(c,'GT3',192,316,34,'#c9ced2','Race');needle(c,192,192,178,GT,rpm/1000,'#ffd21f')
+ c.beginPath();c.arc(192,192,72,0,TAU);c.fillStyle='#07090b';c.fill();c.lineWidth=3;c.strokeStyle='#3b4147';c.stroke();text(c,Math.round(v*3.6),192,204,62);text(c,'km/h',192,228,18,'#9aa6b0');text(c,reverse?'R':gear,192,146,30,'#ffd21f')
+ nav(c,384,0,384,218,'#ef3a2a')
+ c.fillStyle='#07090b';c.fillRect(384,218,384,121)
+ text(c,circuit?'LAP':'ROUTE',392,248,13,'#8b98a3','Road','left');text(c,circuit?(Math.min(lapCount,Math.floor(Math.max(0,s)/L)+1)+'/'+lapCount):Math.round(clamp(s/L,0,1)*100)+'%',392,276,25,'#fff','Road','left')
+ text(c,'G-FORCE',760,248,13,'#8b98a3','Road','right');text(c,Math.min(9.9,Math.hypot(acc,corner)/9.81).toFixed(1),760,276,25,'#fff','Road','right')
+}
+function boardM5(c){
+ c.clearRect(0,0,768,560);nav(c,0,0,730,268,'#3aa0ff');c.fillStyle='#06080a';c.fillRect(0,270,768,290)
+ for(const [x,o,val,unit] of [[208,SPD,v*3.6/30,'km/h'],[560,REV,rpm/1000,'x1000']]){c.beginPath();c.arc(x,415,129,0,TAU);const g=c.createRadialGradient(x,415,30,x,415,129);g.addColorStop(0,'#1b2026');g.addColorStop(1,'#07090c');c.fillStyle=g;c.fill();c.lineWidth=3;c.strokeStyle='#7f8a94';c.stroke();dial(c,x,415,124,o);text(c,unit,x,470,17,'#93a0ab');needle(c,x,415,121,o,val,'#ff4a2e');c.beginPath();c.arc(x,415,21,0,TAU);c.fillStyle='#14181d';c.fill()}
+ text(c,Math.round(v*3.6),384,410,54);text(c,'km/h',384,432,16,'#93a0ab');text(c,reverse?'R':'M'+gear,384,346,44,rpm>6700?'#ff4a2e':'#fff');drawM5(c,342,490,24,false)
+}
+let tick=0
+function boards(now){const k=cabins[choice];if(!k)return;k.steer.rotation.z=garage?0:-frontAngle()*7.7;if(!now&&tick++%2)return;(choice?boardM5:board911)(k.board);k.tx.needsUpdate=true}
+// What the mirrors show: one wide picture of the road behind, of which each mirror takes its part
+function behind(hallNow){if(hallNow){rear.position.set(0,1.25,1.5);rear.lookAt(0,1.6,12);car.visible=false;R.setRenderTarget(back);R.render(hallNow,rear);R.setRenderTarget(null);car.visible=true;return}rear.position.copy(p(s,w,1.23));rear.lookAt(p(s-12,w,1));const was=car.visible;car.visible=false;R.setRenderTarget(back);R.render(S,rear);R.setRenderTarget(null);car.visible=was}
+function eye(out){const q=SPEC[choice];return out.set(...q.eye)}
+const inside=on=>{pane.value=on?0:1}
+const tails=root=>{const l=new Set;root.traverse(o=>{if(o.isMesh&&o.material.userData.tail)l.add(o.material)});return [...l]}
+const glow=(list,on)=>{for(const m of list)m.emissiveIntensity=m.userData.tail[+!!on]}
+return {prepare,settle,outside,hall,flakes,flake,lacquer,dress,boards,behind,eye,inside,tails,glow,drawM5,back,get spec(){return SPEC[choice]}}
+})()
