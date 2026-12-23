@@ -1,8 +1,8 @@
-# Drive X • Alpine Series
+# Drive X
 
 ![Drive X dashboard showing the silver 911 GT3 RS with red wheels and the four main menu options](Dashboard.jpg)
 
-Race three AI drivers or chase your best time across three alpine roads. Choose the Porsche 911 GT3 RS conversion or the BMW M5 and personalize the car before you drive.
+Race three AI drivers or chase your best time across three mountain roads. Choose the Porsche 911 GT3 RS conversion or the BMW M5 and personalize the car before you drive.
 
 ## How to play
 
