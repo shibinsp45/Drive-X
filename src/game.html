@@ -7,7 +7,9 @@ if(location.protocol.startsWith('http')){const l=document.createElement('link');
 (()=>{
  const tell=m=>parent.postMessage('drivex:'+m,'*')
  if(new URLSearchParams(location.search).has('frame')){
-  if(parent!==window){tell('alive');addEventListener('click',e=>{if(!e.target.closest?.('input,select,a'))tell('tap')},true)}
+  if(parent!==window){tell('alive');addEventListener('click',e=>{if(!e.target.closest?.('input,select,a'))tell('tap')},true)
+   // letting go of a held button or of a swipe is no click, but it is a touch the browser accepts for full screen
+   addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&e.target.closest?.('#drivePad,canvas'))tell('tap')},true)}
   return}
  if(location.hash==='#plain'||!matchMedia('(pointer:coarse), (hover:none) and (any-pointer:coarse)').matches)return
  window.stop() // this copy only holds the frame: do not load the rest of it. (The body tag above comes first because a page stopped without one never paints.)
@@ -15,12 +17,16 @@ if(location.protocol.startsWith('http')){const l=document.createElement('link');
   const css=document.createElement('style');css.textContent='html,body{margin:0;height:100%;overflow:hidden;background:#04080f;touch-action:none;overscroll-behavior:none}iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#04080f}'
   const root=document.documentElement,frame=document.createElement('iframe'),url=new URL(location.href)
   const plain=()=>{location.hash='plain';location.reload()} // a browser that refuses the frame gets the ordinary page instead
-  let alive=false,full=true,left=false
+  let alive=false,left=false,wide=0,high=0
   // How far a camera notch and the home bar reach into the picture. A frame cannot ask that itself, so it is told, turned the way it is turned.
   const probe=document.createElement('i');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'
   function edges(up){const q=getComputedStyle(probe),e=['Top','Right','Bottom','Left'].map(k=>parseFloat(q['padding'+k])||0),turned=!up?e:left?[e[3],e[0],e[1],e[2]]:[e[1],e[2],e[3],e[0]]
    try{const to=frame.contentDocument.documentElement.style;let fresh=false;['t','r','b','l'].forEach((k,i)=>{const v=turned[i]+'px';if(to.getPropertyValue('--e'+k)!==v){to.setProperty('--e'+k,v);fresh=true}});if(fresh)frame.contentWindow.dispatchEvent(new Event('resize'))}catch{}}
+  // The keyboard of an upright phone may take so much height that the page looks wider than tall. The phone was not turned then, so the picture stays.
+  const typing=()=>{try{return frame.contentDocument.activeElement.matches('input:not([type=range],[type=checkbox])')}catch{return false}}
   function place(){const w=innerWidth,h=innerHeight,up=h>w,css=frame.style,turn=((screen.orientation?.angle??window.orientation??0)+360)%360
+   if(!up&&w===wide&&high>w&&typing())return
+   wide=w;high=h
    if(!up&&turn%180)left=turn===270 // so the picture stays where it is when the phone turns its screen upright in a sharp bend
    css.width=(up?h:w)+'px';css.height=(up?w:h)+'px'
    css.transform=!up?'none':left?`translate(0,${h}px) rotate(-90deg)`:`translate(${w}px,0) rotate(90deg)`;if(alive)edges(up)}
@@ -30,11 +36,10 @@ if(location.protocol.startsWith('http')){const l=document.createElement('link');
   addEventListener('message',e=>{
    if(e.source!==frame.contentWindow)return
    if(e.data==='drivex:alive'){alive=true;frame.focus();place()}
-   if(e.data==='drivex:go')full=true // a new race is played on the full screen again
    const ask=root.requestFullscreen||root.webkitRequestFullscreen
-   if((e.data==='drivex:tap'||e.data==='drivex:go')&&full&&ask&&!document.fullscreenElement&&!document.webkitFullscreenElement)
+   if(e.data==='drivex:tap'&&ask&&!document.fullscreenElement&&!document.webkitFullscreenElement)
     Promise.resolve(ask.call(root,{navigationUI:'hide'})).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{}).then(place)})
-  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)full=false;place()}) // whoever leaves full screen is not pulled back in
+  document.addEventListener('fullscreenchange',place) // a stray back swipe ends full screen; the next tap brings it back
   // Screen rotation switched off and the phone turned the other way round: turn the picture over
   addEventListener('deviceorientation',e=>{const x=-Math.cos((e.beta||0)*Math.PI/180)*Math.sin((e.gamma||0)*Math.PI/180);if(innerHeight>innerWidth&&Math.abs(x)>.66&&left!==(x<0)){left=x<0;place()}})
   frame.title='Drive X';frame.allow='fullscreen; autoplay; gamepad; screen-wake-lock; accelerometer; gyroscope; magnetometer';frame.allowFullscreen=true
@@ -6747,17 +6752,16 @@ function finishLoad(){
 function showroom(){waitingRoute=0;leaving++;Sharp.drive(false);$('curtain').hidden=true;lastProbe=-999;imports.forEach(obj=>obj.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.material.envMap=studioMap;o.material.envMapIntensity=1.05}}));routePage(false);ready&& (lastGarage=-99);document.body.classList.remove("driver");
 $('menu').close();state=0;garage=true;K={};reverse=false;holdBrake=0;s=v=w=yaw=steer=slip=t=lateral=spin=acc=corner=0;gear=1;rpm=1000;view=4;orbit=-2.36;elev=.17;camAngle=angle(0);lookX=lookY=0;document.body.classList.add('selecting');choose(choice)}
 $('prev').onclick=()=>choose(choice-1);$('next').onclick=()=>choose(choice+1);$('change').onclick=showroom;$('dashBack').onclick=()=>{const n=Career.live<0?'race':'levels';showroom();Career.page(n)}
-const goFull=()=>{if(parent!==window)parent.postMessage('drivex:go','*')}
-// Safari on the iPhone keeps its bars on every web page; only a game opened from the home screen gets the whole screen there. Said once, and in the help.
+// Safari on the iPhone keeps its bars on every web page; only a game opened from the home screen gets the whole screen there. A page inside another app may not have it either. Said once, and in the help.
 {let host=window;try{if(parent.document)host=parent}catch{}
  const page=host.document.documentElement,app=host.navigator.standalone||['standalone','fullscreen'].some(m=>host.matchMedia('(display-mode:'+m+')').matches)
- if(TOUCH&&!app&&location.protocol.startsWith('http')&&!page.requestFullscreen&&!page.webkitRequestFullscreen){
-  $('fullHelp').textContent='Share, then Add to Home Screen'
+ const can=(page.requestFullscreen||page.webkitRequestFullscreen)&&(host.document.fullscreenEnabled||host.document.webkitFullscreenEnabled)
+ if(TOUCH&&!app&&location.protocol.startsWith('http')&&!can){
+  const apple='standalone'in host.navigator,say=apple?'Share, then Add to Home Screen':'Open in Chrome',note=$('homeTip').querySelector('span')
+  $('fullHelp').textContent=say;note.lastChild.data=say;if(!apple)$('homeTip').querySelector('svg').remove()
   if(!Save.get('homeTip',false)){$('homeTip').hidden=false;$('homeTip').onclick=()=>{Save.set('homeTip',true);$('homeTip').hidden=true}}}}
-$('resume').addEventListener('click',goFull)
 $('race').onclick=()=>{
  if(!ready||waitingRoute===3||Tilt.before(()=>$('race').onclick()))return
- goFull()
  Career.arm();routeLoad();const id=+$('course').value,turn=++leaving
  if(!audio&&window.AudioContext)initSound();audio?.resume() // phones allow sound only from a tap
  if(roadHere&&Scenery.has(id)&&built===id&&!Later.left&&!Tilt.asking){setOff(id);return}
