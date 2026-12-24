@@ -15,22 +15,22 @@ const image=id=>kept[id]??=insist(()=>new Promise((ok,no)=>{const i=new Image();
 // The intro film: in 4K where the machine plays that without effort and the line is quick, small on phones. It starts while the rest is still arriving.
 // If it stands still or drops its pictures all the same, the next smaller one goes on from the same moment.
 const has=k=>web?films?.[k]:own['film-'+k]
-async function easy(type){try{const q=await navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="'+type+'"',width:3840,height:2160,bitrate:7e6,framerate:30}});return q.supported&&q.smooth&&q.powerEfficient}catch{return false}}
+async function easy(type){try{const q=await navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="'+type+'"',width:3840,height:2160,bitrate:7e6,framerate:30}});return q.supported&&q.smooth&&(q.powerEfficient||!web)}catch{return false}}
 async function sizes(){
  const line=web&&navigator.connection||{},small=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600,slow=line.saveData||/2g|3g/.test(line.effectiveType||'')||line.downlink<3,list=[]
- if(!small&&!slow){if(!(line.downlink<9)){if(has('uhd')&&await easy('av01.0.12M.10'))list.push('uhd');else if(has('hevc')&&await easy('hvc1.2.4.L150.B0'))list.push('hevc')}list.push('hd')}
+ if(!small&&!slow){if(!(line.downlink<9)){if(has('uhd')&&await easy('av01.0.12M.10'))list.push('uhd');else if(has('hevc')&&await easy('hvc1.2.4.L153.B0'))list.push('hevc')}list.push('hd')}
  return [...list,'sd'].filter(has)}
 let rolling=null
 const roll=v=>rolling??=sizes().then(list=>new Promise(ok=>{
  let at=0,wait=0
- const put=()=>{const k=list[at];v.dataset.size=k;v.src=web?films[k]:URL.createObjectURL(new Blob([decoded('film-'+k)],{type:'video/mp4'}))}
+ const put=()=>{const k=list[at];v.dataset.size=k;v.src=web?films[k]:URL.createObjectURL(new Blob([decoded('film-'+k)],{type:'video/mp4'}));if(!web)delete own['film-'+k]}
  const smaller=()=>{clearTimeout(wait);wait=0;if(at>=list.length-1)return false;const t=v.currentTime,on=!v.paused&&!v.hidden;at++;put();v.addEventListener('loadedmetadata',()=>{if(t)v.currentTime=t;if(on)v.play().catch(()=>{})},{once:true});return true}
  v.addEventListener('error',e=>{if(smaller())e.stopImmediatePropagation();else ok()},true)
- v.addEventListener('waiting',()=>{if(!wait&&!v.paused&&v.currentTime>.1)wait=setTimeout(()=>{wait=0;if(v.readyState<3&&!v.paused)smaller()},900)})
+ v.addEventListener('waiting',()=>{if(!wait&&!v.paused)wait=setTimeout(()=>{wait=0;if(v.readyState<3&&!v.paused)smaller()},v.currentTime>.1?900:2500)})
  v.addEventListener('playing',()=>{clearTimeout(wait);wait=0})
  v.addEventListener('timeupdate',()=>{const q=v.getVideoPlaybackQuality?.();if(q&&/uhd|hevc/.test(list[at])&&q.totalVideoFrames>50&&q.droppedVideoFrames>q.totalVideoFrames*.35)smaller()})
  v.addEventListener('canplaythrough',ok);v.addEventListener('progress',()=>{if(v.buffered.length&&v.buffered.end(0)>4)ok()})
- v.addEventListener('loadedmetadata',()=>setTimeout(ok,1500)) // iPhones read no further until the film is played
+ if(matchMedia('(pointer:coarse)').matches)v.addEventListener('loadedmetadata',()=>setTimeout(ok,1200)) // iPhones read no further until the film is played
  v.preload='auto';put()}))
 return{web:!!web,roll,lite,address,bytes,image,give(o){own=o},drop(id){delete kept[id];if(own[id])delete own[id]}}
 })()

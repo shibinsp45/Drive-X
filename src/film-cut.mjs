@@ -5,10 +5,10 @@ const dir = path.dirname(fileURLToPath(import.meta.url)), [,, scenes, ...only] =
 const list = SHOTS.flatMap((o, i) => { const n = Math.round(o.sec * FPS), all = Array.from({length: n}, (_, k) => path.join(scenes, `${String(i).padStart(2, '0')}-${String(k).padStart(3, '0')}.jpg`)), gone = all.filter(f => !fs.existsSync(f)); if (gone.length) throw Error(`${o.name}: ${gone.length} of ${n} pictures are missing`); return all; });
 const seen = (w, form) => ['-vf', `scale=${w}:-2:flags=lanczos:in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=${form}`, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an', '-movflags', '+faststart'];
 const MAKE = {
-  uhd: [...seen(3840, 'yuv420p10le'), '-c:v', 'libsvtav1', '-preset', '5', '-crf', process.env.CRF || '33', '-g', '120', '-svtav1-params', 'tune=0'],
+  uhd: [...seen(3840, 'yuv420p10le'), '-c:v', 'libsvtav1', '-preset', '6', '-crf', process.env.CRF || '38', '-g', '120', '-svtav1-params', 'tune=0'],
   hevc: [...seen(3840, process.env.X265 ? 'yuv420p10le' : 'p010le'), ...(process.env.X265 ? ['-c:v', 'libx265', '-preset', 'fast', '-crf', '25', '-x265-params', 'log-level=error:keyint=120'] : ['-c:v', 'hevc_qsv', '-preset', 'veryslow', '-profile:v', 'main10', '-global_quality', '26', '-g', '120']), '-tag:v', 'hvc1'], // made by the Intel graphics chip; X265=1 without one
-  hd: [...seen(1920, 'yuv420p'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '4800k', '-bufsize', '7000k', '-g', '120'],
-  sd: [...seen(1280, 'yuv420p'), '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '27', '-maxrate', '1300k', '-bufsize', '2600k', '-g', '120']};
+  hd: [...seen(1920, 'yuv420p'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '4800k', '-bufsize', '7000k', '-g', '120', '-refs', '4', '-level', '4.1'],
+  sd: [...seen(1280, 'yuv420p'), '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '25', '-maxrate', '2100k', '-bufsize', '4200k', '-g', '120', '-refs', '5', '-level', '3.1']};
 const make = size => new Promise((ok, no) => { const f = path.join(to, size + '.mp4'), t = Date.now(), p = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', ...MAKE[size], f], {stdio: ['pipe', 'inherit', 'inherit'], env: {...process.env, SVT_LOG: '1'}});
   p.on('close', c => c ? no(Error(size + ' failed')) : (console.log(size.padEnd(5), (fs.statSync(f).size / 1048576).toFixed(1), 'MB,', (list.length / FPS).toFixed(1), 's of film, made in', ((Date.now() - t) / 1000).toFixed(0), 's'), ok()));
   p.stdin.on('error', () => {}); Readable.from((function* () { for (const q of list) yield fs.readFileSync(q); })()).pipe(p.stdin); });
