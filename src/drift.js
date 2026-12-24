@@ -1,0 +1,77 @@
+// ---- drift: hold SPACE, or in tilt mode a finger on the road, in a bend. The tail comes round, leaning steers the slide, letting go gives a push. ----
+let drift=0,driftDir=0,driftFor=0,kick=0 // how far the car is in a slide 0-1 · the side it slides to · seconds so far · seconds of push left
+const buzz=ms=>{if(TOUCH&&!muted)try{navigator.vibrate?.(ms)}catch{}}
+const Drift=(()=>{
+let tap=null,until=0
+// A thumb resting on the rim of the phone, or the ball of the hand, is no order
+const stray=e=>e.pointerType==='touch'&&(Math.min(e.clientX,e.clientY,innerWidth-e.clientX,innerHeight-e.clientY)<14||Math.max(e.width,e.height)>90)
+function down(e){if(tap||e.pointerType!=='touch'||!Tilt.on||garage||state!==1)return
+ const mine=tap={id:e.pointerId,x:e.clientX,y:e.clientY,at:e.timeStamp,on:false};setTimeout(()=>{if(tap===mine)mine.on=true},90)}
+// true: this finger drifts. One that moves off at once looks round instead.
+function move(e){if(!tap||e.pointerId!==tap.id)return false
+ if((view===1||view===4)&&e.timeStamp-tap.at<260&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>(tap.on?26:13)){tap=null;return false}return true}
+function up(e,dropped){if(tap?.id!==e.pointerId)return;if(!tap.on&&!dropped)until=t+.55;tap=null}
+const held=()=>!!(tap?.on||t<until)
+const drop=()=>{tap=null;until=0}
+function reset(){drop();drift=driftDir=driftFor=kick=0}
+// Works out this moment of the slide: how hard the tyres push sideways, and how fast the car turns
+function step(dt,turn,want,grip){
+ if(!driftDir&&want&&v>8&&abs(turn)>.07){driftDir=Math.sign(turn);driftFor=0;buzz(12)}
+ if(driftDir&&(!want||v<6)){if(driftFor>.5){kick=Math.min(1.7,.35+driftFor*.5);buzz(25)}driftDir=0}
+ if(driftDir)driftFor+=dt*clamp(driftDir*(angle(s+12)-angle(s-2))*14,0,1) // only a real bend charges the push, not weaving down a straight
+ kick=Math.max(0,kick-dt)
+ drift+=((driftDir?1:0)-drift)*(1-Math.exp(-dt*(driftDir?6:5)));if(drift<.004){drift=0;return null}
+ const nose=Math.atan2(-lateral,Math.max(v,4)),lean=driftDir*turn,aim=driftDir*(.32+.2*clamp(lean,-1,1)) // the angle between where the car points and where it goes
+ const side=grip*.93*(driftDir?driftDir*clamp(.5+.62*lean,-.35,1):clamp(turn*1.3,-1,1))
+ return {side,spin:side/Math.max(v,7)+(aim-nose)*4.6,scrub:3.4*abs(nose)}}
+// ---- tyre marks on the road and smoke behind the wheels ----
+const MARKS=260,PUFFS=120,trail=new Float32Array(MARKS*12),shade=new Float32Array(MARKS*4),index=[];let at=0,last=[null,null],puff=0,gone=0
+for(let i=0;i<MARKS;i++)index.push(i*4,i*4+1,i*4+2,i*4+2,i*4+1,i*4+3)
+const ribbon=new T.BufferGeometry();ribbon.setAttribute('position',new T.BufferAttribute(trail,3));ribbon.setAttribute('dark',new T.BufferAttribute(shade,1));ribbon.setIndex(index)
+const rubber=new T.Mesh(ribbon,new T.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:T.DoubleSide,
+ vertexShader:'attribute float dark;varying float vDark;void main(){vDark=dark;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vDark;void main(){gl_FragColor=vec4(.012,.012,.014,vDark);}'}))
+const where=new Float32Array(PUFFS*3),look=new Float32Array(PUFFS*2),puffs=Array.from({length:PUFFS},()=>({age:9,life:1,x:0,y:-50,z:0,vx:0,vy:0,vz:0,size:1,thick:0}))
+const cloud=new T.BufferGeometry();cloud.setAttribute('position',new T.BufferAttribute(where,3));cloud.setAttribute('look',new T.BufferAttribute(look,2))
+const smoke=new T.Points(cloud,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{scale:{value:700},tone:{value:new T.Color(.78,.8,.83)}},
+ vertexShader:'attribute vec2 look;uniform float scale;varying float vA;void main(){vA=look.y;vec4 q=modelViewMatrix*vec4(position,1.);gl_PointSize=min(420.,look.x*scale/max(.6,-q.z));gl_Position=projectionMatrix*q;}',
+ fragmentShader:'uniform vec3 tone;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c)*2.,n=.5+.5*sin(c.x*9.+vA*31.)*sin(c.y*8.-vA*23.);gl_FragColor=vec4(tone,vA*(.72+.28*n)*smoothstep(1.,.12,d));}'}))
+for(const o of [rubber,smoke]){o.frustumCulled=false;o.visible=false;S.add(o)}smoke.renderOrder=3
+const wheel=new V(),near=new V()
+function clear(){shade.fill(0);trail.fill(0);last=[null,null];for(const q of puffs)q.age=9;ribbon.attributes.position.needsUpdate=ribbon.attributes.dark.needsUpdate=true;rubber.visible=smoke.visible=false}
+function frame(dt){
+ if(garage){rubber.visible=smoke.visible=false;return}
+ const bite=clamp((abs(lateral-1.36*spin)-1.5)/4,0,1)*clamp(v/7,0,1),on=state===1&&!reverse&&bite>.05
+ for(let k=0;k<2;k++){
+  if(!on){last[k]=null;continue}
+  wheel.set((k?1:-1)*[.80,.79][choice],0,[1.24,1.47][choice]);car.localToWorld(wheel);wheel.y=height(s)+.035+(wheel.y-car.position.y)
+  const before=last[k];if(before&&before.distanceTo(wheel)<.34)continue
+  if(before&&before.distanceTo(wheel)<4){
+   near.subVectors(wheel,before).normalize();const x=-near.z*.12,z=near.x*.12,i=at*12;at=(at+1)%MARKS
+   trail.set([before.x-x,before.y,before.z-z,before.x+x,before.y,before.z+z,wheel.x-x,wheel.y,wheel.z-z,wheel.x+x,wheel.y,wheel.z+z],i);shade.fill(.66*bite,i/3,i/3+4)
+   for(let j=1;j<40;j++){const old=(at+j)%MARKS*4;for(let n=0;n<4;n++)shade[old+n]*=.95}
+   ribbon.attributes.position.needsUpdate=ribbon.attributes.dark.needsUpdate=true;rubber.visible=true}
+  last[k]=wheel.clone()
+  if(bite>.16&&(gone=(gone+1)%5)<2){const q=puffs[puff=(puff+1)%PUFFS],r=Math.random;Object.assign(q,{age:0,life:.9+r()*.8,x:wheel.x+(r()-.5)*.3,y:wheel.y+.16,z:wheel.z+(r()-.5)*.3,vx:(r()-.5)*1.4+sin(angle(s))*v*.16,vy:.5+r()*.8,vz:(r()-.5)*1.4-cos(angle(s))*v*.16,size:.8+r()*.6,thick:.3+.34*bite})}}
+ let alive=false
+ puffs.forEach((q,i)=>{q.age+=dt;const k=q.age/q.life;if(k>=1){look[i*2+1]=0;return}
+  alive=true;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.vx*=1-dt*1.6;q.vz*=1-dt*1.6
+  where[i*3]=q.x;where[i*3+1]=q.y;where[i*3+2]=q.z;look[i*2]=q.size*(1+k*3.4);look[i*2+1]=q.thick*(1-k)*Math.min(1,k*7)})
+ smoke.visible=alive;if(alive){cloud.attributes.position.needsUpdate=cloud.attributes.look.needsUpdate=true;R.getDrawingBufferSize(size);smoke.material.uniforms.scale.value=size.y*.5*C.projectionMatrix.elements[5];smoke.material.uniforms.tone.value.setRGB(.78,.8,.83).multiplyScalar(1-.62*Roads.inTunnel(courseId,s))}
+ const box=$('slideHUD'),shown=driftDir&&drift>.45||kick>0;box.hidden=!shown;if(shown){const push=!driftDir;box.classList.toggle('push',push);box.classList.toggle('ready',!push&&driftFor>.5);box.firstChild.textContent=push?'BOOST':'DRIFT';box.lastChild.firstChild.style.transform='scaleX('+(push?kick/1.7:Math.min(1,.06+driftFor/2.7)).toFixed(3)+')'}}
+const size=new T.Vector2()
+return {stray,down,move,up,held,drop,reset(){reset();clear()},step,frame}
+})()
+// ---- while a race runs, a stray touch must not open, select, zoom or leave anything ----
+if(TOUCH)for(const w of new Set([window,parent]))try{for(const kind of ['contextmenu','gesturestart','dragstart','selectstart'])w.document.addEventListener(kind,e=>{if(!e.target.closest?.('input,textarea'))e.preventDefault()},{passive:false})}catch{}
+addEventListener('click',e=>{if(state===1&&!garage&&e.target.closest?.('a'))e.preventDefault()},true)
+// The finger that was still driving when the results came up must not press what appears under it
+let quietUntil=0,touchedAt=0
+addEventListener('pointerdown',e=>{touchedAt=performance.now()},true)
+addEventListener('click',e=>{if(TOUCH&&e.isTrusted&&touchedAt<quietUntil){e.preventDefault();e.stopPropagation()}},true)
+// Safari goes back a page when a finger comes in from the rim; a race keeps such a touch for itself
+if(TOUCH)addEventListener('touchstart',e=>{if(state===1&&!garage&&e.cancelable&&e.target===R.domElement)e.preventDefault()},{passive:false})
+// The back button, or a swipe in from the edge, pauses the race instead of leaving the game
+let backHeld=false
+function holdBack(){if(!TOUCH||backHeld)return;try{history.pushState({race:1},'');backHeld=true}catch{}}
+addEventListener('popstate',()=>{if(!backHeld)return;backHeld=false;if(state===1&&!garage)stop()})
+

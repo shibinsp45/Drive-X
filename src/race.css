@@ -24,11 +24,9 @@
 @media(min-width:1001px) and (min-height:560px) and (pointer:fine){
  #shop{--bar:min(clamp(76px,6.3vw,136px),13vh);--go:clamp(176px,15.5vw,340px)}
  #shop .top{top:3.4%}#shop .top b{font-size:clamp(34px,3.7vw,76px)}#shop .top button{font-size:clamp(14px,1.12vw,24px);padding:.7em 1em}#shop .top button span{font-size:inherit}#shop #driverBtn{max-width:17vw}
- #shop #choices,#shop #setup{top:13.5%;bottom:auto;height:var(--bar);box-sizing:border-box}
- #shop #setup{right:calc(5% + var(--go) + 12px);align-items:center;gap:clamp(10px,.95vw,20px);padding:0 clamp(12px,1.15vw,24px);border-radius:3px;background:#08111eeb}
- #shop #setup label{font-size:clamp(12px,.92vw,19px);letter-spacing:.12em;color:#c3d2e3}#shop #setup select{font-size:clamp(17px,1.42vw,31px);padding:.4em .35em;margin-top:.25em;cursor:pointer}
- #shop #choices button{height:var(--bar);min-width:calc(var(--bar)*.82);font-size:clamp(20px,1.6vw,34px)}#shop #choices #num{font-size:clamp(18px,1.35vw,28px);min-width:4em;text-align:center}
- #shop #choices #race{width:var(--go);height:var(--bar);font-size:clamp(30px,2.6vw,56px);padding:0 20px}#shop #hint{display:none}
+ #shop #choices{top:13.5%;bottom:auto;height:var(--bar);box-sizing:border-box}
+ #shop #choices button{height:var(--bar);min-width:calc(var(--bar)*.82);font-size:clamp(20px,1.6vw,34px)}
+ #shop #choices #race{width:var(--go);height:var(--bar);font-size:clamp(30px,2.6vw,56px);padding:0 20px}
  #shop .summary{top:31%}#shop .eyebrow{font-size:clamp(15px,1.05vw,22px)}#shop #model{font-size:clamp(68px,7.6vw,170px)}#shop #spec{font-size:clamp(15px,1.15vw,24px)}#shop #specBtn{font-size:clamp(15px,1.1vw,23px);padding:.7em 1.1em}
  #shop .stats{width:min(26vw,560px)}#shop #vehicle .stats div{font-size:clamp(15px,1.12vw,23px);padding:.65em 0}#shop #vehicle label{font-size:clamp(13px,.95vw,19px)}#tag{font-size:clamp(20px,1.5vw,31px);width:10.5em;padding:.5em .7em}
  #shop.levels .summary{top:28%;width:clamp(330px,33vw,700px);max-height:67%}#shop #levels button{padding:clamp(12px,1vw,22px)}#shop #levels button b{font-size:clamp(28px,2.1vw,46px)}#levels button span{font-size:clamp(15px,1.08vw,22px)}#levels .mode{font-size:clamp(13px,.95vw,19px)}#levels .lv{font-size:clamp(11px,.8vw,16px)!important}#challenge{font-size:clamp(14px,1vw,20px)}

@@ -3,13 +3,13 @@ const mods={grip:1,brake:1,power:1,wall:1,draft:0,nitro:0}
 let nitro=1,nitroOn=false,nitroSpent=false,drafting=0,hits=0,hitUntil=0,topKmh=0
 // goal: time = beat a time (seconds for 1, 2, 3 stars) · place = finish in the first n · clean = most rail touches allowed · speed = km/h to reach · duel = beat the rival (seconds in hand for 2 and 3 stars)
 const LEVELS=[
- {road:0,mode:0,laps:1,tier:0,title:'First drive',goal:'time',at:[200,140,116]},
+ {road:0,mode:0,laps:1,tier:0,title:'First drive',goal:'time',at:[195,136,112]},
  {road:1,mode:1,laps:1,tier:0,title:'Into the pines',goal:'place',at:[3,2,1],perk:'nitro'},
  {road:2,mode:0,laps:1,tier:0,title:'Smooth hands',goal:'clean',at:[5,2,0],perk:'tyres'},
  {road:0,mode:1,laps:1,tier:1,title:'Valley run',goal:'place',at:[3,2,1],perk:'bumpers'},
- {road:3,mode:0,laps:1,tier:1,title:'Over the summit',goal:'speed',at:[165,195,215]},
+ {road:3,mode:0,laps:1,tier:1,title:'Over the summit',goal:'speed',at:[170,210,240]},
  {road:1,mode:2,laps:2,tier:1,title:'Head to head',goal:'duel',at:[0,2,5],perk:'brakes'},
- {road:2,mode:0,laps:2,tier:1,title:'Golden hour',goal:'time',at:[185,145,122]},
+ {road:2,mode:0,laps:2,tier:1,title:'Golden hour',goal:'time',at:[185,142,118]},
  {road:3,mode:1,laps:1,tier:1,title:'Four tunnels',goal:'place',at:[3,2,1],perk:'draft'},
  {road:0,mode:1,laps:1,tier:2,title:'Lake Azzurro GP',goal:'place',at:[3,2,1]},
  {road:1,mode:1,laps:3,tier:2,title:'Pine Ring pursuit',goal:'place',at:[3,2,1],perk:'engine'},
@@ -51,21 +51,25 @@ const plural=(n,w)=>n+' '+w+(n===1?'':'s')
 function sights(id){const list=Roads.SPANS[id]||[],t=list.filter(q=>q.tunnel).length,b=list.length-t;return [t&&plural(t,'tunnel'),b&&plural(b,'bridge')].filter(Boolean).join(' · ')}
 // ---- pages ----
 function page(name){
- if(name!=='tune'&&name!=='race'&&where==='race')freeSetup=['course','mode','difficulty','laps'].map(k=>$(k).value)
- where=name;tuneOpen(name==='tune');const shop=$('shop');shop.dataset.page=name;shop.classList.toggle('levels',name==='levels'||name==='race')
- for(const [tab,n] of [['garageTab','garage'],['routeTab','levels'],['raceTab','race'],['customTab','tune']]){$(tab).classList.toggle('active',n===name);$(tab).setAttribute('aria-current',n===name?'page':'false')}
- $('vehicle').hidden=name!=='garage';$('routeInfo').hidden=name!=='levels'&&name!=='race';$('setup').hidden=name!=='race';$('perks').hidden=name!=='levels';$('nextUp').hidden=name!=='garage'
+ const was=choosing(where);if(name!=='tune'&&!choosing(name)&&was)freeSetup=['course','mode','difficulty','laps'].map(k=>$(k).value)
+ where=name;tuneOpen(name==='tune');const shop=$('shop');shop.dataset.page=name;shop.classList.toggle('levels',name==='levels'||choosing(name))
+ for(const [tab,n] of [['garageTab','garage'],['routeTab','levels'],['raceTab','race'],['customTab','tune']]){const on=n===name||n==='race'&&name==='mode';$(tab).classList.toggle('active',on);$(tab).setAttribute('aria-current',on?'page':'false')}
+ $('vehicle').hidden=name!=='garage';$('routeInfo').hidden=name!=='levels'&&!choosing(name);$('raceSteps').hidden=name==='levels';$('perks').hidden=name!=='levels';$('nextUp').hidden=name!=='garage'
  if(name==='levels'&&!open(pick))pick=next()
- if(name==='race'&&freeSetup)['course','mode','difficulty','laps'].forEach((k,i)=>$(k).value=freeSetup[i])
+ if(choosing(name)&&!was&&freeSetup)['course','mode','difficulty','laps'].forEach((k,i)=>$(k).value=freeSetup[i])
  settings()}
+// Car, track and race are chosen one after the other: NEXT goes on, and says no only on the last page
+const choosing=n=>n==='race'||n==='mode',STEPS=['garage','race','mode']
+function forward(){const i=where==='tune'?0:STEPS.indexOf(where);if(i<0||i===2)return false;page(STEPS[i+1]);return true}
+function back(){const i=STEPS.indexOf(where);if(i>0)page(STEPS[i-1]);else if(where!=='garage')page('garage')}
 function draw(){
  if(where==='garage'||where==='tune')pick=next()
  const l=LEVELS[pick],go=$('race')
- go.textContent=where==='race'?'START ❯':where==='levels'?'START ❯':'DRIVE ❯'
- Scenery.use(where==='race'?+$('course').value:l.road)
+ go.textContent=where==='mode'||where==='levels'?'START ❯':'NEXT ❯';[...$('raceSteps').children].forEach((b,i)=>{const at=Math.max(0,STEPS.indexOf(where));b.className=i<at?'did':i===at?'on':'';b.setAttribute('aria-current',i===at?'step':'false')})
+ Scenery.use(choosing(where)?+$('course').value:l.road)
  $('nextUp').innerHTML='<span class=eyebrow>'+(total()?'NEXT UP':'START HERE')+' · LEVEL '+(next()+1)+'</span><strong>'+LEVELS[next()].title+'</strong><span>'+courseNames[LEVELS[next()].road]+' · '+goal(LEVELS[next()])+'</span>'
  $('plateChip').getContext('2d').drawImage(plateMaterial?.map.image||$('plateChip'),0,0,$('plateChip').width,$('plateChip').height)
- if(where==='levels')drawLevels();else if(where==='race')drawRoads()}
+ if(where==='levels')drawLevels();else if(where==='race')drawRoads();else if(where==='mode')drawModes()}
 function drawLevels(){
  const box=$('routeInfo'),keep=$('shop').querySelector('.summary').scrollTop
  box.innerHTML='<div class=eyebrow>'+rank(total())+' · ★ '+total()+' / '+LEVELS.length*3+'</div><div id=levels></div>'
@@ -80,15 +84,24 @@ function drawLevels(){
    const d=data();let list=worn();list=list.includes(p)?list.filter(q=>q!==p):[...list,p].slice(-SLOTS);d.on=list;Save.set(key(),d);fit();draw()};$('perks').querySelector('.row').append(b)}}
 function drawRoads(){
  const id=+$('course').value,best=i=>{let b=0;try{for(const c of [0,1,2]){const x=+localStorage['dx4_'+[i,1,0,c].join('_')]||0;if(x&&(!b||x<b))b=x}}catch{}return b}
- $('routeInfo').innerHTML='<div class=eyebrow>CHOOSE A ROAD</div><div id=levels></div>'
+ $('routeInfo').innerHTML='<div class=eyebrow>CHOOSE A TRACK</div><div id=levels></div>'
  courseNames.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='road';b.setAttribute('aria-pressed',i===id)
   b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+(outlines[i]||'')+'" stroke="'+(i===id?'#daff39':'#83e9ff')+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>'+name+'</strong><span>'+(Roads.LENGTHS[i]/1000).toFixed(1)+' km '+(Roads.LOOP[i]?'circuit':'run')+' · '+sights(i)+'</span><span class=best>'+(best(i)?'Best solo '+fmt(best(i)):['Lakes and forest','Deep in the pines','Harbour at dusk','Snow and high bridges'][i])+'</span>'
   b.onclick=()=>{$('course').value=i;$('laps').value=Roads.LOOP[i]?'2':'1';settings()};$('levels').append(b)})}
+const MODES=[['Time trial','Alone against the clock','M12 7v6l4 2.500M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9.500 1.500h5'],['Race','4 cars, first to the flag','M5 22V3M5 4h14l-3 4.500 3 4.500H5'],['Duel','One rival, one winner','M4 4l12 12M20 4L8 16M13 19l6-6M5 13l6 6M16 16l4 4M8 16l-4 4']]
+function drawModes(){
+ const m=+$('mode').value,id=+$('course').value,box=$('routeInfo'),keep=$('shop').querySelector('.summary').scrollTop
+ const row=(name,key,list)=>'<div class=pickRow><span>'+name+'</span><div role=group aria-label="'+name+'">'+list.map(([v,text])=>'<button type=button data-key='+key+' data-v='+v+' aria-pressed='+(+$(key).value===v)+'>'+text+'</button>').join('')+'</div></div>'
+ box.innerHTML='<div class=eyebrow>CHOOSE A RACE</div><div id=levels></div>'+(m?row('LEVEL','difficulty',DIFFICULTY.map((n,i)=>[i,n])):'')+(Roads.LOOP[id]?row('LAPS','laps',[1,2,3,4,5].map(n=>[n,n])):'')+'<p id=ticket>'+cars[choice].name+' · '+courseNames[id]+(Roads.LOOP[id]?' · '+$('laps').value+($('laps').value==='1'?' lap':' laps'):' · '+(Roads.LENGTHS[id]/1000).toFixed(1)+' km')+'</p>'
+ MODES.forEach(([name,text,d],i)=>{const b=document.createElement('button');b.type='button';b.className='road kind';b.setAttribute('aria-pressed',i===m)
+  b.innerHTML='<svg viewBox="0 0 24 24" fill=none stroke="'+(i===m?'#daff39':'#83e9ff')+'" stroke-width=1.700 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="'+d+'"/></svg><strong>'+name+'</strong><span>'+text+'</span>';b.onclick=()=>{$('mode').value=i;settings()};$('levels').append(b)})
+ for(const b of box.querySelectorAll('.pickRow button'))b.onclick=()=>{$(b.dataset.key).value=b.dataset.v;settings()}
+ $('shop').querySelector('.summary').scrollTop=keep}
 // ---- a run ----
 function fit(){const on=worn();mods.grip=on.includes('tyres')?1.07:1;mods.brake=on.includes('brakes')?1.18:1;mods.power=on.includes('engine')?1.08:1;mods.wall=on.includes('bumpers')?.35:1;mods.draft=+on.includes('draft');mods.nitro=+on.includes('nitro')
  document.body.classList.toggle('hasNitro',!!mods.nitro);padLayout()}
 function arm(){ // called when DRIVE is pressed: a level sets the road, mode, rivals and laps itself
- live=where==='race'?-1:where==='levels'?pick:next()
+ live=choosing(where)?-1:where==='levels'?pick:next()
  if(live>=0){const l=LEVELS[live];$('course').value=l.road;$('mode').value=l.mode;$('difficulty').value=l.tier;$('laps').disabled=false;$('laps').value=l.laps}
  else{Save.set('setup',['course','mode','difficulty','laps'].map(k=>$(k).value))}
  fit()}
@@ -118,7 +131,7 @@ function status(){
  const l=LEVELS[live],a=l.at
  if(l.goal==='time'){const n=t<=a[2]?3:t<=a[1]?2:t<=a[0]?1:0;return n?'★'.repeat(n)+'  '+clock(a[n-1]):'TIME IS UP · FINISH ANYWAY'}
  if(l.goal==='clean')return 'RAIL TOUCHES  '+hits+' / '+a[0];if(l.goal==='speed')return 'TOP  '+Math.round(topKmh)+' / '+a[topKmh>=a[1]?2:topKmh>=a[0]?1:0]+' KM/H';return ''}
-return {page,draw,arm,begin,finish,goNext,status,fit,stars,open,owns,total,rank,goal,get where(){return where},get live(){return live},set pick(i){pick=i},restore(){freeSetup=Save.get('setup',['0','1','1','1'])}}
+return {page,forward,back,get choosing(){return choosing(where)},draw,arm,begin,finish,goNext,status,fit,stars,open,owns,total,rank,goal,get where(){return where},get live(){return live},set pick(i){pick=i},restore(){freeSetup=Save.get('setup',['0','1','1','1'])}}
 })()
 // Perk forces while driving: returns extra push in m/s²
 function perkPush(dt,gas,brake){
@@ -137,7 +150,7 @@ function begin(l,i){
  if(l)opening=['LEVEL '+(i+1),l.title,Career.goal(l),3.2];else opening=[raceMode?'RACE':'TIME TRIAL',courseNames[courseId],raceMode?DIFFICULTY[tier]+(circuit?' · '+lapCount+(lapCount>1?' laps':' lap'):''):'Set your best time',2.6]}
 function title(top,big,low,secs){const c=$('zoneCard');c.innerHTML='<span>'+plain(top)+'</span><strong>'+plain(big)+'</strong><em>'+plain(low||'')+'</em>';c.hidden=false;c.style.animation='none';c.offsetWidth;c.style.animation='';c.style.setProperty('--hold',secs+'s');card=performance.now()+secs*1000}
 function frame(dt){
- if(garage||state!==1){if(state!==1&&!garage)card+=dt*1000;$('goalHUD').hidden=true;$('nos').hidden=true;if(garage)$('zoneCard').hidden=true;return}
+ if(garage||state!==1){if(state!==1&&!garage)card+=dt*1000;$('goalHUD').hidden=$('slideHUD').hidden=true;$('nos').hidden=true;if(garage)$('zoneCard').hidden=true;return}
  if(opening&&!waitingRoute){title(...opening);opening=null}
  if(performance.now()>card)$('zoneCard').hidden=true
  const goal=Career.status();$('goalHUD').hidden=!goal;writeText('goalHUD',goal)

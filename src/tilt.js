@@ -33,7 +33,7 @@ function before(next){
  if(seen||!needs&&!felt)return false
  go=next;const ask=needs&&!felt
  $('tiltTitle').innerHTML='TILT TO <em>STEER</em>'
- $('tiltText').textContent='Gas is automatic. Hold BRAKE to slow.'+(ask?' Tap Allow when asked.':'')
+ $('tiltText').textContent='Gas is automatic. Touch the road in a bend to drift.'+(ask?' Tap Allow when asked.':'')
  $('tiltYes').textContent=ask?'ALLOW TILT ❯':'START ❯';$('tiltNo').hidden=false;$('tiltCard').showModal();requestAnimationFrame(show);return true}
 function show(){if(!$('tiltCard').open)return;$('tiltPhone').classList.toggle('live',felt);if(felt)$('tiltPhone').style.transform='rotate('+clamp(lean,-50,50).toFixed(1)+'deg)';requestAnimationFrame(show)}
 function leave(){$('tiltCard').close();Save.set('tiltSeen',true);const f=go;go=null;f?.()}
@@ -58,6 +58,7 @@ function pedals(){
  const gas=K.KeyW||K.ArrowUp||0,brake=K.KeyS||K.ArrowDown||0
  if(!autoGas()||gas||brake)return [gas,brake]
  if(reverse)return [1,0]
+ if(driftDir)return [1,0]
  const top=bendSpeed();return [+(v<top),clamp((v/top-1.04)*6,0,.8)]} // too fast for the bend ahead: off the gas, then gently on the brake
 // The screen must not go dark while nobody touches it
 let awake=null

@@ -39,7 +39,7 @@
 /* driver set-up, three short steps */
 #entry.naming{background:linear-gradient(90deg,#050b14f7,#081422d9 40%,#07111e26 78%),url(data:image/jpeg;base64,@@BLOB_001@@) 60% 50%/max(118vw,210vh) auto}
 #entry #pilotForm{position:relative;margin:0 auto 0 7vw;width:min(600px,86vw);max-width:none;max-height:96vh;display:flex;flex-direction:column;gap:clamp(10px,2.4vh,22px);color:#fff;font:600 15px Road}
-#entry #pilotForm[data-step="3"]{width:min(980px,90vw)}
+#entry #pilotForm[data-step="1"]{width:min(980px,90vw)}
 #entry #pilotForm[hidden]{display:none}
 #entry.typing{place-items:start}#entry.typing #pilotForm{margin-top:10px}#entry.typing .steps,#entry.typing .big,#entry.typing .note,#entry.typing #plateStyles{display:none}
 #pilotForm .steps{display:flex;gap:6px;margin:0;padding:0;list-style:none;font-size:12px;letter-spacing:.14em;color:#8fa5bb}
@@ -51,6 +51,7 @@
 #pilotForm input{font-size:clamp(18px,1.6vw,24px);max-width:460px}
 #plateShow,#plateChip{position:static;inset:auto}#entry #plateShow{width:min(430px,70vw,92vh);height:auto;border-radius:8px;box-shadow:0 10px 30px #0009;display:block}
 #pilotForm .chips{display:flex;flex-wrap:wrap;gap:7px}
+#pilotForm .chips[hidden]{display:none}
 #pilotForm .chips button,#pilotForm .quiet{font:600 clamp(12px,1vw,14px) Road;letter-spacing:.06em;color:#e3ecf5;background:#13212fe0;border:1px solid #4d6479;padding:9px 13px;clip-path:none;border-radius:3px;cursor:pointer}
 #pilotForm .chips button[aria-pressed=true]{border-color:var(--y);color:var(--y);background:#1d2b12}
 #pilotForm .chips button:disabled{opacity:.5;cursor:default}
@@ -89,10 +90,10 @@ html.nonet #prepText:after,html.nonet #curtain small:after{content:' · WAITING 
 <div id=titleCard hidden aria-label="Drive X, Alpine Series"><div class=word aria-hidden=true><span><span>D</span><span style="animation-delay:.05s">R</span><span style="animation-delay:.1s">I</span><span style="animation-delay:.15s">V</span><span style="animation-delay:.2s">E</span></span><svg viewBox="0 0 100 100" fill="#daff39"><path class=sl d="M4 96H34L96 4H66Z"/><path class=cu d="M16 4H44L50.670 19.330 33.650 44.590ZM49.330 80.670 66.350 55.410 84 96H56Z"/></svg></div><div class=line></div><div class=sub>ALPINE SERIES</div></div>
 <button id=skipFilm hidden>SKIP ❯</button>
 <form id=pilotForm hidden data-step=1 autocomplete=off>
-<ol class=steps><li>1 · DRIVER</li><li>2 · PLATE</li><li>3 · CONTROLS</li></ol>
-<div class=st data-st=1><div class=big>WHO’S <em>DRIVING?</em></div><label>YOUR NAME<input id=driverName maxlength=18 placeholder="Enter your name" spellcheck=false enterkeyhint=next></label><p class="note deskOnly">Your name goes on the results board. Name, car colors, plate and levels are saved on this device.</p></div>
-<div class=st data-st=2><div class=big>NUMBER <em>PLATE</em></div><div class=plateRow><canvas id=plateShow width=768 height=174></canvas><div class=st2><label>PLATE TEXT<input maxlength=12 id=tag placeholder="DRIVE X" spellcheck=false enterkeyhint=done></label></div></div><div class=chips><button type=button id=plateName>USE MY NAME</button><button type=button id=plateStock>DEFAULT · DRIVE X</button></div><div class=chips id=plateStyles></div></div>
-<div class=st data-st=3><div class=big>THE <em>CONTROLS</em></div><div class=chips id=steerPick hidden><button type=button data-steer=tilt>TILT</button><button type=button data-steer=arrows>ARROWS</button></div><div id=keyList></div></div>
+<ol class=steps><li>1 · CONTROLS</li><li>2 · DRIVER</li><li>3 · PLATE</li></ol>
+<div class=st data-st=2><div class=big>WHO’S <em>DRIVING?</em></div><label>YOUR NAME<input id=driverName maxlength=18 placeholder="Enter your name" spellcheck=false enterkeyhint=next></label><p class="note deskOnly">Your name goes on the results board. Name, car colors, plate and levels are saved on this device.</p></div>
+<div class=st data-st=3><div class=big>NUMBER <em>PLATE</em></div><div class=plateRow><canvas id=plateShow width=768 height=174></canvas><div class=st2><label>PLATE TEXT<input maxlength=12 id=tag placeholder="DRIVE X" spellcheck=false enterkeyhint=done></label></div></div><div class=chips><button type=button id=plateName>USE MY NAME</button><button type=button id=plateStock>DEFAULT · DRIVE X</button></div><div class=chips id=plateStyles></div></div>
+<div class=st data-st=1><div class=big>THE <em>CONTROLS</em></div><div class=chips id=steerPick hidden><button type=button data-steer=tilt>TILT</button><button type=button data-steer=arrows>ARROWS</button></div><div id=keyList></div></div>
 <div class=go><button id=enterGarage type=submit>NEXT ❯</button><button class=quiet id=skipSteps type=button hidden>SKIP</button><button class=quiet id=guestBtn type=button>PLAY AS GUEST</button><button class=quiet id=stepBack type=button hidden>BACK</button><button class=quiet id=again type=button>↻ <span class=deskOnly>WATCH THE </span>INTRO</button></div>
 </form></div>
 <dialog id=tiltCard aria-labelledby=tiltTitle><svg id=tiltPhone viewBox="0 0 140 84" fill="none" aria-hidden="true"><rect x="14" y="14" width="112" height="56" rx="10" fill="#0c1a28" stroke="#dfeaf4" stroke-width="3.5"/><path d="M58 62 66 30M82 62 74 30M70 58v-7M70 45v-6" stroke="var(--y)" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="42" r="2" fill="#dfeaf4"/></svg>
