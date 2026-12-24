@@ -22,8 +22,9 @@
 #shop #plateChip{height:32px;width:auto;border-radius:3px;box-shadow:0 2px 8px #0008}
 /* on the road */
 #zoneCard[hidden],#goalHUD[hidden],#nos[hidden]{display:none}
-#zoneCard{margin-top:2.6vh;display:grid;justify-items:center;text-align:center;text-shadow:0 2px 14px #000b,0 1px 3px #000a;animation:zoneIn var(--hold,2.4s) linear both;white-space:nowrap}
+#zoneCard{margin-top:2.6vh;display:grid;justify-items:center;text-align:center;text-shadow:0 2px 14px #000b,0 1px 3px #000a;animation:titleIn var(--hold,2.4s) linear both;white-space:nowrap}
 #zoneCard span{font:600 clamp(12px,1.1vw,17px) Road;letter-spacing:.42em;text-indent:.42em;color:var(--y)}#zoneCard strong{font:italic 900 clamp(32px,5.2vw,88px)/1 Race}#zoneCard em{font:600 clamp(13px,1.25vw,20px) Road;letter-spacing:.05em}
+@keyframes titleIn{0%{opacity:0;transform:translateX(4%)}9%{opacity:1;transform:none}84%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-3%)}}
 @keyframes zoneIn{0%{opacity:0;transform:translateX(-46%)}9%{opacity:1;transform:translateX(-50%)}84%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-53%)}}
 #goalHUD{color:var(--y);font:600 14px Road;letter-spacing:.06em;white-space:pre;text-shadow:0 1px 3px #000c,0 0 9px #0008}
 #nos{width:176px;height:9px;border-radius:2px;background:#0a1420d0;border:1px solid #6f8698;overflow:hidden}#nosFill{display:block;width:100%;height:100%;background:#49c9ff;transform-origin:left}#nos.on #nosFill{background:#e9fbff}#nos.low #nosFill{background:#ff7a45}
@@ -82,6 +83,7 @@ body.padEdit :is(aside,#topMid,#guide,#zoneCard,#toast){visibility:hidden}
 /* the speed in the middle at the top, and under it what this run is about */
 #topMid{position:fixed;z-index:3;left:50%;top:max(1.4vh,var(--et));transform:translateX(-50%);display:grid;justify-items:center;gap:clamp(3px,.7vh,7px);pointer-events:none;color:#fff;white-space:nowrap}
 body.selecting #topMid{display:none}
+#zoomTag{font:600 clamp(12px,1.1vw,17px) Road;letter-spacing:.18em;text-indent:.18em;color:#fff;background:#08111eb8;padding:.35em .8em;border-radius:3px}#zoomTag[hidden]{display:none}
 #speedo{display:grid;grid-template-columns:minmax(2.8em,1fr) auto minmax(2.8em,1fr);align-items:end;column-gap:.7em;box-sizing:border-box;min-width:16.5em;padding:.5em 2em .5em;font:italic 900 clamp(10px,min(1.05vw,2.2vh),20px)/1 Race;letter-spacing:.3px;background:linear-gradient(#070f1af0,#070f1aa6);clip-path:polygon(0 0,100% 0,92% 100%,8% 100%)}
 #speedo #speed{font-size:4.5em;line-height:.84;letter-spacing:-.01em;font-variant-numeric:tabular-nums}#speed i{all:unset;opacity:.2}
 #speedo em{color:var(--y);padding-bottom:.3em}
@@ -105,6 +107,11 @@ body.selecting #topMid{display:none}
 #shop #choices #prev{left:max(.7vw,calc(var(--el) + 2px))}#shop #choices #next{right:max(.7vw,calc(var(--er) + 2px))}
 #shop #choices :is(#prev,#next):hover{background:var(--y);color:#101722}.touch #shop #choices :is(#prev,#next)::after{content:'';position:absolute;inset:-10px -8px}
 #shop:is([data-page=race],[data-page=mode],[data-page=tune]) :is(#prev,#next){display:none}
+/* small screens: what stands beside the arrows makes room for them */
+@media(max-height:520px),(max-width:980px){#shop:is([data-page=garage],[data-page=levels]) .summary{--in:max(5%,calc(43px + 1.6vw));left:var(--in)!important}
+ #shop[data-page=levels] #choices :is(#prev,#next){top:31%}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#shop[data-page=levels].levels .summary{width:36%!important}#shop[data-page=levels] #perks{width:calc(59% - 51px - 1.6vw);box-sizing:border-box}}
+@media(max-width:500px) and (min-aspect-ratio:1/1){#shop[data-page=levels] #perks{padding:6px 5px}#shop[data-page=levels] #perks .row{gap:2px}#shop[data-page=levels] #perks .perk{font-size:8px;letter-spacing:0;padding:5px 0 4px}}
 #raceSteps{display:flex;gap:6px;pointer-events:auto}#raceSteps[hidden]{display:none}
 #shop #choices #raceSteps button{height:auto;min-width:clamp(74px,8.6vw,168px);padding:clamp(7px,.7vw,13px) 4px clamp(7px,.7vw,13px) 0;background:none;border:0;border-top:3px solid #3a4f64;border-radius:0;text-align:left;font:600 clamp(12px,1vw,19px) Road;letter-spacing:.12em;color:#9db1c5}
 #shop #choices #raceSteps .on{color:#fff;border-color:var(--y)}#shop #choices #raceSteps .did{color:#c9d7e3;border-color:#87a51f}#shop #choices #raceSteps button:hover{color:#fff}

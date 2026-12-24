@@ -61,6 +61,23 @@ function frame(dt){
 const size=new T.Vector2()
 return {stray,down,move,up,held,drop,reset(){reset();clear()},step,frame}
 })()
+// ---- two fingers on the road in the chase view bring the camera closer or take it farther away. A second thumb that only rests there changes nothing. ----
+const Zoom=(()=>{
+const spots=new Map();let said=false,on=false,base=1,from=100,now=1,hide=0
+const can=()=>view===0&&state===1&&!garage,gap=()=>{const [a,b]=[...spots.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function tag(text,ms){const b=$('zoomTag');b.textContent=text;b.hidden=false;clearTimeout(hide);hide=setTimeout(()=>b.hidden=true,ms)}
+function end(){if(on)savePads();on=false}
+function down(e){if(e.pointerType!=='touch')return;if(e.isPrimary){end();spots.clear()}
+ if(can()&&spots.size<2){spots.set(e.pointerId,[e.clientX,e.clientY]);if(spots.size===2)base=gap()}}
+function move(e){const q=spots.get(e.pointerId);if(!q)return;q[0]=e.clientX;q[1]=e.clientY;if(spots.size<2||!can())return
+ const d=gap();if(!on){if(abs(d-base)<18)return;on=true;base=Math.max(d,40);from=prefs.zoom;Drift.drop()}
+ prefs.zoom=Math.round(clamp(from*d/base,60,160));dirty=true;Save.set('pinched',true);tag('ZOOM '+prefs.zoom+'%',1100)}
+function up(e){if(spots.delete(e.pointerId))end()}
+// how many times as far away as usual; it glides there
+function far(dt){if(!said&&can()&&countdown<=0){said=true;hint()}now+=(100/(draft||prefs).zoom-now)*(1-Math.exp(-dt*12));return now}
+function hint(){if(TOUCH&&can()&&!Save.get('pinched',false))tag('PINCH TO ZOOM',2600);else $('zoomTag').hidden=true}
+return {down,move,up,far,hint}
+})()
 // ---- while a race runs, a stray touch must not open, select, zoom or leave anything ----
 if(TOUCH)for(const w of new Set([window,parent]))try{for(const kind of ['contextmenu','gesturestart','dragstart','selectstart'])w.document.addEventListener(kind,e=>{if(!e.target.closest?.('input,textarea'))e.preventDefault()},{passive:false})}catch{}
 addEventListener('click',e=>{if(state===1&&!garage&&e.target.closest?.('a'))e.preventDefault()},true)

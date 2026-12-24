@@ -66,6 +66,7 @@ Finish a level to open the next one. Each gives up to three stars, and stars rai
 | Nitro (perk) | Hold Shift | Hold N₂O |
 | Change view | C | Camera button |
 | Look round (cockpit, orbit) | Drag with the mouse | Swipe |
+| Zoom (chase view) | | Pinch with two fingers, or the slider under Controls |
 | Pause | Esc | Ⅱ |
 | Sound on or off | SFX button | Pause menu |
 

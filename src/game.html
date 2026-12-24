@@ -458,7 +458,7 @@ body:not(.selecting) #best{position:absolute;right:0;top:100%;text-shadow:0 1px 
 <div id=curtain hidden><small>LOADING COURSE</small><b id=preparing></b><i><u></u></i></div>
 <div id=guide><canvas id=mini width=320 height=320 aria-label="Live course map"></canvas><div id=callout hidden><span id=turnArrow></span><span id=turnText></span></div></div>
 <style>/*@@RACECSS@@*/
-/*@@CAREERCSS@@*/</style><div id=finale hidden></div><div id=boostVeil></div><div id=toast hidden></div><ol id=standings hidden aria-label="Race standings"></ol><div id=topMid><div id=speedo aria-label=Speed><small id=gear></small><b id=speed>000</b><em>KM/H</em><div id=revBand><div id=revs></div></div><small id=pace></small></div><div id=raceHUD hidden></div><div id=slideHUD hidden><b>DRIFT</b><i><u></u></i></div><div id=goalHUD hidden></div><div id=nos hidden aria-label=Nitro><span id=nosFill></span></div><div id=zoneCard hidden></div></div><div id=count hidden><div class=lamps><i></i><i></i><i></i></div><b></b></div><header><b><em>///</em> DRIVE X</b><small id=region>CEDAR PASS</small></header>
+/*@@CAREERCSS@@*/</style><div id=finale hidden></div><div id=boostVeil></div><div id=toast hidden></div><ol id=standings hidden aria-label="Race standings"></ol><div id=topMid><div id=speedo aria-label=Speed><small id=gear></small><b id=speed>000</b><em>KM/H</em><div id=revBand><div id=revs></div></div><small id=pace></small></div><div id=raceHUD hidden></div><div id=zoomTag hidden></div><div id=slideHUD hidden><b>DRIFT</b><i><u></u></i></div><div id=goalHUD hidden></div><div id=nos hidden aria-label=Nitro><span id=nosFill></span></div><div id=zoneCard hidden></div></div><div id=count hidden><div class=lamps><i></i><i></i><i></i></div><b></b></div><header><b><em>///</em> DRIVE X</b><small id=region>CEDAR PASS</small></header>
 <aside><b id=time>00:00.00</b><small id=best></small><button id=mute>SFX</button><button id=cam title="Switch camera (C)">C · Cockpit 360°</button> <button id=pause>Ⅱ</button></aside>
 <main id=intro style="text-align:center"><button id=go>START RUN &nbsp; ▶</button><small id=keys>WASD / ARROWS · SPACE HANDBRAKE · C VIEW · ESC PAUSE</small></main>
 <style>
@@ -518,6 +518,7 @@ body.padEdit #drivePad .moving{cursor:grabbing;z-index:3}
 <label>Size <output id=sizeRead></output><input id=sizePad type=range min=75 max=135 step=5></label>
 <label id=steerRow>Steering <output id=steerRead></output><input id=steerPad type=range min=55 max=150 step=5></label>
 <label id=tiltRow>Tilt <output id=tiltRead></output><input id=tiltPad type=range min=50 max=180 step=5><i id=tiltMeter><u></u></i></label>
+<label>Chase zoom <output id=zoomRead></output><input id=zoomPad type=range min=60 max=160 step=5></label>
 </div>
 <div class=padHint><select id=padTarget aria-label="Adjust opacity and size for"><option value=all>All buttons</option><option value=ArrowLeft>Left</option><option value=ArrowRight>Right</option><option value=Space>Slide</option><option value=ArrowDown>Brake</option><option value=ArrowUp>Gas</option><option value=ShiftLeft>Nitro</option></select>
 <span id=padHelp>Drag buttons to move</span>
@@ -565,7 +566,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 @media(max-width:480px){#shop .top button{padding:8px 4px;letter-spacing:1px;font-size:10px}#support{padding:16px}#support b{font-size:24px}}
 </style><dialog id=support aria-labelledby=supportTitle><button id=dismiss autofocus>Close</button><b id=supportTitle>HELP <em>DRIVE X</em></b>
 <div class=helpDo><button id=tryAgain type=button><span class=deskOnly>SHOW THE </span>CONTROLS</button><button id=filmAgain type=button><span class=deskOnly>WATCH THE </span>INTRO</button></div>
-<dl class=touchOnly id=quick><dt>Steer</dt><dd>Tilt the phone</dd><dt>Gas</dt><dd>Automatic</dd><dt>Brake</dt><dd>Hold BRAKE</dd><dt>Look round</dt><dd>Swipe in the cockpit</dd><dt>Drift</dt><dd>Hold the road in a bend, let go to boost</dd><dt>Boost</dt><dd>Hold N₂O, from level 2</dd><dt>Stars</dt><dd>3 per level</dd><dt>Perks</dt><dd>Fit 2 under Levels</dd><dt>Buttons</dt><dd>Pause, then Controls</dd><dt>Sound</dt><dd>Pause, then Sound</dd><dt>Full screen</dt><dd id=fullHelp>Tap DRIVE or RESUME</dd></dl>
+<dl class=touchOnly id=quick><dt>Steer</dt><dd>Tilt the phone</dd><dt>Gas</dt><dd>Automatic</dd><dt>Brake</dt><dd>Hold BRAKE</dd><dt>Look round</dt><dd>Swipe in the cockpit</dd><dt>Zoom</dt><dd>Pinch in the chase view</dd><dt>Drift</dt><dd>Hold the road in a bend, let go to boost</dd><dt>Boost</dt><dd>Hold N₂O, from level 2</dd><dt>Stars</dt><dd>3 per level</dd><dt>Perks</dt><dd>Fit 2 under Levels</dd><dt>Buttons</dt><dd>Pause, then Controls</dd><dt>Sound</dt><dd>Pause, then Sound</dd><dt>Full screen</dt><dd id=fullHelp>Tap DRIVE or RESUME</dd></dl>
 <div class=deskOnly><h3>Driving</h3>
 <p>Accelerate with W, brake with S, steer with A and D, or use the arrow keys. Hold S at a stop to reverse. Tap Space to slide the tail round a sharp bend. Press C to change the view and Esc to pause. In the cockpit, drag with the mouse to look all the way round.</p>
 <p>On a phone the car accelerates by itself and you steer by tilting it. Arrow buttons and a gas pedal are under Controls.</p>
@@ -5747,9 +5748,9 @@ put(crown,tint,end,sz,sz*.84,sz,a+k*1.047,(rand()-.5)*1.68)}
 }}
 for(let i=circuit?0:-37;i<L;i+=6+rand()*9){
 if(!id&&i>989&&i<2100||Roads.at(id,i,8)||id===3&&i>1950&&i<4100)continue;if(id===2&&i%3<1.5)continue
-let r=id===2||i>2100||rand()<.6?-1:1
+let r=id===2||i>2100||rand()<.6||circuit&&(i<54||i>L-14)?-1:1 // the helicopter at the finish flies over the right side
 oak(i,r,6.9+rand()*1.8,9+rand()*7)}
-oak(6,-1,6.9,15);oak(18,1,7.4,12);oak(33,-1,7.2,14)
+oak(6,-1,6.9,15);oak(18,circuit?-1:1,7.4,12);oak(33,-1,7.2,14)
 if(!id)for(let i=1030;i<2060;i+=51)oak(i,1,10,10+rand()*4)
 
 if(!id)for(let i=1010;i<2070;i+=16){
@@ -5806,12 +5807,12 @@ const red=new T.MeshBasicMaterial({color:0xff2310})
 let orbit=-2.43,elev=.22,drag=null,roll=0
 R.domElement.style.touchAction='none'
 // In the cockpit the head turns the full circle, without an end stop; one sweep across the picture is a little less than one turn
-R.domElement.onpointerdown=e=>{if(Drift.stray(e))return;Drift.down(e);if((!drag||e.isPrimary)&&(view===1||view===4)){drag=[e.clientX,e.clientY,e.pointerId];R.domElement.setPointerCapture(e.pointerId)}}
-R.domElement.onpointermove=e=>{const slides=Drift.move(e);if(!drag||e.pointerId!==drag[2])return
+R.domElement.onpointerdown=e=>{if(Drift.stray(e))return;Drift.down(e);Zoom.down(e);if((!drag||e.isPrimary)&&(view===1||view===4)){drag=[e.clientX,e.clientY,e.pointerId];R.domElement.setPointerCapture(e.pointerId)}}
+R.domElement.onpointermove=e=>{Zoom.move(e);const slides=Drift.move(e);if(!drag||e.pointerId!==drag[2])return
  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag[0]=e.clientX;drag[1]=e.clientY;if(slides)return
  if(garage?cabinPreview:view===1){lookX=turnBy(lookX,dx*Math.max(.0035,5.4/innerWidth));lookY=Math.max(-1.05,Math.min(.95,lookY+dy*.005));lookRest=0}
  else if(view===4){orbit-=dx*.009;elev=Math.max(.03,Math.min(1.12,elev+dy*.006))}}
-R.domElement.onpointerup=e=>Drift.up(e);R.domElement.onpointercancel=e=>Drift.up(e,true)
+R.domElement.onpointerup=e=>{Drift.up(e);Zoom.up(e)};R.domElement.onpointercancel=e=>{Drift.up(e,true);Zoom.up(e)}
 R.domElement.onlostpointercapture=e=>{if(drag&&e.pointerId===drag[2]){drag=null;dirty=true}}
 
 
@@ -6163,7 +6164,7 @@ $('pause').onclick=()=>{if(state===1)stop()}
 $('menu').oncancel=e=>{e.preventDefault();if(state===2&&$('orientation').hidden)start()}
 function cycleCamera(){dirty=true;
 view=[2,0,3,4,1][view];frames=0;lookX=lookY=0
-Save.set('view',view);cameraName()
+Save.set('view',view);cameraName();Zoom.hint()
 }
 function cameraName(){$('cam').textContent=(TOUCH?'':'C · ')+['Chase','Cockpit 360°','Hood','Bumper','Orbit · drag'][view]}
 $('cam').onclick=cycleCamera
@@ -6177,7 +6178,7 @@ onkeydown=e=>{if(draft){if(e.code==='Escape'){e.preventDefault();closePads(false
 onkeyup=e=>{K[e.code]=0};onblur=()=>{K={};if(state===1)stop()}
 const padNodes=[...document.querySelectorAll('#drivePad [data-k]')]
 const touchKeys=new Map(),modeTouch=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:740px)')
-const makePad=()=>({layout:'split',alpha:90,size:100,steer:100,steering:'tilt',auto:true,slide:false,tilt:100,buttons:Object.fromEntries(padNodes.map(n=>[n.dataset.k,{}]))})
+const makePad=()=>({layout:'split',alpha:90,size:100,steer:100,steering:'tilt',auto:true,slide:false,tilt:100,zoom:100,buttons:Object.fromEntries(padNodes.map(n=>[n.dataset.k,{}]))})
 let prefs=makePad(),draft=null,pick='all',movePad=null,returnMenu=false
 try{
  let saved=JSON.parse(localStorage.driveXInputs2)
@@ -6226,8 +6227,8 @@ function syncTools(){
  $('padLayout').value=Object.values(draft.buttons).some(o=>o.x!=null)?'custom':draft.layout
  $('padSteer').value=draft.steering;$('padGas').value=draft.auto===false?'pedal':'auto';$('padSlide').checked=!!draft.slide
  $('steerRow').hidden=Tilt.want();$('tiltRow').hidden=!Tilt.want();$('padLayout').hidden=Tilt.on&&autoGas()
- for(let k of ['alpha','size','steer','tilt']){
-  $(k+'Pad').value=b[k]||draft[k]
+ for(let k of ['alpha','size','steer','tilt','zoom']){
+  $(k+'Pad').value=k==='zoom'?draft.zoom:b[k]||draft[k]
   $(k+'Read').value=$(k+'Pad').value+'%'
  }
  for(let n of padNodes)n.classList.toggle('picked',n.dataset.k===pick)
@@ -6287,8 +6288,8 @@ $('padLayout').onchange=()=>{draft.layout=$('padLayout').value;for(let item of O
 $('padSteer').onchange=()=>{draft.steering=$('padSteer').value;syncTools()}
 $('padGas').onchange=()=>{draft.auto=$('padGas').value==='auto';syncTools()}
 $('padSlide').onchange=()=>{draft.slide=$('padSlide').checked;syncTools()}
-for(let k of ['alpha','size','steer','tilt'])$(k+'Pad').oninput=()=>{
- let target=k==='steer'||k==='tilt'||pick==='all'?draft:draft.buttons[pick]
+for(let k of ['alpha','size','steer','tilt','zoom'])$(k+'Pad').oninput=()=>{
+ let target=/steer|tilt|zoom/.test(k)||pick==='all'?draft:draft.buttons[pick]
  target[k]=+$(k+'Pad').value
  if(pick==='all')for(let item of Object.values(draft.buttons))delete item[k]
  syncTools()
@@ -6668,7 +6669,7 @@ try{localStorage.driveXPlate=name}catch{}
 }
 try{$('tag').value=localStorage.driveXPlate||''}catch{}
 $('tag').oninput=()=>{personalize();showPlate()}
-$('tag').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')e.target.blur()}
+$('tag').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&modeTouch.matches){e.preventDefault();e.target.blur()}} // on a phone it only puts the keyboard away
 personalize()
 function addPlate(root,z,y,width=.54){let o=mesh(new T.PlaneGeometry(width,width*.227),plateMaterial,root);o.position.set(0,y,z);if(z<0)o.rotation.y=PI;return o}
 // The graphics driver prepares its shaders side by side when it is asked for all of them first; asked one by one, the page stands still for each.
@@ -7044,8 +7045,12 @@ red.color.set(braking?0xff9981:0xff1005)
 for(let {pivot,spinner,front,index} of axles)if(index===choice){pivot.rotation.y=front<0?-frontAngle():0;spinner.rotation.x=roll}
 camAngle+=(a+yaw+(.52+.24*drift)*Math.atan2(lateral,Math.max(v,4))-camAngle)*(1-Math.exp(-7*frame))
 let dir=view?a+yaw:camAngle
-C.position.copy(p(s,w,[2.13-pitch*6.25,1.26,1.14+pitch*1.12,.49+pitch*2.32][view]))
-C.position.add(new V(-sin(dir),0,cos(dir)).multiplyScalar([6.25+v*.022,-.48,-1.12,-2.32][view]))
+const far=Zoom.far(frame),back=6.25*far+v*.022
+C.position.copy(p(s,w,[1.29+.84*far-pitch*6.25*far,1.26,1.14+pitch*1.12,.49+pitch*2.32][view]))
+C.position.add(new V(-sin(dir),0,cos(dir)).multiplyScalar([back,-.48,-1.12,-2.32][view]))
+if(view===0&&far>1){ // from farther away the camera swings out wider in a slide or a bend: it stays between the rails, and turns to keep the car where it was
+ const q=p(s-back,0),b=angle(s-back),off=(C.position.x-q.x)*cos(b)+(C.position.z-q.z)*sin(b),room=clamp(off,-4.6,4.6)-off,x=C.position.x+back*sin(dir),z=C.position.z-back*cos(dir)
+ if(room){C.position.x+=cos(b)*room;C.position.z+=sin(b)*room;dir=Math.atan2(x-C.position.x,C.position.z-z)}}
 C.lookAt(C.position.clone().add(new V(sin(dir),pitch+[-.135+acc*.0009,-.062,-.112,-.025][view],-cos(dir))))
 C.fov=[51,61,67,74][view]+v*.19;if(view===4){
 let distance=4.48,theta=orbit-a-yaw
@@ -7056,7 +7061,7 @@ Cars.glow(ownTails[choice],!garage&&braking&&!reverse)
 if(!garage&&!drag&&v>1.5&&(lookRest+=frame)>1.1){lookX*=Math.exp(-frame*5);lookY*=Math.exp(-frame*5)}
 if(view===1){Cars.head(C,lookX,lookY,frame);C.fov=Math.min(98,Cars.spec.fov+v*.09+Math.max(0,1.22-C.aspect)*19)}
 if(reverse&&view!==4&&view!==1){
-if(view===0){C.position.copy(p(s,w,2.29+pitch*6.83)).add(new V(sin(dir),0,-cos(dir)).multiplyScalar(6.83));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.149,cos(dir))))}
+if(view===0){C.position.copy(p(s,w,1.27+1.02*far+pitch*6.83*far)).add(new V(sin(dir),0,-cos(dir)).multiplyScalar(6.83*far));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.149,cos(dir))))}
 else {C.position.copy(p(s,w,1.32));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.05,cos(dir))))}}
 if(garage){C.fov=62;C.position.lerp(car.position,-Math.max(0,1.25/C.aspect-1)*.85);C.lookAt(car.position.clone().add(new V(0,.61,0)))}
 if(!garage){fovKick+=((nitroOn?8:kick>0?5:0)-fovKick)*Math.min(1,frame*7);C.fov+=fovKick;Goal.frame(frame);Drift.frame(frame)
