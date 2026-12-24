@@ -14,7 +14,7 @@ const part = process.env.PART || '';
 if (part !== 'back') {
 await open(); await pg.waitForTimeout(1300); await snap('1-loader'); await load(); 
 await pg.waitForSelector('#trailer', {state: 'visible'}); await pg.waitForFunction(() => document.getElementById('trailer').currentTime > .8, null, {timeout: 9000}); await snap('2-film');
-await pg.waitForSelector('#titleCard', {state: 'visible', timeout: 9000}); for (const n of [1, 2, 3]) { await pg.waitForTimeout(n === 1 ? 160 : 220); await snap('3-title' + n); }
+await pg.waitForSelector('#titleCard', {state: 'visible', timeout: 25000}); /* the film lasts 15 s */ for (const n of [1, 2, 3]) { await pg.waitForTimeout(n === 1 ? 160 : 220); await snap('3-title' + n); }
 await pg.waitForSelector('#pilotForm', {state: 'visible', timeout: 6000}); check('film then title then name form', !(await seen('trailer')) && !(await seen('boot'))); await pg.waitForTimeout(500); await snap('4-name');
 await pg.click('#enterGarage'); check('empty name stays on step 1', await pg.evaluate('formStep') === 1);
 await pg.fill('#driverName', 'Soul'); await pg.click('#enterGarage'); await pg.waitForTimeout(250); check('step 2 is the plate', await pg.evaluate('formStep') === 2);

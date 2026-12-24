@@ -7,8 +7,7 @@ const b = await chromium.launch(), pg = await b.newPage({viewport: {width: 1280,
 for (const [k, o] of ORDER.entries()) { const out = path.join(tmp, k + '.mp4'), enc = ['-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', '-an', out];
   if (typeof o === 'object') { ff(['-ss', String(o.from), '-to', String(o.to), '-i', studio, ...enc]); len += o.to - o.from; continue; }
   const q = SHOTS[o], n = fs.readdirSync(scenes).filter(f => f.startsWith(o + '-')).length; no++; len += n / 30;
-  // interiors are dark next to the open road: lift them a little
-  const light = q.view === 5 ? 'eq=gamma=1.22:saturation=1.06,' : ''; if (q.view === 5) { ff(['-framerate', '30', '-i', path.join(scenes, o + '-%03d.jpg'), '-vf', light + 'format=yuv420p', ...enc]); continue; }
+  if (q.view === 1) { ff(['-framerate', '30', '-i', path.join(scenes, o + '-%03d.jpg'), '-vf', 'format=yuv420p', ...enc]); continue; }
   await pg.setContent(`<style>@font-face{font-family:Race;src:url(data:font/woff2;base64,${font('004')});font-style:italic;font-weight:900}@font-face{font-family:Road;src:url(data:font/woff2;base64,${font('005')});font-weight:600}body{margin:0;background:none}div{position:absolute;left:66px;bottom:88px;color:#fff;text-shadow:0 2px 12px #0009}p{margin:0 0 7px;font:600 13px Road;letter-spacing:.34em;color:#daff39}b{display:block;font:italic 900 46px/1 Race}i{display:block;width:150px;height:3px;background:#daff39;margin-top:12px}</style><div><p>ROAD ${q.road + 1} OF 4</p><b>${q.text}</b><i></i></div>`);
   await pg.evaluate(() => document.fonts.ready); const cap = path.join(tmp, k + '.png'); await pg.screenshot({path: cap, omitBackground: true});
   ff(['-framerate', '30', '-i', path.join(scenes, o + '-%03d.jpg'), '-loop', '1', '-t', String(n / 30), '-i', cap, '-filter_complex', `[1]format=rgba,fade=in:st=0.1:d=0.18:alpha=1[c];[0][c]overlay=x='-26*max(0,1-t/0.34)*max(0,1-t/0.34)':y=0:shortest=1`, ...enc]); }

@@ -3,7 +3,7 @@
 //   node src/build.mjs --site dir  the same game as a website: a small index.html, and everything else in assets/, fetched when it is needed
 import crypto from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
 const dir = path.dirname(fileURLToPath(import.meta.url)), read = f => fs.readFileSync(path.join(dir, f), 'utf8');
-export const MODULES = [['FILES','files.js'],['ROADS','roads.js'],['UNPACK','unpack.js'],['TILT','tilt.js'],['SCENERY','scenery.js'],['STRUCTURES','structures.js'],['COCKPIT','cockpit.js'],['CARS','cars.js'],['RACE','race.js'],['CAREER','career.js'],['RACECSS','race.css'],['CAREERCSS','career.css']];
+export const MODULES = [['FILES','files.js'],['ROADS','roads.js'],['UNPACK','unpack.js'],['TILT','tilt.js'],['SCENERY','scenery.js'],['STRUCTURES','structures.js'],['CARS','cars.js'],['RACE','race.js'],['CAREER','career.js'],['RACECSS','race.css'],['CAREERCSS','career.css']];
 // What WhatsApp, search engines and other apps show for the website. The picture must be a full address.
 const HOME = process.env.SITE_URL || 'https://drivexracing.vercel.app/', TITLE = 'Drive X: free car racing game', ABOUT = 'Race the Porsche 911 GT3 and BMW M5 through tunnels, over bridges and up a snowy mountain pass. 4 roads, 12 levels. Free, no download, on phone or computer.';
 export function assemble() {

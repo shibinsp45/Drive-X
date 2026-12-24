@@ -9,7 +9,7 @@ chunk.aomap_fragment+=`
 #ifdef STANDARD
  if(vShade>.001){
   #ifdef CABIN
-  float lit=.75+2.3*pow(vShade,.55),shine=.10+.90*smoothstep(.02,.50,vShade);
+  float lit=.75+2.3*pow(vShade,.55)+fill*(1.15+.9*vShade),shine=.10+.90*smoothstep(.02,.50,vShade);
   reflectedLight.directDiffuse*=smoothstep(.0,.16,vShade);reflectedLight.directSpecular*=smoothstep(.02,.20,vShade);
   #else
   float lit=.05+.95*vShade,shine=clamp(pow(dot(geometryNormal,geometryViewDir)+vShade,exp2(-16.*material.roughness-1.))-1.+vShade,.03,1.);
@@ -33,6 +33,8 @@ function flakes(sh){
  vec3 cell=vCar*1150.;float near=1.-smoothstep(.35,1.5,length(fwidth(cell)));if(near>.01)normal=normalize(normal+h33(floor(cell))*.30*near*flake);`)
 }
 function lacquer(m){m.clearcoat=1;m.clearcoatRoughness=.035;m.metalness=.52;m.roughness=.36;return m}
+// The driver's eyes get used to the shade of the cabin: on the road, seen from inside, it is lit a little brighter
+const fill={value:0}
 // Glass: clear where you look straight through, a mirror at a flat angle. From the driver's seat it nearly disappears.
 const pane={value:1}
 function glass(m,tint,see=pane){
@@ -48,7 +50,7 @@ const colours={seat:{value:new T.Color(0x151618)},panel:{value:new T.Color(0x3a3
 function cabinFinish(m,leather){
  m.customProgramCacheKey=()=>'cabin'+leather
  m.onBeforeCompile=sh=>{
-  sh.fragmentShader='#define CABIN\n'+sh.fragmentShader
+  sh.uniforms.fill=fill;sh.fragmentShader='#define CABIN\nuniform float fill;\n'+sh.fragmentShader
   if(!leather)return
   Object.assign(sh.uniforms,{seatCol:colours.seat,panelCol:colours.panel,seamCol:colours.seam})
   sh.vertexShader='attribute float part;varying float vPart;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPart=part;')
@@ -66,15 +68,15 @@ function cabinFinish(m,leather){
 }
 // ---- where things sit in each car, in metres (measured on the models) ----
 const SPEC=[
- {eye:[-.3405,1.100,.250],look:-.165,fov:54,seats:[[0,1.02,-.40],[0,.80,.30]],board:[768,512],
+ {eye:[-.3405,1.100,.250],lean:[.25,.02,-.16],look:-.165,fov:54,seats:[[0,1.02,-.40],[0,.80,.30]],board:[768,512],
   screens:[[[-.3405,.841,-.4872],[0,.114,.994],[.106,.106],[0,0,384,384]],[[.031,.7965,-.4494],[0,.078,.997],[.170,.0964],[384,0,384,218]],[[-.478,.838,-.4622],[.318,.107,.942],[.140,.088],[384,218,192,121]],[[-.203,.838,-.4622],[-.318,.107,.942],[.140,.088],[576,218,192,121]]],
   mirrors:[[/Coloured/,[-.14,1.08,-.32,.12,1.17,-.22],[-.205,-.144,.968],[.30,.70]],[/Coloured/,[-1.03,.86,-.34,-.81,1.01,-.22],[.339,.081,.937],[.10,.42]],[/Coloured/,[.81,.86,-.34,1.03,1.01,-.22],[-.339,.081,.937],[.58,.90]]]},
- {eye:[-.390,1.188,.150],look:-.160,fov:54,seats:[[.02,1.20,-.52],[0,.86,.30]],board:[768,560],
+ {eye:[-.390,1.188,.150],lean:[.31,.01,-.14],look:-.160,fov:54,seats:[[.02,1.20,-.52],[0,.86,.30]],board:[768,560],
   dials:[/^emis$/,[-.7,.85,-.72,-.15,1.05,-.6],[0,.354,.935],[0,1],(a,b)=>[a,b*290/560]],
   screens:[[[0,1.016,-.6175],[-.132,.177,.975],[.262,.0965],[0,0,730,268]]],
   mirrors:[[/ChromeSmooth/,[-.2,1.2,-.5,.2,1.32,-.3],[0,-.02,1],[.30,.70]],[/GlassOpaque_Mirror/,[-1.2,.95,-.7,-.8,1.2,-.4],[.327,.014,.945],[.10,.42]],[/GlassOpaque_Mirror/,[.8,.95,-.7,1.2,1.2,-.4],[-.327,.014,.945],[.58,.90]]],
   badges:[[[-.392,1.0975,.2635],[0,-.075,-.997],[.112,.036]],[[.392,1.0965,.168],[0,-.075,-.997],[.112,.036]]]}]
-const cabins=[],back=new T.WebGLRenderTarget(1024,256),rear=new T.PerspectiveCamera(27,4,.2,2800)
+const cabins=[],back=new T.WebGLRenderTarget(...innerWidth<850?[640,160]:[1024,256]),rear=new T.PerspectiveCamera(27,4,.2,2800)
 const facing=n=>{const z=new V(...n).normalize(),x=new V(0,1,0).cross(z).normalize();return new T.Matrix4().makeBasis(x,z.clone().cross(x),z)}
 function panel(root,[at,n,[w,h]],mat,uv){ // a flat piece laid on a surface that faces n
  const g=new T.PlaneGeometry(w,h),o=mesh(g,mat,root);o.userData.live=true;o.quaternion.setFromRotationMatrix(facing(n));o.position.set(...at)
@@ -210,13 +212,19 @@ function boardM5(c){
  for(const [x,o,val,unit] of [[208,SPD,v*3.6/30,'km/h'],[560,REV,rpm/1000,'x1000']]){c.beginPath();c.arc(x,415,129,0,TAU);const g=c.createRadialGradient(x,415,30,x,415,129);g.addColorStop(0,'#1b2026');g.addColorStop(1,'#07090c');c.fillStyle=g;c.fill();c.lineWidth=3;c.strokeStyle='#7f8a94';c.stroke();dial(c,x,415,124,o);text(c,unit,x,470,17,'#93a0ab');needle(c,x,415,121,o,val,'#ff4a2e');c.beginPath();c.arc(x,415,21,0,TAU);c.fillStyle='#14181d';c.fill()}
  text(c,Math.round(v*3.6),384,410,54);text(c,'km/h',384,432,16,'#93a0ab');text(c,reverse?'R':'M'+gear,384,346,44,rpm>6700?'#ff4a2e':'#fff');drawM5(c,342,490,24,false)
 }
-let tick=0
-function boards(now){const k=cabins[choice];if(!k)return;k.steer.rotation.z=garage?0:-frontAngle()*7.7;if(!now&&tick++%2)return;(choice?boardM5:board911)(k.board);k.tx.needsUpdate=true}
+let drawn=0
+function boards(now,unseen){const k=cabins[choice];if(!k)return;k.steer.rotation.z=garage?0:-frontAngle()*7.7;const at=performance.now();if(!now&&(unseen||at-drawn<44&&at>=drawn))return;drawn=at;(choice?boardM5:board911)(k.board);k.tx.needsUpdate=true}
 // What the mirrors show: one wide picture of the road behind, of which each mirror takes its part
 function behind(hallNow){if(hallNow){rear.position.set(0,1.25,1.5);rear.lookAt(0,1.6,12);car.visible=false;R.setRenderTarget(back);R.render(hallNow,rear);R.setRenderTarget(null);car.visible=true;return}rear.position.copy(p(s,w,1.23));rear.lookAt(p(s-12,w,1));const was=car.visible;car.visible=false;R.setRenderTarget(back);R.render(S,rear);R.setRenderTarget(null);car.visible=was}
-function eye(out){const q=SPEC[choice];return out.set(...q.eye)}
-const inside=on=>{pane.value=on?0:1}
+// The driver's head. It turns the full circle; on the way back it leans in between the seats, past its own headrest. It also gives way a little when the car brakes, corners and shakes.
+const calm=matchMedia('(prefers-reduced-motion: reduce)'),sway=new V
+function head(cam,turn,tip,frame=0){
+ const q=SPEC[choice],over=T.MathUtils.smoothstep(abs(turn),1.15,2.6),at=k=>q.eye[k]+q.lean[k]*over,g=k=>clamp(k,-12,12)
+ if(frame&&!calm.matches){const k=1-Math.exp(-frame*7),shake=Math.min(1,v/55)*.0022;sway.x+=(g(corner)*-.0011-sway.x)*k;sway.y+=(sin(s*1.7)*sin(s*.61+2)*shake-sway.y)*Math.min(1,k*3);sway.z+=(g(acc)*.0013-sway.z)*k}else sway.set(0,0,0)
+ cam.position.set(at(0)+sway.x,at(1)+sway.y,at(2)+sway.z).applyQuaternion(car.quaternion).add(car.position)
+ cam.quaternion.copy(car.quaternion);cam.rotateY(turn);cam.rotateX(q.look*(1-over)+tip)}
+const inside=(on,light=1)=>{pane.value=on?0:1;fill.value=on?light:0}
 const tails=root=>{const l=new Set;root.traverse(o=>{if(o.isMesh&&o.material.userData.tail)l.add(o.material)});return [...l]}
 const glow=(list,on)=>{for(const m of list)m.emissiveIntensity=m.userData.tail[+!!on]}
-return {prepare,settle,outside,hall,flakes,flake,lacquer,dress,boards,behind,eye,inside,tails,glow,drawM5,back,get spec(){return SPEC[choice]}}
+return {prepare,settle,outside,hall,flakes,flake,lacquer,dress,boards,behind,head,inside,tails,glow,drawM5,back,get spec(){return SPEC[choice]}}
 })()

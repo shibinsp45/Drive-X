@@ -69,6 +69,7 @@ body:not(.hasNitro) #nosBtn,body.withPads #nos{display:none!important}
 .touch dialog{max-width:calc(100vw - 2*max(var(--el),var(--er),8px));box-sizing:border-box}.touch #padDock{max-width:calc(100vw - 2*max(var(--el),var(--er),8px));max-height:calc(100vh - 16px);overflow:auto}
 body.padEdit :is(aside,#raceHUD,#guide,#goalHUD,#nos,#zoneCard,#toast){visibility:hidden}
 #shop .top button{position:relative}.touch #shop .top button::after{content:'';position:absolute;inset:-12px -1px} /* small words, easy to hit */
+.touch #padDock button,.touch #padDock select{min-height:36px}
 @media(max-height:520px),(max-width:740px){.touch #padDock .padRow select{min-width:0;flex:0 1 auto}.touch #padDock button,.touch #padDock select{min-height:32px}.touch #padDock input[type=range]{height:26px}.touch #padDock .touchOnly input{width:22px;height:22px;vertical-align:-6px}}
 @media(max-width:600px){.touch #padDock .padRow b{display:none}}@media(max-width:560px){.touch #padDock .padRow{flex-wrap:wrap;justify-content:flex-start}.touch #padDock #padMove{margin-left:auto}}
 @media(min-width:540px) and (max-width:720px){body.touch:not(.selecting) #time{display:block;font-size:13px}}
