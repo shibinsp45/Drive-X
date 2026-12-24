@@ -2,7 +2,7 @@
 import path from 'node:path'; import os from 'node:os'; import {pathToFileURL} from 'node:url'; import {createRequire} from 'node:module';
 const {chromium} = createRequire(path.join(os.homedir(), '.claude/skills/gstack/package.json'))('playwright');
 const b = await chromium.launch({headless: true, channel: 'chromium', args: ['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']});
-setTimeout(async () => { console.log('TIME LIMIT reached, closing'); await b.close().catch(() => {}); process.exit(2); }, 55000).unref();
+setTimeout(async () => { console.log('TIME LIMIT reached, closing'); await b.close().catch(() => {}); process.exit(2); }, (+process.env.LIMIT || 55) * 1000).unref();
 const pg = await b.newPage({viewport: {width: 1366, height: 768}}), errs = []; pg.on('pageerror', e => errs.push(e.message));
 await pg.goto(pathToFileURL(path.resolve(process.argv[2])).href, {waitUntil: 'commit'}); await pg.waitForFunction('typeof ready!=="undefined"&&ready', null, {timeout: 40000});
 const r = await pg.evaluate(async () => {

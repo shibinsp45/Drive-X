@@ -3,7 +3,7 @@
 @font-face{font-family:Race;src:url(data:font/woff2;base64,@@BLOB_004@@);font-style:italic;font-weight:900}
 @font-face{font-family:Road;src:url(data:font/woff2;base64,@@BLOB_005@@);font-weight:600}
 :root{--y:#daff39;--ice:#83e9ff}
-/* ---- start-up: wheel loader, film, DRIVE X title, driver set-up ---- */
+/* ---- start-up: DRIVE X logo (the wheel loader is behind it), headphones and home screen (phones), film, driver set-up ---- */
 #entry{overflow:hidden}
 #boot,#trailer,#titleCard,#pilotForm{position:absolute}
 #boot{inset:0;z-index:3;display:grid;place-content:end center;justify-items:center;padding-bottom:max(2.6vh,env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden;background:#0b1622;will-change:opacity}
@@ -23,9 +23,23 @@
 #boot .read .pc{font:italic 900 clamp(18px,4.6vh,36px) Race;color:var(--y);letter-spacing:0;margin-left:-.35em}
 #entry #trailer{inset:0;width:100%;max-width:none;height:100%;object-fit:cover;background:#000}
 #moviePlay{z-index:2;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:13px 24px;background:var(--y);color:#08101b}
-#skipFilm{z-index:4}
-#titleCard{inset:0;z-index:2;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 60%,#0b1928e0,#03070dfa 75%);animation:tcDim .5s ease-out both}
-#titleCard .word{display:flex;align-items:center;gap:min(2.4vw,30px);font:italic 900 min(17vw,34vh,250px)/.86 Race;color:#fff;animation:tcDrift 2.6s cubic-bezier(.2,.6,.3,1) both}
+/* sound and Skip stand together at the right: the names of the roads are at the left */
+#filmBar{position:absolute;z-index:4;bottom:max(5%,18px);right:4.5%;display:flex;gap:10px}#skipFilm,#filmSound{position:static;margin:0;clip-path:none}
+#filmSound{display:flex;align-items:center;gap:9px;font:600 13px Road;letter-spacing:1.5px;background:#061522c9;color:#fff;border:1px solid #ffffff3b;padding:10px 17px}#filmSound svg{width:19px;height:19px;flex:none}
+#filmSound[data-off]{background:var(--y);border-color:var(--y);color:#08101b}#filmSound:not([data-off]) .no,#filmSound[data-off] .yes{display:none}
+/* phones, once before the film: headphones, and the game on the home screen */
+#tips{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(12px,4.6vh,34px);box-sizing:border-box;padding:12px max(5vw,calc(var(--er,0px) + 12px)) max(12px,calc(var(--eb,0px) + 6px)) max(5vw,calc(var(--el,0px) + 12px));background:radial-gradient(ellipse at 50% 60%,#0b1928,#03070d 75%);color:#fff;overflow:auto;overscroll-behavior:contain;outline:0}
+#tipsTitle{font:italic 900 clamp(28px,10vh,58px)/1 Race}#tipsTitle em{color:var(--y)}
+#tips .two{display:flex;justify-content:center;align-items:stretch;gap:12px;width:min(820px,100%)}
+#tips section{flex:1 1 0;max-width:460px;display:flex;align-items:center;gap:clamp(12px,2.4vw,22px);box-sizing:border-box;padding:clamp(12px,4vh,24px) clamp(14px,2.4vw,24px);background:#0e1b2a;border:1px solid #33485d;border-radius:4px;text-align:left}#tips section[hidden]{display:none}
+#tips section>svg{flex:none;width:clamp(38px,12vh,58px);height:auto;color:var(--y)}
+#tips h3{margin:0 0 5px;font:italic 900 clamp(19px,5.6vh,27px)/1.05 Race;letter-spacing:0;color:#fff}
+#tips p{margin:0;font:600 clamp(13px,3.7vh,16px)/1.45 Road;letter-spacing:.2px;color:#cfdeec}#tips p b{font:inherit;letter-spacing:inherit;color:#fff;white-space:nowrap}#tips p svg{width:1.25em;height:1.25em;vertical-align:-.28em;color:var(--ice)}#tips p small{display:block;margin-top:4px;max-width:none;font:600 12px/1.4 Road;letter-spacing:.2px;color:#a9bccd}
+#tips button{clip-path:none;border-radius:3px;cursor:pointer}#homeAdd{margin-top:9px;min-height:44px;padding:8px 16px;background:none;border:1px solid var(--y);color:var(--y);font:700 14px Road;letter-spacing:.04em}
+#tipsGo{min-width:min(280px,60vw);min-height:50px;padding:.42em 1.5em;background:var(--y);color:#0b1622;border:0;font:italic 900 clamp(22px,6.6vh,30px)/1 Race}#tips button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:600px){#tips section{gap:10px;padding:10px 12px}#tips section>svg{width:32px}}
+#titleCard{inset:0;z-index:5;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 60%,#0b1928,#03070d 75%)}
+#titleCard .word{display:flex;align-items:center;gap:min(2.4vw,30px);font:italic 900 min(17vw,34vh,250px)/.86 Race;color:#fff;animation:tcDrift 3.4s cubic-bezier(.2,.6,.3,1) both}
 #titleCard .word>span{display:flex;overflow:hidden;padding:.05em .09em .05em .04em}
 #titleCard .word>span>span{display:block;animation:tcRise .62s cubic-bezier(.16,1,.3,1) both;will-change:transform}
 #titleCard svg{height:.78em;width:.78em;overflow:visible}
@@ -33,11 +47,11 @@
 #titleCard svg .cu{animation:tcCut .36s .56s cubic-bezier(.2,.9,.25,1) both;will-change:transform,opacity}
 #titleCard .line{margin-top:min(3.4vh,28px);width:min(62vw,780px);height:3px;background:linear-gradient(90deg,transparent,var(--y),transparent);animation:tcLine .8s .5s cubic-bezier(.2,.8,.2,1) both}
 #titleCard .sub{margin-top:min(2.8vh,22px);font:600 clamp(11px,1.5vw,19px) Road;letter-spacing:.62em;text-indent:.62em;color:#c3d6e8;animation:tcFade .7s .72s ease-out both}
-@keyframes tcDim{from{opacity:0}}@keyframes tcDrift{from{transform:scale(.965)}to{transform:scale(1.02)}}@keyframes tcRise{from{transform:translate3d(-.12em,108%,0)}}
+@keyframes tcDrift{from{transform:scale(.965)}to{transform:scale(1.02)}}@keyframes tcRise{from{transform:translate3d(-.12em,108%,0)}}
 @keyframes tcSlash{from{transform:translate(-70px,104px) scale(.2);opacity:0}}@keyframes tcCut{from{transform:translate(-26px,-60px);opacity:0}}@keyframes tcLine{from{transform:scaleX(0)}}@keyframes tcFade{from{opacity:0}}
 #entry.leaving{animation:tcFade .42s ease-in reverse both;pointer-events:none}
 /* driver set-up, three short steps */
-#entry.naming{background:linear-gradient(90deg,#050b14f7,#081422d9 40%,#07111e26 78%),url(data:image/jpeg;base64,@@BLOB_001@@) 60% 50%/max(118vw,210vh) auto}
+/* the dark corner hides the title that is part of the picture */#entry.naming{background:radial-gradient(48% 36% at 0 100%,#07111f 50%,#07111f00),linear-gradient(90deg,#050b14f7,#081422d9 40%,#07111e26 78%),url(data:image/jpeg;base64,@@BLOB_001@@) 60% 50%/max(118vw,210vh) auto}
 #entry #pilotForm{position:relative;margin:0 auto 0 7vw;width:min(600px,86vw);max-width:none;max-height:96vh;display:flex;flex-direction:column;gap:clamp(10px,2.4vh,22px);color:#fff;font:600 15px Road}
 #entry #pilotForm[data-step="1"]{width:min(980px,90vw)}
 #entry #pilotForm[hidden]{display:none}
@@ -65,7 +79,7 @@
 #keyList .k .t{line-height:1.25}#keyList .k .t span{display:block;font-size:12px;color:#9fb3c6}
 @media(max-height:470px){#entry #pilotForm{gap:9px;margin-left:5vw}#pilotForm .steps{font-size:10px}#pilotForm .steps li{padding-top:4px}#pilotForm input{padding:7px 12px;margin-top:4px}#pilotForm .note{font-size:12px;line-height:1.3}#plateShow{width:min(300px,60vh)}#pilotForm .chips button{padding:7px 10px;font-size:11px}#keyList{gap:6px}#keyList .k{font-size:12px;gap:8px;padding:6px 9px}#keyList .k .t span{font-size:10.5px}#keyList .k .cap{height:28px;min-width:32px;font-size:12px}
  #pilotForm .plateRow{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;align-items:center}}
-@media(min-width:1500px) and (min-height:800px){#entry #pilotForm,#boot .read{zoom:1.35}#skipFilm{font-size:18px;padding:14px 24px}}
+@media(min-width:1500px) and (min-height:800px){#entry #pilotForm,#boot .read{zoom:1.35}#skipFilm,#filmSound{font-size:18px;padding:14px 24px}}
 @media(min-width:2200px) and (min-height:1200px){#entry #pilotForm,#boot .read{zoom:1.8}}
 @media(prefers-reduced-motion:reduce){#cover{animation:none}#titleCard *{animation-duration:.01s!important;animation-delay:0s!important}}
 #tiltCard{width:min(540px,88vw);max-height:94vh;overflow:auto;box-sizing:border-box;padding:min(5vh,30px) 30px min(5vh,28px);text-align:center;background:#0a1420ee;border:1px solid #ffffff2b;border-top:4px solid var(--y);color:#fff}
@@ -74,6 +88,7 @@
 #tiltCard div{display:flex;gap:12px;justify-content:center;align-items:center}#tiltCard button{font:600 15px Road;padding:12px 16px;background:none;border:1px solid #4d6479;color:#dfe9f2;clip-path:none;border-radius:3px}#tiltCard #tiltYes{font:italic 900 22px Race;background:var(--y);color:#0b1622;border:0;padding:11px 24px}#tiltCard [hidden]{display:none}
 html.nonet #prepText:after,html.nonet #curtain small:after{content:' · WAITING FOR THE NETWORK';color:var(--ice)}
 </style>
+<div id=titleCard role=img aria-label="Drive X, Alpine Series"><div class=word aria-hidden=true><span><span>D</span><span style="animation-delay:.05s">R</span><span style="animation-delay:.1s">I</span><span style="animation-delay:.15s">V</span><span style="animation-delay:.2s">E</span></span><svg viewBox="0 0 100 100" fill="#daff39"><path class=sl d="M4 96H34L96 4H66Z"/><path class=cu d="M16 4H44L50.670 19.330 33.650 44.590ZM49.330 80.670 66.350 55.410 84 96H56Z"/></svg></div><div class=line></div><div class=sub>ALPINE SERIES</div></div>
 <div id=boot role=progressbar aria-valuemin=0 aria-valuemax=100 aria-valuenow=0 aria-label="Loading Drive X">
 <picture id=cover><!--@@LITE_cover@@--><img src="data:image/webp;base64,@@BLOB_cover@@" alt="" decoding=async fetchpriority=high></picture>
 <div class=rig id=bootRig><div class=track></div>
@@ -87,8 +102,11 @@ html.nonet #prepText:after,html.nonet #curtain small:after{content:' · WAITING 
 <div class=read><span id=prepText>DRIVERS LOADING</span><div class=odo><div id=odoStrip></div></div><span class=pc>%</span></div></div>
 <button id=moviePlay hidden>PLAY INTRO ▶</button>
 <video id=trailer hidden muted playsinline disablepictureinpicture disableremoteplayback></video><script>if(Files.early)Files.roll(document.getElementById('trailer'))</script>
-<div id=titleCard hidden aria-label="Drive X, Alpine Series"><div class=word aria-hidden=true><span><span>D</span><span style="animation-delay:.05s">R</span><span style="animation-delay:.1s">I</span><span style="animation-delay:.15s">V</span><span style="animation-delay:.2s">E</span></span><svg viewBox="0 0 100 100" fill="#daff39"><path class=sl d="M4 96H34L96 4H66Z"/><path class=cu d="M16 4H44L50.670 19.330 33.650 44.590ZM49.330 80.670 66.350 55.410 84 96H56Z"/></svg></div><div class=line></div><div class=sub>ALPINE SERIES</div></div>
-<button id=skipFilm hidden>SKIP ❯</button>
+<div id=filmBar><button id=filmSound type=button hidden><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill=currentColor /><path class=yes d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.200a8.200 8.200 0 0 1 0 11.600"/><path class=no d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span></span></button><button id=skipFilm type=button hidden>SKIP ❯</button></div>
+<div id=tips hidden role=dialog aria-labelledby=tipsTitle tabindex=-1><b id=tipsTitle>BEFORE YOU <em>DRIVE</em></b><div class=two>
+<section id=earTip><svg viewBox="0 0 48 48" fill=none stroke=currentColor stroke-width=3.400 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M7 32V25a17 17 0 0 1 34 0v7"/><rect x=5 y=28 width=9 height=14 rx=3.500 fill=currentColor /><rect x=34 y=28 width=9 height=14 rx=3.500 fill=currentColor /></svg><div><h3>PUT ON HEADPHONES</h3><p>The engines, the tunnels and the music sound best that way.</p></div></section>
+<section id=homeTip hidden><svg viewBox="0 0 48 48" fill=none stroke=currentColor stroke-width=3.400 stroke-linecap=round stroke-linejoin=round aria-hidden=true><rect x=11 y=4 width=26 height=40 rx=5 /><path d="M24 16v14M17 23h14"/></svg><div><h3>ADD TO HOME SCREEN</h3><p id=homeWay></p><button id=homeAdd type=button hidden>ADD NOW</button></div></section>
+</div><button id=tipsGo type=button>START ❯</button></div>
 <form id=pilotForm hidden data-step=1 autocomplete=off>
 <ol class=steps><li>1 · CONTROLS</li><li>2 · DRIVER</li><li>3 · PLATE</li></ol>
 <div class=st data-st=2><div class=big>WHO’S <em>DRIVING?</em></div><label>YOUR NAME<input id=driverName maxlength=18 placeholder="Enter your name" spellcheck=false enterkeyhint=next></label><p class="note deskOnly">Your name goes on the results board. Name, car colors, plate and levels are saved on this device.</p></div>
@@ -114,6 +132,12 @@ function drawProgress(percent){
 }
 // The browser moves the wheel, the ring and the number by itself, so they stay smooth while the game is busy unpacking.
 let bootMotion=[],bootSpin=null
+// The logo opens the game, for three seconds. Loading goes on behind it; whoever has to wait longer sees the wheel then.
+const LOGO=3000;let logoUp=true
+function dropLogo(){
+ if(!logoUp)return;logoUp=false;const c=bootPart('titleCard'),gone=()=>{c.hidden=true}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)gone();else c.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'}).onfinish=gone
+}
 function animateLoad(){
  for(let item of bootMotion)item.cancel()
  // quick at first, then ever slower, so it never has to stand still on a slow device
@@ -130,7 +154,7 @@ function loadingFrame(now){
   bootClock=now;bootMotion.forEach(a=>a.cancel());bootMotion=[]
  }else{
   if(!bootMotion.length){bootClock=now;animateLoad()}
-  drawProgress(97*(bootMotion[0].effect.getComputedTiming().progress||0))
+  drawProgress(97*(bootMotion[0].effect.getComputedTiming().progress||0));if(now-bootClock>LOGO+200)dropLogo()
  }
  requestAnimationFrame(loadingFrame)
 }

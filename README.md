@@ -8,14 +8,15 @@ A racing game for the browser: two sports cars, the Porsche 911 GT3 and the BMW 
 
 ## First start
 
-1. The cover picture shows, with a turning wheel, while the garage loads.
-2. A 24-second film plays, in 4K where the computer and the connection can keep up: first the 911 GT3 and the M5 come out of the dark, then the start of a race and all four roads. **Skip** ends it. It shows on the first visit, and after that once a day at most.
-3. See the controls.
-4. Type your name. Or press **Just drive as guest**: no name, no plate, no questions, you are on the road at Sunset Bay in Free drive.
-5. Choose your number plate: your own text, your name, or DRIVE X. **Skip** jumps over this.
-6. Choose the car, then the road, then the kind of race. Three lamps count down: 3, 2, 1, GO.
+1. The DRIVE X logo shows for three seconds while the garage loads behind it. If loading takes longer, the cover picture with a turning wheel follows.
+2. On a phone, a page says to put on headphones, and how to add the game to the home screen in the browser you are using. **Start** goes on.
+3. A 24-second film plays with sound, in 4K where the computer and the connection can keep up: first the 911 GT3 and the M5 come out of the dark, then the start of a race and all four roads. **Mute** turns the sound off, **Skip** ends the film. A computer browser allows sound only after a click, so there the film may start silent, with a **Turn sound on** button.
+4. See the controls.
+5. Type your name. Or press **Just drive as guest**: no name, no plate, no questions, you are on the road at Sunset Bay in Free drive.
+6. Choose your number plate: your own text, your name, or DRIVE X. **Skip** jumps over this.
+7. Choose the car, then the road, then the kind of race. Three lamps count down: 3, 2, 1, GO.
 
-If you come back on the same day you go straight to the dashboard, without the film and without the title. Nobody is asked for a name twice. Your name, plate, car, colors, controls, camera, best times, levels and perks are saved in the browser on that device. Each driver name has its own levels. Another browser, another device or a moved file starts fresh.
+Steps 2 and 3 show on the first visit, and after that once a day at most. If you come back on the same day, the logo leads straight to the dashboard. Nobody is asked for a name twice. Your name, plate, car, colors, controls, camera, best times, levels and perks are saved in the browser on that device. Each driver name has its own levels. Another browser, another device or a moved file starts fresh.
 
 ## Dashboard
 
@@ -101,7 +102,7 @@ The view "Cockpit 360°", which a new driver starts in, shows the real interior 
 
 ## On a phone
 
-The picture turns sideways by itself, even if the phone is held upright, and fills the whole screen from the first tap. If a stray swipe leaves full screen, the next tap brings it back, also in the middle of a race. Safari on the iPhone keeps its bars on every web page: there, tap Share, then Add to Home Screen, and open the game from its icon.
+The picture turns sideways by itself, even if the phone is held upright, and fills the whole screen from the first tap. If a stray swipe leaves full screen, the next tap brings it back, also in the middle of a race. Safari on the iPhone keeps its bars on every web page: there, tap Share, then Add to Home Screen, and open the game from its icon. The start page and **Help → Add to home screen** show the way for each browser. On Android an **Add now** button does it where the browser allows that. Pages opened inside Instagram, Facebook or LinkedIn cannot add it, so the game says to open the page in Safari or Chrome first. Once the game runs from its icon, these hints are gone.
 
 Phones load smaller pictures and a lighter film, and fetch the roads while the garage is already open.
 
@@ -128,7 +129,7 @@ If a device is slow, the game lowers the sharpness a little while driving and ra
 
 The 911 GT3 and M5 engine sounds are cut from two recordings supplied by the owner of this build (`porsche.m4a` and `m5.m4a`), made into loops that follow the revs. Where those recordings came from is not known here, so check that you may share them before making the game public.
 
-Road noise, wind, nitro and passing cars are synthesized.
+Road noise, wind, nitro and passing cars are synthesized. The sound of the opening film is made from the same engine loops by `src/film-sound.mjs`.
 
 This personal build contains a noncommercial car model. Keep these credits and the model license information with the game.
 
@@ -145,7 +146,7 @@ node src/check.mjs                 # syntax check
 | File | Part |
 | --- | --- |
 | `src/game.html` | The game: page, cars, driving, sound, dashboard |
-| `src/entry.html` | Wheel loader, film, title, driver set-up, saved data |
+| `src/entry.html` | Logo, wheel loader, headphones and home-screen page, film, driver set-up, saved data |
 | `src/career.js`, `career.css` | Levels, stars, perks, dashboard pages |
 | `src/cars.js` | The two cars: paint, glass, lamps, interiors, dials, garage reflections |
 | `src/bake.mjs` | Works out light and shade for every point of the cars (about 80 seconds, only needed when a model changes) |
@@ -159,9 +160,10 @@ node src/check.mjs                 # syntax check
 | `src/roads.js`, `structures.js`, `scenery.js` | Courses, tunnels and bridges, landscape |
 | `src/site/`, `src/icon.mjs`, `share.mjs` | Icons, manifest and the preview picture for shared links, and the scripts that draw them |
 | `src/film.mjs`, `film-cut.mjs` | Render the scenes of the film with the game itself, picture by picture, and join them |
+| `src/film-sound.mjs` | Makes the sound of the film from the engine loops and puts it into the four files; run it after `film-cut.mjs` |
 | `src/film/` | The film: 4K (AV1, and HEVC for Safari), 1080 lines, and 720 lines for phones |
 | `src/lite/`, `lite.mjs` | Smaller pictures for phones, and the script that makes them |
 | `src/engine.mjs`, `dsp.mjs` | Cuts recordings into engine loops |
 | `src/blobs/` | Embedded models, textures, film and sound |
 
-The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, all levels), `free-test.mjs` (Free drive, music, swipe up, 360° view, guests, the film once a day), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `look-test.mjs` (looking round in the cockpit, with the mouse and with fingers), `tilt-test.mjs` (tilt, permission, arrows), `tilt-levels.mjs` (all levels by tilt), `touch-test.mjs` (drifting by finger, stray touches), `fit-test.mjs` (every page on 21 screen sizes), `full-test.mjs` (full screen), `load-test.mjs` (loading time), `sharp-test.mjs`, `recover.mjs` and `listen.mjs`. `around.mjs` photographs both cabins in every direction.
+The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `open-test.mjs` (logo, headphones and home-screen page, sound of the film, on many devices), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, all levels), `free-test.mjs` (Free drive, music, swipe up, 360° view, guests, the film once a day), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `look-test.mjs` (looking round in the cockpit, with the mouse and with fingers), `tilt-test.mjs` (tilt, permission, arrows), `tilt-levels.mjs` (all levels by tilt), `touch-test.mjs` (drifting by finger, stray touches), `fit-test.mjs` (every page on 21 screen sizes), `full-test.mjs` (full screen), `load-test.mjs` (loading time), `sharp-test.mjs`, `recover.mjs` and `listen.mjs`. `around.mjs` photographs both cabins in every direction. On a computer without a graphics chip add `FLAT=1` to the phone tests: the 3D pictures stay empty, and the driving runs at full speed.
