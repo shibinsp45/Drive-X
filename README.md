@@ -2,14 +2,14 @@
 
 ![Drive X dashboard with the BMW M5 in the garage](Dashboard.jpg)
 
-**[Play in the browser](https://drivexracing.vercel.app/)**, or choose **Code → Download ZIP**, unzip it and open **index.html**.
+**[Play in the browser](https://drivexracing.vercel.app/)**, or choose **Code → Download ZIP**, unzip it and open **Drive X.html**.
 
-A racing game for the browser: two sports cars, the Porsche 911 GT3 and the BMW M5, four roads with tunnels and bridges, twelve levels. Open **index.html** with a double click in Chrome, Edge, Firefox or Safari. Everything is inside that one file, so it also works without internet.
+A racing game for the browser: two sports cars, the Porsche 911 GT3 and the BMW M5, four roads with tunnels and bridges, twelve levels. Open **Drive X.html** with a double click in Chrome, Edge, Firefox or Safari. Everything is inside that one file, so it also works without internet.
 
 ## First start
 
-1. A wheel spins while the garage loads.
-2. A short film plays. **Skip** ends it. It shows on the first visit, and again if you come back after a week.
+1. The cover picture shows, with a turning wheel, while the garage loads.
+2. A 15-second film plays: both cars, the roads, and driving seen from inside. **Skip** ends it. It shows on the first visit, and again if you come back after a week.
 3. Type your name, or play as a guest.
 4. Choose your number plate: your own text, your name, or DRIVE X.
 5. See the controls once, then open the dashboard. **Skip** jumps over this and the plate.
@@ -24,7 +24,7 @@ Next time you go straight to the dashboard. Your name, plate, car, colors, contr
 | Levels | The twelve levels, your stars and your perks |
 | Race | Any road, any time: time trial, race against three rivals, or a duel. Set the difficulty and laps |
 | Customize | Paint, details and cabin colors |
-| Controls | Move, resize or fade the touch buttons, set the steering response |
+| Controls | Tilt or arrows, automatic gas or a pedal, tilt sensitivity; move, resize or fade the touch buttons |
 | Help | Driving help, the controls, the intro film, credits |
 
 ## Levels
@@ -55,16 +55,19 @@ Finish a level to open the next one. Each gives up to three stars, and stars rai
 
 ## Controls
 
-| Action | Keyboard | Touch |
+| Action | Keyboard | Phone |
 | --- | --- | --- |
-| Accelerate | W or ↑ | Gas |
+| Accelerate | W or ↑ | Automatic |
 | Brake | S or ↓ | Brake |
 | Reverse | Hold S or ↓ at a stop | Hold Brake |
-| Steer | A / D or ← / → | Arrows |
-| Slide | Space | Slide |
+| Steer | A / D or ← / → | Tilt the phone |
+| Slide | Space | Off, can be switched on under Controls |
 | Nitro (perk) | Hold Shift | Hold N₂O |
 | Change view | C | Camera button |
 | Pause | Esc | Ⅱ |
+| Sound on or off | SFX button | Pause menu |
+
+On a phone the car accelerates by itself and brakes a little before sharp bends. Arrow buttons and a gas pedal can be chosen under Controls. An iPhone asks for permission before the game may feel it tilt; if the answer is no, the arrows appear.
 
 No hints appear while you drive. The map shows the road in green, you in cyan and rivals in orange. Small text shows the next bend and how far away it is; it turns orange when you are too fast for it.
 
@@ -72,9 +75,11 @@ The view "3D cabin" puts you inside the real interior of the car: working dials,
 
 ## On a phone
 
-The picture turns sideways by itself, even if the phone is held upright. When the game is on a website, the browser menu can add it to the home screen. It then has the fluorescent X icon and opens full screen.
+The picture turns sideways by itself, even if the phone is held upright, and fills the whole screen from the first tap. **Drive** and **Resume** bring full screen back after leaving it. Safari on the iPhone keeps its bars on every web page: there, tap Share, then Add to Home Screen, and open the game from its icon.
 
-If a device is slow, the game lowers the sharpness a little while driving and raises it again when it can. If the graphics card is taken away for a moment, the race pauses. Tap **Resume** when the picture is back. If there is no sound, check the SFX button and the device volume.
+Phones load smaller pictures and a smaller film, and fetch the roads while the garage is already open.
+
+If a device is slow, the game lowers the sharpness a little while driving and raises it again when it can. If the graphics card is taken away for a moment, the race pauses. Tap **Resume** when the picture is back. If there is no sound, check the sound button and the device volume.
 
 ## Credits and licenses
 
@@ -91,7 +96,7 @@ If a device is slow, the game lowers the sharpness a little while driving and ra
 
 ### Engine recordings
 
-The 911 GT3 and M5 engine sounds are cut from two recordings supplied by the owner of this build (`porsche.m4a` and `m5.m4a`), made into loops that follow the revs.
+The 911 GT3 and M5 engine sounds are cut from two recordings supplied by the owner of this build (`porsche.m4a` and `m5.m4a`), made into loops that follow the revs. Where those recordings came from is not known here, so check that you may share them before making the game public.
 
 Road noise, wind, nitro and passing cars are synthesized.
 
@@ -102,8 +107,8 @@ This personal build contains a noncommercial car model. Keep these credits and t
 Node is enough, no packages needed:
 
 ```
-node src/build.mjs --site .        # index.html, icons and manifest in this folder
-node src/build.mjs "Drive X.html"  # only the single file that opens with a double click
+node src/build.mjs "Drive X.html"  # the single file that opens with a double click
+node src/build.mjs --site dist     # dist/, the same game as a website; Vercel runs this on every push
 node src/check.mjs                 # syntax check
 ```
 
@@ -115,10 +120,14 @@ node src/check.mjs                 # syntax check
 | `src/cars.js` | The two cars: paint, glass, lamps, interiors, dials, garage reflections |
 | `src/bake.mjs` | Works out light and shade for every point of the cars (about 80 seconds, only needed when a model changes) |
 | `src/race.js`, `race.css` | Standings and results |
+| `src/tilt.js` | Phones: tilt steering, automatic gas |
+| `src/files.js`, `unpack.js`, `pack.mjs` | Fetching and unpacking pictures, sound and models, and the script that packs the cars |
 | `src/roads.js`, `structures.js`, `scenery.js` | Courses, tunnels and bridges, landscape |
 | `src/cockpit.js` | Cockpit lighting |
-| `src/site/`, `src/icon.mjs` | Icons and manifest, and the script that draws them |
+| `src/site/`, `src/icon.mjs`, `share.mjs` | Icons, manifest and the preview picture for shared links, and the scripts that draw them |
+| `src/film.mjs`, `film-cut.mjs` | Record the scenes of the film in the game and join them |
+| `src/lite/`, `lite.mjs` | Smaller pictures and film for phones, and the script that makes them |
 | `src/engine.mjs`, `dsp.mjs` | Cuts recordings into engine loops |
 | `src/blobs/` | Embedded models, textures, film and sound |
 
-The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, all levels), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `sharp-test.mjs`, `recover.mjs` and `listen.mjs`.
+The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, all levels), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `tilt-test.mjs` (tilt, permission, arrows), `tilt-levels.mjs` (all levels by tilt), `fit-test.mjs` (every page on 21 screen sizes), `full-test.mjs` (full screen), `load-test.mjs` (loading time), `sharp-test.mjs`, `recover.mjs` and `listen.mjs`.

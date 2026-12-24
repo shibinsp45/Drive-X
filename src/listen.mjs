@@ -6,12 +6,12 @@ const b = await chromium.launch({headless: true, channel: 'chromium', args: ['--
 setTimeout(async () => { console.log('TIME LIMIT reached, closing'); await b.close().catch(() => {}); process.exit(2); }, 100000).unref();
 const pg = await b.newPage({viewport: {width: 640, height: 360}}); const errs = []; pg.on('pageerror', e => errs.push(e.message));
 await pg.goto(pathToFileURL(path.resolve(html)).href);
-for (let up = false; !up;) { if (errs.length) { console.log(errs.join('\n')); await b.close(); process.exit(1); } up = await pg.evaluate('(()=>{try{return !!ready}catch{return false}})()'); await new Promise(r => setTimeout(r, 200)); }
+for (let up = false; !up;) { if (errs.length) { console.log(errs.join('\n')); await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); process.exit(1); } up = await pg.evaluate('(()=>{try{return !!ready}catch{return false}})()'); await new Promise(r => setTimeout(r, 200)); }
 for (const c of [0, 1]) {
   const data = await pg.evaluate(async ([c, SECONDS, RATE]) => {
     choice = c; state = 0; garage = false; view = 0; s = 40; w = 0; v = 0; muted = false; shift = 0; portalAt = 0; playerLoops.length = passers.length = harmonics.length = 0;
     const off = new OfflineAudioContext(2, SECONDS * RATE, RATE), keep = window.AudioContext; window.AudioContext = function () { return off; };
-    initSound(); window.AudioContext = keep;
+    initSound(); window.AudioContext = keep; await enginesIn;
     const top = c === 0 ? 8850 : 7050, revs = [];
     const drive = q => {
       if (q < 1.5) return [950, 0]; if (q < 4) return [950 + (top - 950) * ((q - 1.5) / 2.5) ** .8, 1];

@@ -1,0 +1,12 @@
+// node src/tilt-levels.mjs <siteFolder> : a simulated person with a slow, shaky hand drives all twelve levels by tilt with automatic gas. R=0,7 only some levels, CAR=1 the M5, HAND=2.2 a clumsier hand
+import {serve, launch, phone} from './phone-kit.mjs'; const url = await serve(process.argv[2]), b = await launch(+process.env.LIMIT || 58), p = await phone(b, url); await p.garage(); const [from, to] = (process.env.R || '0,12').split(',').map(Number), KS = [0], hand = +(process.env.HAND || 2.8), car = +(process.env.CAR || 0);
+for (let i = from; i < to; i++) console.log(await p.f.evaluate(async ([i, KS, car, hand]) => { await fetchRoad(); choose(car); const l = LEVELS[i], line = []; prefs.steering = 'arrows';
+  Save.set('career:Soul', {stars: Array(i).fill(1), on: i > 5 ? ['tyres', 'nitro'] : i > 1 ? ['nitro'] : []}); await Scenery.load(l.road); 
+  for (const k of KS) { let lean = 0, aim = 0, q = [], n = 0, wob = 0, sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647 * 2 - 1;
+    Tilt.turn = () => { const x = clamp((abs(lean) - 1.6) / 20.4, 0, 1); return Math.sign(lean) * x ** 1.2; };
+    showroom(); Career.page('levels'); Career.pick = i; Career.arm(); world(l.road); Scenery.use(l.road); raceMode = +$('mode').value > 0; duel = +$('mode').value === 2; lapCount = circuit ? +$('laps').value : 1; garage = false; view = 0; s = v = w = yaw = steer = slip = t = lateral = spin = acc = corner = 0; gear = 1; rpm = 1100; resetRace(); state = 1; Career.begin(); countdown = 0; K = {};
+    while (state === 1 && n++ < 60000) { const look = 5 + v * .62, bend = angle(s + look) - angle(s), want = (bend - yaw) * 1.5 - w * .085; q.push(clamp(want * hand, -1, 1) * 26); if (q.length > 22) aim = q.shift(); wob += (rnd() * 3 - wob) * .03; lean += (aim + wob * 3 - lean) * .055; K.ShiftLeft = +(mods.nitro && v > 15 && v < bendSpeed() - 6); tick(.008); }
+    Save.set('career:Soul', {stars: Array(i).fill(1), on: i > 5 ? ['tyres', 'nitro'] : i > 1 ? ['nitro'] : []});
+    line.push(`${t.toFixed(0)}s P${ranking()} hits ${hits} top ${topKmh | 0}, stars ${document.querySelectorAll('#award .on').length}`); $('menu').close(); }
+  return `${i + 1} ${l.title} (${courseNames[l.road]}, ${l.mode ? DIFFICULTY[l.tier] : 'solo'}, ${l.goal} ${l.at.join('/')}) | ` + line.join(' | '); }, [i, KS, car, hand]));
+console.log(p.errs.slice(0, 2)); await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); process.exit(0);

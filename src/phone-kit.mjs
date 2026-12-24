@@ -1,0 +1,15 @@
+// helper: serve a site folder and open it on an emulated phone, straight into the garage
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import {createRequire} from 'node:module';
+const {chromium} = createRequire(path.join(os.homedir(), '.claude/skills/gstack/package.json'))('playwright');
+const TYPE = {html: 'text/html', png: 'image/png', svg: 'image/svg+xml', webmanifest: 'application/manifest+json', jpg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4', ico: 'image/x-icon'};
+export async function serve(site) { const root = path.resolve(site), srv = http.createServer((q, r) => { const n = decodeURIComponent(q.url.split('?')[0]).slice(1) || 'index.html', f = path.join(root, n); if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, {'content-type': TYPE[n.split('.').pop()] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1'); await new Promise(r => srv.once('listening', r)); return `http://127.0.0.1:${srv.address().port}/`; }
+export async function launch(limit = 55) { const b = await chromium.launch({headless: true, channel: 'chromium', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio']}); setTimeout(async () => { console.log('TIME LIMIT'); await b.close().catch(() => {}); process.exit(2); }, limit * 1000).unref(); return b; }
+export async function phone(b, url, {w = 390, h = 844, dpr = 2, init, fresh, touch = true, ua} = {}) {
+  const ctx = await b.newContext({viewport: {width: w, height: h}, hasTouch: touch, isMobile: touch, deviceScaleFactor: dpr, userAgent: ua}), errs = [];
+  if (!fresh) await ctx.addInitScript(() => { try { if (!localStorage.driveXPilot) { localStorage.driveXPilot = 'Soul'; localStorage.driveXSave = JSON.stringify({film: Date.now()}); } } catch {} });
+  if (init) await ctx.addInitScript(init);
+  const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => m.type() === 'error' && errs.push(m.text().slice(0, 300)));
+  await pg.goto(url, {waitUntil: 'commit'}); let f = pg; if (touch) { await pg.waitForSelector('iframe', {timeout: 9000}); f = await (await pg.$('iframe')).contentFrame(); }
+  const tap = async sel => { const q = await (await f.$(sel)).boundingBox(); if (touch) await pg.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2); else await pg.mouse.click(q.x + q.width / 2, q.y + q.height / 2); };
+  const garage = async () => { await f.waitForFunction('typeof ready!=="undefined"&&ready&&bootDone', null, {timeout: 40000}); await f.waitForFunction(() => document.getElementById('entry').hidden || !document.getElementById('skipFilm').hidden, null, {timeout: 15000}); await pg.waitForTimeout(300); if (!await f.evaluate(() => document.getElementById('skipFilm').hidden)) await tap('#skipFilm'); await f.waitForFunction(() => document.getElementById('entry').hidden, null, {timeout: 9000}); };
+  return {ctx, pg, f, errs, tap, garage, cdp: await ctx.newCDPSession(pg)}; }

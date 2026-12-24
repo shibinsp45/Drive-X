@@ -44,7 +44,7 @@ body:not(.hasNitro) #nosBtn,body.withPads #nos{display:none!important}
  #shop.levels .summary{left:5%!important;width:38%!important;top:15%!important;max-height:66%!important}
  #perks{bottom:18%;width:49vw;padding:7px 8px}#perks .eyebrow{font-size:10px;margin:0 0 5px}#perks .row{gap:4px}#shop #perks .perk{font-size:9.5px;padding:5px 1px 4px;gap:2px}#perks .perk svg{width:19px;height:19px}#perks p{font-size:10.5px;margin-top:5px;line-height:1.3}#perks .need{font-size:8.5px}
  #shop #nextUp{bottom:18%;padding:6px 10px;font-size:11px}#nextUp strong{font-size:19px}#nextUp .eyebrow{font-size:10px}#shop #plateChip{height:24px}#shop #plateBtn{margin-top:7px;font-size:10px}
- #zoneCard{top:24vh}#goalHUD{top:calc(3vh + 32px);font-size:11px}#nos{top:calc(3vh + 56px);width:120px;height:7px}
+ #zoneCard{top:15vh}#goalHUD{top:calc(3vh + 32px);font-size:11px}#nos{top:calc(3vh + 56px);width:120px;height:7px}
  #award{padding:6px 10px;margin:0 0 6px;font-size:11px}#award strong{font-size:16px}#award .stars{font-size:21px}#menuButtons #nextLevel{font-size:17px}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){#menu[open]{grid-template-rows:auto auto auto 1fr}#menu #menuButtons{grid-row:1/5}}
 @media(min-width:1001px) and (min-height:560px) and (pointer:fine){
@@ -52,3 +52,29 @@ body:not(.hasNitro) #nosBtn,body.withPads #nos{display:none!important}
  #perks{bottom:5%;width:clamp(460px,43vw,900px);padding:clamp(13px,1.1vw,22px)}#shop #perks .perk{font-size:clamp(12px,.92vw,19px);padding:.8em .2em .7em}#perks .need{font-size:clamp(10px,.75vw,15px)}#perks .perk svg{width:clamp(26px,2vw,42px);height:clamp(26px,2vw,42px)}#perks p{font-size:clamp(13px,1vw,20px)}
  #shop #levels .lvl{grid-template-columns:2.2em 1fr auto;font-size:clamp(15px,1.1vw,22px);padding:clamp(9px,.75vw,16px) clamp(11px,.9vw,20px)}#levels .no{font-size:clamp(24px,1.9vw,40px)!important}#shop #levels .what strong,#shop #levels .road strong{font-size:clamp(21px,1.6vw,36px)!important}#levels .what span,#levels .more,#levels .road span{font-size:clamp(13px,.98vw,20px)!important}#levels .pips span{font-size:clamp(16px,1.25vw,27px)!important}
  #shop #plateChip{height:clamp(34px,2.7vw,56px)}#shop #plateBtn{font-size:clamp(13px,.95vw,19px);margin-top:clamp(12px,1.4vw,24px)}#goalHUD{font-size:clamp(14px,1.05vw,20px)}}
+
+/* phones: tilt steering and automatic gas leave few buttons, so what is left can be larger */
+.touch .deskOnly,body:not(.touch) .touchOnly,#padDock [hidden],body:not(.touch) #menuButtons #sound{display:none!important}
+#padDock .touchOnly input{display:inline-block;width:17px;height:17px;margin:0 3px 0 0;vertical-align:-4px}
+#tiltMeter{display:block;height:4px;margin:2px 0 0;background:linear-gradient(90deg,transparent calc(50% - 1px),#fff8 0 calc(50% + 1px),transparent 0),#2b3d50;position:relative;overflow:hidden}#tiltMeter u{position:absolute;inset:0;transform:none}#tiltMeter u:after{content:'';position:absolute;left:calc(50% - 7px);width:14px;height:100%;background:var(--y)}
+.touch #mute{display:none}.touch aside #pause{min-width:48px;height:40px;font-size:16px}.touch aside #cam{height:40px;padding:0 13px}
+.touch.tilting #drivePad button[data-k]::before{content:'';position:absolute;inset:-22px} /* thumbs do not have to aim */
+@media(max-height:520px) and (min-aspect-ratio:1/1){.touch #menu #menuButtons{grid-template-columns:1fr 1fr;gap:8px}.touch #menuButtons button{padding:11px 6px}.touch #menuButtons #pauseHelp{grid-column:1/-1}.touch #menu[open]{grid-template-columns:1.2fr 1fr}}
+
+/* full screen on every phone: the picture runs under the camera notch and the home bar, everything to read or touch stays clear of them (--e* are set by the page around the game) */
+:root{--et:env(safe-area-inset-top,0px);--er:env(safe-area-inset-right,0px);--eb:env(safe-area-inset-bottom,0px);--el:env(safe-area-inset-left,0px)}
+.touch #shop{box-sizing:border-box;border:0 solid transparent;border-left-width:max(0px,calc(var(--el) - 1.6vw));border-right-width:max(0px,calc(var(--er) - 1.6vw));background-origin:border-box}
+.touch #guide,.touch #standings{margin-left:max(0px,calc(var(--el) - 2vw))}.touch:not(.selecting) aside{margin-right:max(0px,calc(var(--er) - 1.6vw))}
+.touch #entry #pilotForm{margin-left:max(5vw,calc(var(--el) + 8px));margin-right:calc(var(--er) + 8px);max-width:calc(100vw - var(--el) - var(--er) - 5vw)}.touch #skipFilm{margin-right:var(--er)}
+.touch dialog{max-width:calc(100vw - 2*max(var(--el),var(--er),8px));box-sizing:border-box}.touch #padDock{max-width:calc(100vw - 2*max(var(--el),var(--er),8px));max-height:calc(100vh - 16px);overflow:auto}
+body.padEdit :is(aside,#raceHUD,#guide,#goalHUD,#nos,#zoneCard,#toast){visibility:hidden}
+#shop .top button{position:relative}.touch #shop .top button::after{content:'';position:absolute;inset:-12px -1px} /* small words, easy to hit */
+@media(max-height:520px),(max-width:740px){.touch #padDock .padRow select{min-width:0;flex:0 1 auto}.touch #padDock button,.touch #padDock select{min-height:32px}.touch #padDock input[type=range]{height:26px}.touch #padDock .touchOnly input{width:22px;height:22px;vertical-align:-6px}}
+@media(max-width:600px){.touch #padDock .padRow b{display:none}}@media(max-width:560px){.touch #padDock .padRow{flex-wrap:wrap;justify-content:flex-start}.touch #padDock #padMove{margin-left:auto}}
+@media(min-width:540px) and (max-width:720px){body.touch:not(.selecting) #time{display:block;font-size:13px}}
+.touch #shop #plateBtn,.touch #shop #specBtn{position:relative}.touch #shop #plateBtn::after,.touch #shop #specBtn::after{content:'';position:absolute;inset:-7px}.touch #padDock label.touchOnly{padding:6px 0}
+@media(max-height:380px){.touch #entry #pilotForm{gap:6px;max-height:100vh;padding:4px 0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}.touch #pilotForm .st{gap:6px}.touch #pilotForm .big{font-size:26px}.touch #pilotForm #enterGarage{font-size:18px;padding:.4em 1.1em}.touch #keyList .k{padding:4px 8px}}
+#shop #homeTip{position:absolute;right:5%;top:15%;z-index:3;display:flex;align-items:center;gap:12px;width:min(430px,62vw);padding:10px 14px;text-align:left;pointer-events:auto;background:#08111ef2;border:1px solid #ffffff2b;border-left:3px solid var(--y);color:#d5e2ee;font:600 13px/1.35 Road;letter-spacing:.2px;clip-path:none;box-shadow:0 8px 26px #0008}#shop #homeTip[hidden]{display:none}
+#homeTip b{display:block;font:italic 900 17px/1.1 Race;color:#fff;margin-bottom:2px}#homeTip svg{flex:none;width:26px;height:26px;color:var(--ice)}#homeTip span{flex:1}#homeTip i{flex:none;width:auto;height:auto;padding:9px 14px;margin:0;background:var(--y);color:#0a1422;font:700 13px Road;border-radius:2px}
+.touch #keyList{grid-template-columns:repeat(4,1fr);max-width:760px}.touch #keyList .k{flex-direction:column;justify-content:flex-start;text-align:center;gap:9px;padding:12px 6px;font-size:15px}.touch #keyList .k .cap{min-width:56px}
+#quick{display:grid;grid-template-columns:auto 1fr;gap:0 20px;margin:12px 0 16px;font:600 15px/1.3 Road}#quick dt,#quick dd{margin:0;padding:8px 0;border-top:1px solid #ffffff1c}#quick dt{color:var(--y)}#quick dd{color:#e3ecf5}

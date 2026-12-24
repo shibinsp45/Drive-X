@@ -9,7 +9,7 @@ pg.on('pageerror', e => errs.push('PAGEERROR ' + e.message)); pg.on('console', m
 const snap = n => pg.screenshot({path: `${prefix}-${n}.jpg`, type: 'jpeg', quality: 86}); let bad = 0, t0;
 const check = (name, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', name, more); }, seen = id => pg.evaluate(i => { const e = document.getElementById(i); return !!e && !e.hidden && e.getClientRects().length > 0; }, id);
 const open = async () => { t0 = Date.now(); await pg.goto(url, {waitUntil: 'commit'}); await pg.waitForFunction(() => !!document.getElementById('odoStrip')?.children.length); };
-const load = async () => { for (let n = 0; ; n++) { if (await pg.evaluate('typeof bootDone!=="undefined"&&bootDone')) { console.log('loaded after', ((Date.now() - t0) / 1000).toFixed(1), 's'); return; } if (errs.length || n > 250) { console.log('NOT LOADED', errs.join('\n')); await snap('error'); await b.close(); process.exit(1); } await pg.waitForTimeout(100); } };
+const load = async () => { for (let n = 0; ; n++) { if (await pg.evaluate('typeof bootDone!=="undefined"&&bootDone')) { console.log('loaded after', ((Date.now() - t0) / 1000).toFixed(1), 's'); return; } if (errs.length || n > 250) { console.log('NOT LOADED', errs.join('\n')); await snap('error'); await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); process.exit(1); } await pg.waitForTimeout(100); } };
 const part = process.env.PART || '';
 if (part !== 'back') {
 await open(); await pg.waitForTimeout(1300); await snap('1-loader'); await load(); 
@@ -32,4 +32,4 @@ await open(); await load(); await pg.waitForSelector('#titleCard', {state: 'visi
 const kept = await pg.evaluate(() => ({name: playerName, car: choice, plate: $('tag').value, style: Save.get('plate'), entry: $('entry').hidden})); check('name, car, plate kept', kept.name === 'Soul' && kept.car === 1 && kept.plate === 'SOUL' && kept.style === 'india' && kept.entry, JSON.stringify(kept));
 await pg.evaluate(() => Save.set('film', Date.now() - 8 * 864e5)); await open(); await load(); await pg.waitForSelector('#trailer', {state: 'visible', timeout: 4000}).catch(() => {}); check('after eight days the film plays again', await seen('trailer')); await pg.keyboard.press('Escape'); await pg.waitForTimeout(600); check('Escape skips it', !(await seen('entry')));
 }
-console.log(bad ? bad + ' FAILED' : 'all passed', '| errors', errs.length, errs.slice(0, 4).join('\n')); await b.close(); process.exit(bad || errs.length ? 1 : 0);
+console.log(bad ? bad + ' FAILED' : 'all passed', '| errors', errs.length, errs.slice(0, 4).join('\n')); await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); process.exit(bad || errs.length ? 1 : 0);

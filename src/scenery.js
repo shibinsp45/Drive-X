@@ -9,19 +9,21 @@ const uni={pano:{value:null},panoSize:{value:1},pixel:{value:14},time:{value:0},
 let onReady=()=>{}
 const SMALL=innerWidth<1000&&matchMedia('(pointer:coarse)').matches
 
-// One 360 degree panorama per course. Images decode early; only the active one stays on the GPU.
-const panos=['@@BLOB_pano0@@','@@BLOB_pano1@@','@@BLOB_pano2@@','@@BLOB_pano3@@'].map((data,i)=>{
- const t=new T.Texture(new Image());t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter
- t.image.onload=()=>{t.userData.haze=horizon(t.image);if(SMALL){const c=document.createElement('canvas');c.width=4096;c.height=640;c.getContext('2d').drawImage(t.image,0,0,4096,640);t.image=c}t.needsUpdate=true;if(active===i)use(i);onReady(i)}
- t.image.src='data:image/jpeg;base64,'+data;return t})
+// One 360 degree panorama per course, fetched when it is first wanted; only the active one stays on the GPU.
+const panos=[0,1,2,3].map(i=>{
+ const t=new T.Texture();t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter
+ let going;t.userData.load=()=>going??=Files.image('pano'+i).then(img=>{t.userData.haze=horizon(img);t.image=img;if(SMALL&&img.width>4096){const c=document.createElement('canvas');c.width=4096;c.height=640;c.getContext('2d').drawImage(img,0,0,4096,640);t.image=c}Files.drop('pano'+i);t.needsUpdate=true;if(want===i)use(i);onReady(i)})
+ return t})
+const load=i=>panos[i].userData.load(),has=i=>!!panos[i].userData.haze
 // Average the misty band just above the horizon, all the way round, so roadside fog matches the backdrop behind it.
 function horizon(img){
  const c=document.createElement('canvas');c.width=64;c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(img,0,0,64,40)
  const px=x.getImageData(0,32,64,3).data,out=[]
  for(let i=0;i<64;i++){let q=[0,0,0];for(let j=0;j<3;j++)for(let k=0;k<3;k++)q[k]+=px[(j*64+i)*4+k]/765;out.push(new T.Color().setRGB(...q,T.SRGBColorSpace))}
  return out}
-let active=-1
+let active=-1,want=-1
 function use(id){
+ want=id;load(id);if(!has(id)&&active>=0)return // the last backdrop stays until the new one has arrived
  const t=panos[id];uni.pano.value=t;if(active!==id&&active>=0){panos[active].dispose();setTimeout(onReady,0)}active=id
  uni.panoSize.value=Math.min(SMALL?4096:8192,R.capabilities.maxTextureSize)/360}
 
@@ -142,7 +144,8 @@ function banks(id,q){ // the two sides of the gorge
 
 // ---- forest: painted conifer and broadleaf sprites, one upright quad each ----
 const sprites=(()=>{
- const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');let q=4177;const r=()=>(q=q*16807%2147483647)/2147483647
+ const t=new T.DataTexture(new Uint8Array(1024*512*4),1024,512);t.flipY=true;t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4
+ Later.add(()=>{const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');let q=4177;const r=()=>(q=q*16807%2147483647)/2147483647
  for(let k=0;k<4;k++){
   const cx=128+256*k
   if(k<3){
@@ -158,7 +161,7 @@ const sprites=(()=>{
   }}
  // spread colour into the transparent pixels so mip levels do not pick up dark fringes
  const im=x.getImageData(0,0,1024,512),d=im.data;for(let k=0;k<d.length;k+=4)if(d[k+3]<8){d[k]=44;d[k+1]=62;d[k+2]=38;d[k+3]=1}
- const t=new T.DataTexture(new Uint8Array(d.buffer),1024,512);t.flipY=true;t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.needsUpdate=true;return t})()
+ t.image.data.set(d);t.needsUpdate=true});return t})()
 const quad=new T.PlaneGeometry(1,1)
 function forest(id,level){
  const snowAt=uni.snowAt.value
@@ -191,10 +194,11 @@ function forest(id,level){
  for(const list of cells.values()){const o=new T.InstancedMesh(quad,mat,list.length);list.forEach((m,i)=>o.setMatrixAt(i,m));o.computeBoundingSphere();o.boundingSphere.radius+=12;o.matrixAutoUpdate=false;o.userData.reach=1500;o.userData.mirror=0;S.add(o)}}
 
 // ---- water: mirrors the panorama and the 3D hills, with moving ripples and sun glitter ----
-const ripples=(()=>{const n=256,h=new Float32Array(n*n),d=new Uint8Array(n*n*4);let q=77;const r=()=>(q=q*16807%2147483647)/2147483647
+const ripples=(()=>{const n=256,h=new Float32Array(n*n),d=new Uint8Array(n*n*4),t=new T.DataTexture(d,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4
+ Later.add(()=>{let q=77;const r=()=>(q=q*16807%2147483647)/2147483647
  for(let w=0;w<46;w++){const kx=Math.round((r()-.5)*(6+w*.9)),ky=Math.round((r()-.5)*(6+w*.9)),l=Math.hypot(kx,ky);if(!l)continue;const a=1/Math.pow(l,1.15),f=r()*6.28;for(let y=0;y<n;y++)for(let x=0;x<n;x++)h[y*n+x]+=a*Math.sin(6.28318530718*(kx*x+ky*y)/n+f)}
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=y*n+x,gx=h[y*n+(x+1&255)]-h[y*n+(x-1&255)],gy=h[(y+1&255)*n+x]-h[(y-1&255)*n+x];d[k*4]=Math.max(0,Math.min(255,128+gx*250));d[k*4+1]=Math.max(0,Math.min(255,128+gy*250));d[k*4+2]=128+h[k]*30;d[k*4+3]=255}
- const t=new T.DataTexture(d,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.needsUpdate=true;return t})()
+ t.needsUpdate=true});return t})()
 function lake(level){
  const m=new T.ShaderMaterial({uniforms:{...uni,ripples:{value:ripples},land:{value:field.tex},box:{value:field.box},level:{value:level}},
   vertexShader:'varying vec3 wp;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}',
@@ -266,5 +270,5 @@ function lens(cam,heightPx){uni.pixel.value=heightPx/cam.fov}
 // What each kind of roadside object is worth drawing at, in the main view and in the wet-road mirror.
 function cull(parts,eye,mirror){for(const o of parts)if(o.isInstancedMesh){const q=mirror?o.userData.mirror:o.userData.reach,d=o.boundingSphere.center.distanceTo(eye)-o.boundingSphere.radius;o.visible=d<q
  if(o.userData.low)o.geometry=mirror||d>70?o.userData.low:o.userData.high}}
-return {gloss,get ready(){return !!panos[active]?.userData.haze},ground:()=>field,flakes,weather,uni,sky:skyMesh,skyMat,enter,use,haze,lens,cull,garage,mood,level,set onReady(f){onReady=f}}
+return {gloss,load,has,get active(){return active},get ready(){return !!panos[active]?.userData.haze},ground:()=>field,flakes,weather,uni,sky:skyMesh,skyMat,enter,use,haze,lens,cull,garage,mood,level,set onReady(f){onReady=f}}
 })()

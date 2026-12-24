@@ -16,12 +16,14 @@ const LEVELS=[
  {road:2,mode:2,laps:2,tier:2,title:'Last light',goal:'duel',at:[0,1.5,4]},
  {road:3,mode:1,laps:1,tier:3,title:'King of the summit',goal:'place',at:[3,2,1],perk:'gold'}]
 const PERKS={
- nitro:{name:'Nitro',icon:'M13 2 4 14h6l-1 8 9-12h-6z',text:'Hold Shift (or N₂O) for a burst of speed. It refills as you drive.'},
- tyres:{name:'Sport tyres',icon:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z',text:'7% more grip in every bend.'},
- bumpers:{name:'Soft bumpers',icon:'M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z',text:'Lose far less speed when you touch the rail.'},
- brakes:{name:'Big brakes',icon:'M12 4a8 8 0 1 0 8 8M12 9a3 3 0 1 0 3 3M16 3l5 5',text:'18% shorter braking.'},
- draft:{name:'Slipstream',icon:'M3 8h11M3 12h16M3 16h9M15 5l3 3-3 3',text:'Tuck in behind a rival and get pulled along.'},
- engine:{name:'Tuned engine',icon:'M5 9h3l2-3h5v3h3v8h-3l-2 2H8l-3-3zM2 11v4M21 11v4',text:'8% more power.'}}
+ nitro:{name:'Nitro',word:'Nitro',icon:'M13 2 4 14h6l-1 8 9-12h-6z',text:'Hold Shift (or N₂O) for a burst of speed. It refills as you drive.',brief:'Hold for a boost'},
+ tyres:{name:'Sport tyres',word:'Tyres',icon:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z',text:'7% more grip in every bend.',brief:'7% more grip'},
+ bumpers:{name:'Soft bumpers',word:'Bumpers',icon:'M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z',text:'Lose far less speed when you touch the rail.',brief:'Softer rail hits'},
+ brakes:{name:'Big brakes',word:'Brakes',icon:'M12 4a8 8 0 1 0 8 8M12 9a3 3 0 1 0 3 3M16 3l5 5',text:'18% shorter braking.',brief:'18% shorter braking'},
+ draft:{name:'Slipstream',word:'Draft',icon:'M3 8h11M3 12h16M3 16h9M15 5l3 3-3 3',text:'Tuck in behind a rival and get pulled along.',brief:'Faster behind rivals'},
+ engine:{name:'Tuned engine',word:'Engine',icon:'M5 9h3l2-3h5v3h3v8h-3l-2 2H8l-3-3zM2 11v4M21 11v4',text:'8% more power.',brief:'8% more power'}}
+// a phone shows a few words where a computer has room for a sentence
+const short=(few,full)=>TOUCH?few:full
 const SLOTS=2
 const PLATES={euro:'Euro',india:'India',black:'Night',yellow:'Classic',gold:'Champion'}
 function drawPlate(cv,text,style){
@@ -68,13 +70,13 @@ function drawLevels(){
  const box=$('routeInfo'),keep=$('shop').querySelector('.summary').scrollTop
  box.innerHTML='<div class=eyebrow>'+rank(total())+' · ★ '+total()+' / '+LEVELS.length*3+'</div><div id=levels></div>'
  LEVELS.forEach((l,i)=>{const b=document.createElement('button'),ok=open(i),on=i===pick;b.type='button';b.className='lvl'+(ok?'':' shut');b.setAttribute('aria-pressed',on);b.disabled=!ok
-  b.innerHTML='<span class=no>'+(ok?i+1:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>')+'</span><span class=what><strong>'+l.title+'</strong><span>'+courseNames[l.road]+' · '+format(l)+'</span></span>'+pips(stars(i))+
-   (on?'<span class=more><span><span class="lv lv'+l.tier+'">'+(l.mode?DIFFICULTY[l.tier].toUpperCase():'SOLO')+'</span> '+goal(l)+'</span><span class=rules>'+[1,2,3].filter(n=>n===1||starRule(l,n)!==starRule(l,n-1)).map(n=>'<span>'+'★'.repeat(n===2&&starRule(l,3)===starRule(l,2)?3:n)+' '+starRule(l,n)+'</span>').join('')+'</span>'+(l.perk?'<span class=prize>'+(PERKS[l.perk]?icon(l.perk)+' '+PERKS[l.perk].name:'★ Champion plate')+(stars(i)?' · unlocked':' · first finish unlocks it')+'</span>':'')+'</span>':!ok?'<span class=more>Finish level '+i+' to unlock</span>':'')
+  b.innerHTML='<span class=no>'+(ok?i+1:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>')+'</span><span class=what><strong>'+l.title+'</strong><span>'+courseNames[l.road]+short(['',' · Race',' · Duel'][l.mode],' · '+format(l))+'</span></span>'+pips(stars(i))+
+   (on?'<span class=more><span><span class="lv lv'+l.tier+'">'+(l.mode?DIFFICULTY[l.tier].toUpperCase():'SOLO')+'</span> '+goal(l)+'</span><span class=rules>'+[1,2,3].filter(n=>n===1||starRule(l,n)!==starRule(l,n-1)).map(n=>'<span>'+'★'.repeat(n===2&&starRule(l,3)===starRule(l,2)?3:n)+' '+starRule(l,n)+'</span>').join('')+'</span>'+(l.perk?'<span class=prize>'+(PERKS[l.perk]?icon(l.perk)+' '+PERKS[l.perk].name:'★ Champion plate')+(stars(i)?' · unlocked':short('',' · first finish unlocks it'))+'</span>':'')+'</span>':!ok?'<span class=more>'+short('After level '+i,'Finish level '+i+' to unlock')+'</span>':'')
   b.onclick=()=>{pick=i;draw()};$('levels').append(b)})
  $('shop').querySelector('.summary').scrollTop=keep
- const on=worn();$('perks').innerHTML='<div class=eyebrow>PERKS · '+on.length+' / '+SLOTS+' FITTED</div><div class=row></div><p id=perkText>'+(on.length?on.map(p=>PERKS[p].name+': '+PERKS[p].text).join(' '):Object.keys(PERKS).some(owns)?'Tap a perk to fit it. You can carry two.':'Finish levels to unlock perks, then fit two of them to your car.')+'</p>'
- for(const p in PERKS){const b=document.createElement('button'),has=owns(p);b.type='button';b.className='perk'+(has?'':' shut');b.setAttribute('aria-pressed',on.includes(p));b.innerHTML=icon(p)+'<span>'+PERKS[p].name+'</span>'+(has?'':'<span class=need>LEVEL '+(levelOf(p)+1)+'</span>');b.title=PERKS[p].text
-  b.onclick=()=>{if(!has){$('perkText').textContent=PERKS[p].name+': '+PERKS[p].text+' Unlocks when you finish level '+(levelOf(p)+1)+'.';return}
+ const on=worn();$('perks').innerHTML='<div class=eyebrow>PERKS · '+on.length+' / '+SLOTS+' FITTED</div><div class=row></div><p id=perkText>'+(on.length?on.map(p=>short(PERKS[p].brief,PERKS[p].name+': '+PERKS[p].text)).join(short(' · ',' ')):Object.keys(PERKS).some(owns)?short('Tap to fit · max 2','Tap a perk to fit it. You can carry two.'):short('Finish levels to unlock','Finish levels to unlock perks, then fit two of them to your car.'))+'</p>'
+ for(const p in PERKS){const b=document.createElement('button'),has=owns(p);b.type='button';b.className='perk'+(has?'':' shut');b.setAttribute('aria-pressed',on.includes(p));b.innerHTML=icon(p)+'<span>'+short(PERKS[p].word,PERKS[p].name)+'</span>'+(has?'':'<span class=need>'+short('LV ','LEVEL ')+(levelOf(p)+1)+'</span>');b.title=PERKS[p].text
+  b.onclick=()=>{if(!has){$('perkText').textContent=short(PERKS[p].brief+' · level '+(levelOf(p)+1),PERKS[p].name+': '+PERKS[p].text+' Unlocks when you finish level '+(levelOf(p)+1)+'.');return}
    const d=data();let list=worn();list=list.includes(p)?list.filter(q=>q!==p):[...list,p].slice(-SLOTS);d.on=list;Save.set(key(),d);fit();draw()};$('perks').querySelector('.row').append(b)}}
 function drawRoads(){
  const id=+$('course').value,best=i=>{let b=0;try{for(const c of [0,1,2]){const x=+localStorage['dx4_'+[i,1,0,c].join('_')]||0;if(x&&(!b||x<b))b=x}}catch{}return b}
@@ -107,7 +109,7 @@ function finish(done){
  const made={time:'',place:'',duel:'',clean:plural(hits,'rail touch').replace('touchs','touches'),speed:'Top speed '+Math.round(topKmh)+' km/h'}[l.goal]
  box.className=got?'won':'lost'
  box.innerHTML='<span class=stars>'+[1,2,3].map(k=>'<span class="'+(k<=got?'on':'')+'" style="animation-delay:'+(.15+k*.16)+'s">★</span>').join('')+'</span><strong>'+(got?'Level '+(live+1)+' complete':'Level '+(live+1)+' not finished yet')+'</strong><span>'+(made?made+' · ':'')+(got===3?'All three stars':'Goal for '+'★'.repeat(got+1)+': '+starRule(l,got+1))+'</span>'+
-  (fresh&&l.perk?'<span class=prize>'+(PERKS[l.perk]?icon(l.perk)+' Perk unlocked: '+PERKS[l.perk].name+'. '+PERKS[l.perk].text:'★ Champion plate unlocked. Choose it under Edit plate.')+'</span>':'')
+  (fresh&&l.perk?'<span class=prize>'+(PERKS[l.perk]?icon(l.perk)+short(' New perk: '+PERKS[l.perk].name,' Perk unlocked: '+PERKS[l.perk].name+'. '+PERKS[l.perk].text):short('★ Champion plate unlocked','★ Champion plate unlocked. Choose it under Edit plate.'))+'</span>':'')
  result={got,fresh};if(live+1<LEVELS.length&&(got||before)){$('nextLevel').hidden=false;$('nextLevel').textContent='LEVEL '+(live+2)+' ❯'}}
 function goNext(){pick=live+1;const p=pick;showroom();page('levels');pick=p;draw();$('race').click()}
 // The goal, counted live under the race panel

@@ -32,12 +32,12 @@ const grit=texture(512,(c,n)=>{
  c.fillStyle='#8d8b86';c.fillRect(0,0,n,n)
  for(let i=0;i<5200;i++){const g=rand()*255|0;c.fillStyle=`rgba(${g},${g},${g-6},.05)`;c.fillRect(rand()*n,rand()*n,1+rand()*7,1+rand()*4)}
  for(let i=0;i<70;i++){const x=rand()*n,h=60+rand()*340,w=3+rand()*20,g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(28,25,22,.30)');g.addColorStop(1,'rgba(28,25,22,0)');c.fillStyle=g;c.fillRect(x,0,w,h)}
- c.fillStyle='rgba(20,20,20,.55)';c.fillRect(0,0,n,3);c.fillRect(0,0,3,n);for(let i=0;i<8;i++){c.beginPath();c.arc(64+128*(i%4),i<4?110:380,5,0,7);c.fill()}})
+ c.fillStyle='rgba(20,20,20,.55)';c.fillRect(0,0,n,3);c.fillRect(0,0,3,n);for(let i=0;i<8;i++){c.beginPath();c.arc(64+128*(i%4),i<4?110:380,5,0,7);c.fill()}},true)
 const blocks=texture(512,(c,n)=>{
  c.fillStyle='#4d4943';c.fillRect(0,0,n,n)
  for(let y=0,k=0;y<n;y+=64,k++)for(let x=-(k%2)*64;x<n;x+=128){const g=120+rand()*46;for(const xx of [x,x+n]){c.fillStyle=`rgb(${g|0},${g*.97|0},${g*.90|0})`;c.beginPath();c.roundRect(xx+3,y+3,122,58,7);c.fill()}
   for(let i=0;i<60;i++){const q=rand()*255|0;c.fillStyle=`rgba(${q},${q},${q},.07)`;c.fillRect(x+4+rand()*116,y+4+rand()*52,2+rand()*12,1+rand()*5)}}
- for(let i=0;i<26;i++){const x=rand()*n,g=c.createLinearGradient(0,0,0,n);g.addColorStop(0,'rgba(30,34,24,.34)');g.addColorStop(1,'rgba(30,34,24,0)');c.fillStyle=g;c.fillRect(x,0,8+rand()*30,n)}})
+ for(let i=0;i<26;i++){const x=rand()*n,g=c.createLinearGradient(0,0,0,n);g.addColorStop(0,'rgba(30,34,24,.34)');g.addColorStop(1,'rgba(30,34,24,0)');c.fillStyle=g;c.fillRect(x,0,8+rand()*30,n)}},true)
 grit.anisotropy=blocks.anisotropy=8
 const cross=[new V,new V,new V,new V]
 function frame(m){const a=angle(m);return new T.Matrix4().makeBasis(new V(cos(a),0,sin(a)),new V(0,1,0),new V(-sin(a),0,cos(a))).setPosition(p(m))}

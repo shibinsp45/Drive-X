@@ -1,12 +1,12 @@
 // node src/bake.mjs : works out, once, how much daylight reaches every point of the two car models, inside and out, with one bounce.
 // Writes src/blobs/shade0.b64 (911) and shade1.b64 (M5): one byte for each vertex, in file order. Low 7 bits: light 0-127. Top bit: part of the steering wheel.
-import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url'; import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads'; import os from 'node:os';
+import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url'; import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads'; import os from 'node:os'; import {Unpack} from './pack.mjs';
 const here = fileURLToPath(import.meta.url), blobs = path.join(path.dirname(here), 'blobs');
 // The points are shared out over the processor cores; after each round everyone gets everyone's results.
 if (isMainThread) for (const car of [0, 1]) await new Promise((done, fail) => { const N = Math.max(2, Math.min(7, os.cpus().length - 1)), crew = Array.from({length: N}, (_, me) => new Worker(here, {workerData: {car, me, N}})); let got = [], left = N;
   for (const w of crew) { w.on('error', fail); w.on('exit', () => { if (!--left) done(); }); w.on('message', m => { got[m.me] = m.part; if (got.filter(Boolean).length < N) return; const all = new Float32Array(got.reduce((a, p) => a + p.length, 0)); got.forEach((p, k) => p.forEach((e, i) => { all[i * N + k] = e; })); got = []; crew.forEach(c => c.postMessage(all)); }); } });
 else {
-const {car, me, N: crew} = workerData, t0 = Date.now(), b = Buffer.from(fs.readFileSync(path.join(blobs, ['026', '027'][car] + '.b64'), 'utf8'), 'base64');
+const {car, me, N: crew} = workerData, t0 = Date.now(), b = Buffer.from(await Unpack.model(new Uint8Array(Buffer.from(fs.readFileSync(path.join(blobs, ['car0', 'car1'][car] + '.b64'), 'utf8'), 'base64'))));
 const jn = b.readUInt32LE(12), J = JSON.parse(b.subarray(20, 20 + jn)), bin = 28 + jn;
 const read = i => { const a = J.accessors[i], v = J.bufferViews[a.bufferView], n = {SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4}[a.type], T = {5121: [1, 'readUInt8'], 5123: [2, 'readUInt16LE'], 5125: [4, 'readUInt32LE'], 5126: [4, 'readFloatLE']}[a.componentType], step = v.byteStride || n * T[0], at = bin + (v.byteOffset || 0) + (a.byteOffset || 0), out = new Float64Array(a.count * n); for (let k = 0; k < a.count; k++) for (let c = 0; c < n; c++) out[k * n + c] = b[T[1]](at + k * step + c * T[0]); return out; };
 const mul = (a, q) => { const o = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * q[c * 4 + k]; return o; };

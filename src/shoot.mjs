@@ -13,7 +13,7 @@ const t0 = Date.now(); pg.on('console', m => /Context (Lost|Restored)/.test(m.te
 if (process.env.COLD) await pg.addInitScript(k => { const P = WebGL2RenderingContext.prototype, f = P.shaderSource; P.shaderSource = function (sh, src) { const frag = this.getShaderParameter(sh, this.SHADER_TYPE) === this.FRAGMENT_SHADER, i = src.lastIndexOf('}'); if (!frag || src.includes('pc_fragColor')) src = src.slice(0, i) + (frag ? 'pc_fragColor.rgb*=' : 'gl_Position*=') + k + ';}' + src.slice(i + 1); return f.call(this, sh, src); }; }, (1 + Math.random() * 1e-4).toFixed(9));
 await pg.goto(pathToFileURL(path.resolve(html)).href);
 for (let up = false; !up;) { // stop at once if the page breaks while starting
-  if (errs.some(e => e.startsWith('PAGEERROR'))) { console.log(errs.join('\n')); await b.close(); process.exit(1); }
+  if (errs.some(e => e.startsWith('PAGEERROR'))) { console.log(errs.join('\n')); await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); process.exit(1); }
   up = await pg.evaluate('(()=>{try{return !!ready}catch{return false}})()'); await new Promise(r => setTimeout(r, 150));
 }
 console.log('ready ms', Date.now() - t0, '|', await pg.evaluate(() => { const g = R.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e.UNMASKED_RENDERER_WEBGL); }));

@@ -1,5 +1,8 @@
 * -text
-index.html -text -diff
+Drive[[:space:]]X.html -text -diff
 *.b64 -text -diff
 *.jpg binary
 *.png binary
+*.webp binary
+*.mp4 binary
+*.ico binary

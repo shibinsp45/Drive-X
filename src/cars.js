@@ -1,6 +1,5 @@
 // ---- the two cars: daylight worked out for every point (src/bake.mjs), layered paint, real glass, lamps that light up, and the models' own interiors with live dials ----
 const Cars=(()=>{
-const SHADE=['@@BLOB_shade0@@','@@BLOB_shade1@@']
 // Every car vertex carries how much daylight reaches it. 0 means "not a car", so roads and houses are left alone.
 const chunk=T.ShaderChunk
 chunk.clipping_planes_pars_vertex+='\n#ifdef STANDARD\nattribute float shade;varying float vShade;varying vec3 vCar;\n#endif\n'
@@ -102,8 +101,8 @@ function drawM5(c,x,y,h,plate){
 let badge
 function badgeMat(){if(badge)return badge;const t=document.createElement('canvas');t.width=512;t.height=164;drawM5(t.getContext('2d'),46,32,100,true);const x=new T.CanvasTexture(t);x.colorSpace=T.SRGBColorSpace;x.anisotropy=8;return badge=new T.MeshBasicMaterial({map:x,transparent:true})}
 // ---- called for each model as it is loaded, before its parts are merged ----
-function prepare(gltf,rig,root,i){
- const J=gltf.parser.json,raw=atob(SHADE[i]),first=[];let n=0
+function prepare(gltf,rig,root,i,raw){ // raw: src/blobs/shade0 and shade1
+ const J=gltf.parser.json,first=[];let n=0
  J.meshes.forEach((m,a)=>{first[a]=[];m.primitives.forEach((q,b)=>{first[a][b]=n;n+=J.accessors[q.attributes.POSITION].count})})
  if(n!==raw.length)console.error('Car light data does not fit the model',i,n,raw.length)
  const list=[],ring=[],spec=SPEC[i];rig.traverse(o=>{if(o.isMesh)list.push(o)})
@@ -112,7 +111,7 @@ function prepare(gltf,rig,root,i){
   const at=gltf.parser.associations.get(o);if(!at)continue
   if(used.has(o.geometry))o.geometry=o.geometry.clone();used.add(o.geometry)
   const g=o.geometry,count=g.attributes.position.count,s=new Float32Array(count),wheel=[],from=first[at.meshes][at.primitives||0];let steer=0
-  for(let k=0;k<count;k++){const b=raw.charCodeAt(from+k);s[k]=Math.max(1,b&127)/127;if(b>127){wheel[k]=1;steer++}}
+  for(let k=0;k<count;k++){const b=raw[from+k];s[k]=Math.max(1,b&127)/127;if(b>127){wheel[k]=1;steer++}}
   g.setAttribute('shade',new T.BufferAttribute(s,1))
   if(!steer)continue
   if(steer===count){ring.push(o);continue}
@@ -169,10 +168,12 @@ function hall(studio){
  let seen='';const glossy=new T.WebGLRenderTarget(1024,576,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,samples:4}),low=new T.PerspectiveCamera,tint=new T.Color
  const uni=Scenery.gloss
  return {map:target.texture,
+  // before the first picture: every shader the garage needs, for the reflection cube, the floor mirror and the screen
+  async warm(car,cam){studio.add(panels,car);R.compile(studio,cam);panels.removeFromParent();S.add(car);await shadersReady()},
   fresh(car){const key=courseId+$('lightSet').value+(Scenery.ready?1:0);if(key===seen)return;seen=key;car.visible=false;studio.add(panels);const bright=({studio:1,day:.9,night:.34})[$('lightSet').value];panels.children.forEach(o=>{o.userData.c??=o.material.color.clone();o.material.color.copy(o.userData.c).multiplyScalar(bright)});cube.position.set(0,.8,0);cube.update(R,studio);panels.removeFromParent();car.visible=true},
   look(cam,car){const W=R.domElement.width,H=R.domElement.height,k=Math.min(1,1280/W);if(glossy.width!==Math.round(W*k))glossy.setSize(Math.round(W*k),Math.round(H*k))
    low.copy(cam,false);low.projectionMatrix.copy(cam.projectionMatrix);low.projectionMatrix.elements[9]*=-1;low.projectionMatrixInverse.copy(low.projectionMatrix).invert();low.position.set(cam.position.x,-cam.position.y,cam.position.z);low.up.set(0,1,0);low.lookAt(0,-.71,0);low.updateMatrixWorld(true)
-   const off=studio.children.filter(o=>o!==car&&!o.isLight&&o.visible);off.forEach(o=>o.visible=false);const fog=studio.fog,a=R.getClearAlpha();R.getClearColor(tint);studio.fog=null;R.setClearColor(0,0);R.setRenderTarget(glossy);R.clear();R.render(studio,low);R.setRenderTarget(null);R.setClearColor(tint,a);studio.fog=fog;off.forEach(o=>o.visible=true)
+   const off=studio.children.filter(o=>o!==car&&!o.isLight&&o.visible);off.forEach(o=>o.visible=false);const fog=studio.fog.density,a=R.getClearAlpha();R.getClearColor(tint);studio.fog.density=0;R.setClearColor(0,0);R.setRenderTarget(glossy);R.clear();R.render(studio,low);R.setRenderTarget(null);R.setClearColor(tint,a);studio.fog.density=fog;off.forEach(o=>o.visible=true)
    uni.mirror.value=glossy.texture;uni.size.value.set(W,H)}}
 }
 // ---- colours from the Customize page ----
