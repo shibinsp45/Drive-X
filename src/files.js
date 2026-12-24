@@ -2,6 +2,7 @@
 const Files=(()=>{
 const web=/*@@WEB@@*/null // filled in by src/build.mjs --site: {name:[address, lighter version for phones]}
 const films=/*@@FILMS@@*/null // the same for the intro film: {uhd, hevc, hd, sd}
+const songs=/*@@SONGS@@*/null // and for the music of Free drive
 const lite=!!web&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600
 const kept={},pause=ms=>new Promise(r=>setTimeout(r,ms));let own={},stuck=0
 const address=id=>web?web[id][lite&&web[id][1]?1:0]:'data:'+own[id][0]+';base64,'+own[id][1]
@@ -40,7 +41,9 @@ const roll=v=>rolling??=sizes().then(list=>new Promise(ok=>{
  v.addEventListener('canplaythrough',ok);v.addEventListener('progress',()=>{if(v.buffered.length&&v.buffered.end(0)>4)ok()})
  if(matchMedia('(pointer:coarse)').matches)v.addEventListener('loadedmetadata',()=>setTimeout(ok,1200)) // iPhones read no further until the film is played
  v.preload='auto';put()}))
-return{web:!!web,roll,lite,address,bytes,image,give(o){own=o},drop(id){delete kept[id];if(own[id])delete own[id]}}
+// A song plays while it is still arriving
+function song(k){if(web)return songs[k];const id='song-'+k,url=URL.createObjectURL(new Blob([decoded(id)],{type:own[id][0]}));delete own[id];return url}
+return{web:!!web,roll,song,lite,address,bytes,image,give(o){own=o},drop(id){delete kept[id];if(own[id])delete own[id]}}
 })()
 // The website asks for the film and the cars at once, while the rest of the page is still being read. (Phones: only inside the game's frame.)
-if(Files.web&&(parent!==window||!matchMedia('(pointer:coarse), (hover:none) and (any-pointer:coarse)').matches||location.hash==='#plain')){let film=true;try{film=!localStorage.driveXPilot||Date.now()-(JSON.parse(localStorage.driveXSave||'{}').film||0)>6048e5}catch{}Files.early=film;for(const id of ['car0','car1','shade0','shade1'])Files.bytes(id)}
+if(Files.web&&(parent!==window||!matchMedia('(pointer:coarse), (hover:none) and (any-pointer:coarse)').matches||location.hash==='#plain')){let film=true;try{film=!localStorage.driveXPilot||new Date(JSON.parse(localStorage.driveXSave||'{}').film||0).toDateString()!==new Date().toDateString()}catch{}Files.early=film;for(const id of ['car0','car1','shade0','shade1'])Files.bytes(id)}

@@ -16,7 +16,7 @@ const LEVELS=[
  {road:2,mode:2,laps:2,tier:2,title:'Last light',goal:'duel',at:[0,1.5,4]},
  {road:3,mode:1,laps:1,tier:3,title:'King of the summit',goal:'place',at:[3,2,1],perk:'gold'}]
 const PERKS={
- nitro:{name:'Nitro',word:'Nitro',icon:'M13 2 4 14h6l-1 8 9-12h-6z',text:'Hold Shift (or N₂O) for a burst of speed. It refills as you drive.',brief:'Hold for a boost'},
+ nitro:{name:'Nitro',word:'Nitro',icon:'M13 2 4 14h6l-1 8 9-12h-6z',text:'Hold Shift for a burst of speed. It refills as you drive.',brief:'Swipe up for a boost'},
  tyres:{name:'Sport tyres',word:'Tyres',icon:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z',text:'7% more grip in every bend.',brief:'7% more grip'},
  bumpers:{name:'Soft bumpers',word:'Bumpers',icon:'M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z',text:'Lose far less speed when you touch the rail.',brief:'Softer rail hits'},
  brakes:{name:'Big brakes',word:'Brakes',icon:'M12 4a8 8 0 1 0 8 8M12 9a3 3 0 1 0 3 3M16 3l5 5',text:'18% shorter braking.',brief:'18% shorter braking'},
@@ -88,18 +88,20 @@ function drawRoads(){
  courseNames.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='road';b.setAttribute('aria-pressed',i===id)
   b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+(outlines[i]||'')+'" stroke="'+(i===id?'#daff39':'#83e9ff')+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>'+name+'</strong><span>'+(Roads.LENGTHS[i]/1000).toFixed(1)+' km '+(Roads.LOOP[i]?'circuit':'run')+' · '+sights(i)+'</span><span class=best>'+(best(i)?'Best solo '+fmt(best(i)):['Lakes and forest','Deep in the pines','Harbour at dusk','Snow and high bridges'][i])+'</span>'
   b.onclick=()=>{$('course').value=i;$('laps').value=Roads.LOOP[i]?'2':'1';settings()};$('levels').append(b)})}
-const MODES=[['Time trial','Alone against the clock','M12 7v6l4 2.500M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9.500 1.500h5'],['Race','4 cars, first to the flag','M5 22V3M5 4h14l-3 4.500 3 4.500H5'],['Duel','One rival, one winner','M4 4l12 12M20 4L8 16M13 19l6-6M5 13l6 6M16 16l4 4M8 16l-4 4']]
+const MODES=[['Time trial','Alone against the clock','M12 7v6l4 2.500M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9.500 1.500h5'],['Race','4 cars, first to the flag','M5 22V3M5 4h14l-3 4.500 3 4.500H5'],['Duel','One rival, one winner','M4 4l12 12M20 4L8 16M13 19l6-6M5 13l6 6M16 16l4 4M8 16l-4 4'],['Free drive','No clock, no rivals, music on','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M3.300 10.500l6.200 1M20.700 10.500l-6.200 1M12 14.500V21']]
 function drawModes(){
  const m=+$('mode').value,id=+$('course').value,box=$('routeInfo'),keep=$('shop').querySelector('.summary').scrollTop
  const row=(name,key,list)=>'<div class=pickRow><span>'+name+'</span><div role=group aria-label="'+name+'">'+list.map(([v,text])=>'<button type=button data-key='+key+' data-v='+v+' aria-pressed='+(+$(key).value===v)+'>'+text+'</button>').join('')+'</div></div>'
- box.innerHTML='<div class=eyebrow>CHOOSE A RACE</div><div id=levels></div>'+(m?row('LEVEL','difficulty',DIFFICULTY.map((n,i)=>[i,n])):'')+(Roads.LOOP[id]?row('LAPS','laps',[1,2,3,4,5].map(n=>[n,n])):'')+'<p id=ticket>'+cars[choice].name+' · '+courseNames[id]+(Roads.LOOP[id]?' · '+$('laps').value+($('laps').value==='1'?' lap':' laps'):' · '+(Roads.LENGTHS[id]/1000).toFixed(1)+' km')+'</p>'
+ box.innerHTML='<div class=eyebrow>CHOOSE A RACE</div><div id=levels></div>'+(m===1||m===2?row('LEVEL','difficulty',DIFFICULTY.map((n,i)=>[i,n])):'')+(Roads.LOOP[id]&&m!==3?row('LAPS','laps',[1,2,3,4,5].map(n=>[n,n])):'')+'<p id=ticket>'+cars[choice].name+' · '+courseNames[id]+(m===3?' · as long as you like':Roads.LOOP[id]?' · '+$('laps').value+($('laps').value==='1'?' lap':' laps'):' · '+(Roads.LENGTHS[id]/1000).toFixed(1)+' km')+'</p>'
  MODES.forEach(([name,text,d],i)=>{const b=document.createElement('button');b.type='button';b.className='road kind';b.setAttribute('aria-pressed',i===m)
   b.innerHTML='<svg viewBox="0 0 24 24" fill=none stroke="'+(i===m?'#daff39':'#83e9ff')+'" stroke-width=1.700 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="'+d+'"/></svg><strong>'+name+'</strong><span>'+text+'</span>';b.onclick=()=>{$('mode').value=i;settings()};$('levels').append(b)})
  for(const b of box.querySelectorAll('.pickRow button'))b.onclick=()=>{$(b.dataset.key).value=b.dataset.v;settings()}
  $('shop').querySelector('.summary').scrollTop=keep}
 // ---- a run ----
-function fit(){const on=worn();mods.grip=on.includes('tyres')?1.07:1;mods.brake=on.includes('brakes')?1.18:1;mods.power=on.includes('engine')?1.08:1;mods.wall=on.includes('bumpers')?.35:1;mods.draft=+on.includes('draft');mods.nitro=+on.includes('nitro')
- document.body.classList.toggle('hasNitro',!!mods.nitro);padLayout()}
+function fit(){const on=worn();mods.grip=on.includes('tyres')?1.07:1;mods.brake=on.includes('brakes')?1.18:1;mods.power=on.includes('engine')?1.08:1;mods.wall=on.includes('bumpers')?.35:1;mods.draft=+on.includes('draft');mods.nitro=+(roam||on.includes('nitro')) // in Free drive everybody has it
+ padLayout()}
+// From the driver's page straight on to the road: the harbour at dusk, a circuit without end
+function freeDrive(){page('mode');$('course').value=2;$('mode').value=3;settings();$('race').click()}
 function arm(){ // called when DRIVE is pressed: a level sets the road, mode, rivals and laps itself
  live=choosing(where)?-1:where==='levels'?pick:next()
  if(live>=0){const l=LEVELS[live];$('course').value=l.road;$('mode').value=l.mode;$('difficulty').value=l.tier;$('laps').disabled=false;$('laps').value=l.laps}
@@ -131,12 +133,13 @@ function status(){
  const l=LEVELS[live],a=l.at
  if(l.goal==='time'){const n=t<=a[2]?3:t<=a[1]?2:t<=a[0]?1:0;return n?'★'.repeat(n)+'  '+clock(a[n-1]):'TIME IS UP · FINISH ANYWAY'}
  if(l.goal==='clean')return 'RAIL TOUCHES  '+hits+' / '+a[0];if(l.goal==='speed')return 'TOP  '+Math.round(topKmh)+' / '+a[topKmh>=a[1]?2:topKmh>=a[0]?1:0]+' KM/H';return ''}
-return {page,forward,back,get choosing(){return choosing(where)},draw,arm,begin,finish,goNext,status,fit,stars,open,owns,total,rank,goal,get where(){return where},get live(){return live},set pick(i){pick=i},restore(){freeSetup=Save.get('setup',['0','1','1','1'])}}
+return {page,forward,back,freeDrive,get choosing(){return choosing(where)},draw,arm,begin,finish,goNext,status,fit,stars,open,owns,total,rank,goal,get where(){return where},get live(){return live},set pick(i){pick=i},restore(){freeSetup=Save.get('setup',['0','1','1','1'])}}
 })()
 // Perk forces while driving: returns extra push in m/s²
 function perkPush(dt,gas,brake){
  topKmh=Math.max(topKmh,v*3.6);let push=0
- const want=mods.nitro&&gas&&!brake&&(K.ShiftLeft||K.ShiftRight||K.KeyN)
+ const want=mods.nitro&&gas&&!brake&&(K.ShiftLeft||K.ShiftRight||K.KeyN||Swipe.lit)
+ if(Swipe.lit&&(nitro<=0||K.KeyS||K.ArrowDown))Swipe.out()
  if(nitro<=0)nitroSpent=true;if(nitroSpent&&(nitro>.2&&!want))nitroSpent=false
  nitroOn=!!(want&&nitro>0&&!nitroSpent);nitro=clamp(nitro+(nitroOn?-dt/2.8:dt/15),0,1);if(nitroOn)push+=5.6
  drafting=0;if(mods.draft&&raceMode)for(const r of rivals){if(r.finished)continue;const d=gap(r.d-s);if(d>4.8&&d<30&&abs(r.x-w)<1.6)drafting=Math.max(drafting,(30-d)/25)}
@@ -147,13 +150,14 @@ const Goal=(()=>{
 let card=0,opening=null
 function begin(l,i){
  $('zoneCard').hidden=true // shown by frame() once the road is in view, not while it is still being built
- if(l)opening=['LEVEL '+(i+1),l.title,Career.goal(l),3.2];else opening=[raceMode?'RACE':'TIME TRIAL',courseNames[courseId],raceMode?DIFFICULTY[tier]+(circuit?' · '+lapCount+(lapCount>1?' laps':' lap'):''):'Set your best time',2.6]}
-function title(top,big,low,secs){const c=$('zoneCard');c.innerHTML='<span>'+plain(top)+'</span><strong>'+plain(big)+'</strong><em>'+plain(low||'')+'</em>';c.hidden=false;c.style.animation='none';c.offsetWidth;c.style.animation='';c.style.setProperty('--hold',secs+'s');card=performance.now()+secs*1000}
+ if(l)opening=['LEVEL '+(i+1),l.title,Career.goal(l),3.2];else if(roam)opening=['FREE DRIVE',courseNames[courseId],'No clock, no rivals. Just drive.',3];else opening=[raceMode?'RACE':'TIME TRIAL',courseNames[courseId],raceMode?DIFFICULTY[tier]+(circuit?' · '+lapCount+(lapCount>1?' laps':' lap'):''):'Set your best time',2.6]}
+function title(top,big,low,secs){const c=$('zoneCard'),brief=countdown>0;if(brief)secs=2.9;c.classList.toggle('brief',brief);c.innerHTML='<span>'+plain(top)+'</span><strong>'+plain(big)+'</strong><em>'+plain(low||'')+'</em>';c.hidden=false;c.style.animation='none';c.offsetWidth;c.style.animation='';c.style.setProperty('--hold',secs+'s');card=performance.now()+secs*1000}
 function frame(dt){
- if(garage||state!==1){if(state!==1&&!garage)card+=dt*1000;$('goalHUD').hidden=$('slideHUD').hidden=true;$('nos').hidden=true;if(garage)$('zoneCard').hidden=true;return}
+ if(garage||state!==1){if(state!==1&&!garage)card+=dt*1000;$('goalHUD').hidden=$('slideHUD').hidden=true;$('nos').hidden=$('swipeUp').hidden=true;if(garage)$('zoneCard').hidden=true;return}
  if(opening&&!waitingRoute){title(...opening);opening=null}
  if(performance.now()>card)$('zoneCard').hidden=true
  const goal=Career.status();$('goalHUD').hidden=!goal;writeText('goalHUD',goal)
- $('nos').hidden=!mods.nitro;if(mods.nitro){$('nos').classList.toggle('on',nitroOn);$('nos').classList.toggle('low',nitroSpent);const f='scaleX('+nitro.toFixed(3)+')';$('nosFill').style.transform=f;$('nosPad').style.transform='scaleY('+nitro.toFixed(3)+')'}}
+ $('nos').hidden=!mods.nitro;if(mods.nitro){$('nos').classList.toggle('on',nitroOn);$('nos').classList.toggle('low',nitroSpent);const f='scaleX('+nitro.toFixed(3)+')';$('nosFill').style.transform=f}
+ $('swipeUp').hidden=!Swipe.ready()}
 return {begin,frame}
 })()

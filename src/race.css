@@ -4,11 +4,16 @@
 #standings li:first-child{border-radius:3px 3px 0 0}#standings li:last-child{border-radius:0 0 3px 3px}
 #standings span{font:italic 900 17px Race;color:#b9c9dc}#standings i{display:block;margin:0;width:4px;height:16px;border-radius:1px}#standings b{font:600 14px Road;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #standings em{font:600 13px Road;color:#cfe0f2;font-variant-numeric:tabular-nums}#standings .me{background:#2a3710ee}#standings .me span,#standings .me b,#standings .me em{color:var(--y)}
-#menu{width:min(94vw,640px);max-height:94vh;overflow:auto;box-sizing:border-box;padding:26px 30px 28px;background:#0a1420e0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff2b;border-top:4px solid var(--y)}
-#menu #heading{display:block;font-size:40px;line-height:1.05}#menu #result{margin:10px 0 16px;letter-spacing:.8px}
-#menuButtons{display:grid;grid-template-columns:1fr 1fr;gap:10px}#menuButtons button{margin:0;padding:15px 12px;font-size:16px;background:#0d1826b8;border:1px solid #ffffff52}#menuButtons button:hover{background:#31485c}
+/* Pause and results: no panel, the picture of the race stays clear. Words on the left, buttons on the right, the car between them. */
+#menu{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none!important;max-height:none;margin:0;box-sizing:border-box;overflow:auto;border:0;border-radius:0;background:none;color:#fff;text-align:left;padding:max(4vh,var(--et)) max(4vw,calc(var(--er) + 12px)) max(4vh,var(--eb)) max(4vw,calc(var(--el) + 12px))}
+#menu[open]{display:grid;grid-template-columns:minmax(0,clamp(290px,35vw,620px)) minmax(0,clamp(236px,25vw,430px));justify-content:space-between;align-content:center;align-content:safe center;align-items:center;gap:22px 24px}
+#menu::backdrop,body.finale #menu::backdrop{background:linear-gradient(90deg,#04080f99,transparent 45%,transparent 62%,#04080f80)}
+body.paused :is(aside,#topMid,#guide,#standings,#swipeUp,#dip),body.paused:not(.padEdit) #drivePad{visibility:hidden}
+body:has(dialog[open]:not(#menu)) #menu{visibility:hidden}
+#menu #heading{display:block;font-size:clamp(34px,3.6vw,64px);line-height:1.05;text-shadow:0 2px 12px #000b,0 1px 3px #000a}#menu #result,#playing{margin:8px 0 14px;letter-spacing:.8px;text-shadow:0 1px 6px #000,0 0 2px #000}#playing{margin-top:-8px;font-size:.88em;color:var(--ice)}#playing[hidden]{display:none}
+#menuButtons{display:grid;grid-template-columns:1fr 1fr;gap:10px}#menuButtons button{margin:0;padding:15px 8px;font-size:clamp(13px,1.05vw,18px);background:#08111ecc;border:1px solid #ffffff52}#menuButtons button:hover{background:#31485c}
 #menuButtons #resume,#menuButtons #dashBack{grid-column:1/-1}#menuButtons #resume{background:var(--y);color:#0c1622;border:0}#menuButtons #dashBack{font:italic 900 24px Race;color:var(--y);border-color:#daff3980}#menuButtons [hidden]{display:none}
-#board{margin:0 0 18px}#board:empty{display:none}#board table{width:100%;border-collapse:collapse;font:600 16px Road;font-variant-numeric:tabular-nums}
+#board{margin:0}#board:empty{display:none}#board table{width:100%;border-collapse:collapse;background:#08111ec4;font:600 16px Road;font-variant-numeric:tabular-nums}
 #board th{font:600 11px Road;letter-spacing:1.4px;color:#93a9c2;text-align:right;padding:4px 10px 7px}#board th:nth-child(-n+2),#board td:nth-child(-n+2){text-align:left}
 #board td{padding:9px 10px;text-align:right;border-top:1px solid #ffffff1c;white-space:nowrap}#board td:first-child{font:italic 900 23px Race;color:#a9bbcf;width:46px}
 #board .p1 td:first-child{color:#ffd24a}#board .p2 td:first-child{color:#d7e2ec}#board .p3 td:first-child{color:#e39a5f}
@@ -17,9 +22,10 @@
 #shop #aiLabel.idle select{opacity:.6;border-bottom-color:#5b7187}
 .lv{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:2px;color:#0b1622!important;font:700 10px Road!important;letter-spacing:.8px}.lv0{background:#6fe08a}.lv1{background:#7fd6ff}.lv2{background:#ffcf4a}.lv3{background:#ff6a4d}
 @media(max-height:520px),(max-width:980px){#standings{left:2.4vw;top:calc(3vh + clamp(70px,21vh,105px) + 8px);width:150px;font-size:11px}#standings li{grid-template-columns:24px 3px 1fr auto;gap:5px;padding:2px 6px 2px 5px}#standings span{font-size:12px}#standings i{width:3px;height:11px}#standings b,#standings em{font-size:11px}}
-@media(max-height:520px) and (min-aspect-ratio:1/1){#menu[open]{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto 1fr;column-gap:18px;width:min(96vw,820px);padding:12px 16px}#menu>*{grid-column:1}#menu #menuButtons{grid-column:2;grid-row:1/4;grid-template-columns:1fr;gap:6px;align-content:center}
- #menu #heading{font-size:24px}#menu #result{margin:4px 0 6px;font-size:11px;letter-spacing:.3px}#menuButtons button{padding:8px;font-size:13px}#menuButtons #dashBack{font-size:17px}#board{margin:0}#board table,#board td b{font-size:13px}#board td{padding:4px 6px}#board th{font-size:9px;padding:2px 6px}#board td:first-child{font-size:16px;width:32px}#board td small{display:none}}
-@media(max-width:560px){#board td small{display:none}#board td,#board th{padding-left:5px;padding-right:5px}#board table,#board td b{font-size:13px}#menu{padding:18px 14px}}
+@media(max-aspect-ratio:1/1){#menu[open]{grid-template-columns:minmax(0,1fr)}#menu::backdrop,body.finale #menu::backdrop{background:#04080f66}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#menu{padding-top:8px;padding-bottom:8px}#menu[open]{grid-template-columns:minmax(0,37vw) minmax(0,31vw)}#menu #menuButtons{gap:7px}
+ #menu #heading{font-size:26px}#menu #result,#playing{margin:4px 0 6px;font-size:12px;letter-spacing:.3px}#menu #playing{margin-top:-3px}#menuButtons button{padding:8px 4px;min-height:40px;font-size:13px;letter-spacing:.5px}#menuButtons #dashBack{font-size:17px}#board{margin:0}#board table,#board td b{font-size:13px}#board td{padding:4px 6px}#board th{font-size:9px;padding:2px 6px}#board td:first-child{font-size:16px;width:32px}#board td small{display:none}}
+@media(max-width:560px){#board td small{display:none}#board td,#board th{padding-left:5px;padding-right:5px}#board table,#board td b{font-size:13px}}
 /* Desktop garage: larger type that grows with the screen, and every control in one bar at the top of the view. Phones keep their own layout. */
 @media(min-width:1001px) and (min-height:560px) and (pointer:fine){
  #shop{--bar:min(clamp(76px,6.3vw,136px),13vh);--go:clamp(176px,15.5vw,340px)}
@@ -27,7 +33,7 @@
  #shop #choices{top:13.5%;bottom:auto;height:var(--bar);box-sizing:border-box}
  #shop #choices button{height:var(--bar);min-width:calc(var(--bar)*.82);font-size:clamp(20px,1.6vw,34px)}
  #shop #choices #race{width:var(--go);height:var(--bar);font-size:clamp(30px,2.6vw,56px);padding:0 20px}
- #shop .summary{top:31%}#shop .eyebrow{font-size:clamp(15px,1.05vw,22px)}#shop #model{font-size:clamp(68px,7.6vw,170px)}#shop #spec{font-size:clamp(15px,1.15vw,24px)}#shop #specBtn{font-size:clamp(15px,1.1vw,23px);padding:.7em 1.1em}
+ #shop .summary{top:31%}#shop .eyebrow{font-size:clamp(15px,1.05vw,22px)}#shop #model{font-size:clamp(68px,7.6vw,170px)}#shop #spec{font-size:clamp(15px,1.15vw,24px)}#shop .carBtns button{font-size:clamp(15px,1.1vw,23px);padding:.7em 1.1em}
  #shop .stats{width:min(26vw,560px)}#shop #vehicle .stats div{font-size:clamp(15px,1.12vw,23px);padding:.65em 0}#shop #vehicle label{font-size:clamp(13px,.95vw,19px)}#tag{font-size:clamp(20px,1.5vw,31px);width:10.5em;padding:.5em .7em}
  #shop.levels .summary{top:28%;width:clamp(330px,33vw,700px);max-height:67%}#shop #levels button{padding:clamp(12px,1vw,22px)}#shop #levels button b{font-size:clamp(28px,2.1vw,46px)}#levels button span{font-size:clamp(15px,1.08vw,22px)}#levels .mode{font-size:clamp(13px,.95vw,19px)}#levels .lv{font-size:clamp(11px,.8vw,16px)!important}#challenge{font-size:clamp(14px,1vw,20px)}
  #shop #tune{top:29%;max-height:67%;width:clamp(300px,28vw,380px)}}

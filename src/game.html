@@ -351,7 +351,7 @@ dialog{border-radius:3px;border-top:4px solid var(--y);background:#08101bf7}
 </style>
 <style>
 #shop .top .tabset{display:flex;align-items:center}
-#shop #specBtn{margin-top:10px;color:var(--ice);background:#0b1420ad;border:1px solid #6a8396;padding:8px 13px}
+.carBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#shop .carBtns button{margin:0;white-space:nowrap;color:var(--ice);background:#0b1420ad;border:1px solid #6a8396;padding:8px 13px}
 #shop #tune{position:absolute;left:4.6%;top:16%;width:clamp(232px,27vw,358px);max-height:68%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto;background:#07111ff2;color:white;padding:16px;box-sizing:border-box;text-align:left;border-left:2px solid var(--y);scrollbar-width:thin}
 #tune *{touch-action:pan-y}#shop #tune label{display:block;position:static;color:#d1def1;font-size:11px;letter-spacing:1.2px;margin:7px 0}
 #tune label span{color:var(--ice);float:right}#shop #tune b{font-size:24px;line-height:30px}#shop #tune select{max-width:100%;min-width:0}#shop #tune .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#tune .tgrid label{min-width:0}#tune .tools{margin-top:6px}
@@ -369,10 +369,10 @@ dialog{border-radius:3px;border-top:4px solid var(--y);background:#08101bf7}
 #specs{width:min(490px,84vw);padding:23px;text-align:left;max-height:82dvh;overflow-y:auto;touch-action:pan-y;font:600 16px/1.42 Road;letter-spacing:.25px}
 #specs *{touch-action:pan-y}#specs h2{margin:8px 0 4px;font:italic 900 31px Race}#specs #specClose{float:right;padding:7px 12px}#specs a,#specs small{color:var(--ice)}#specs p{margin:6px 0 11px}#specs dl{display:grid;grid-template-columns:1fr auto;gap:6px;margin:12px 0}#specs dd{font-size:17px;color:#e1ff75;text-align:right;margin:0}#specs dt{color:#cdd9e7}#specs details{border-top:1px solid #657183;margin-top:14px;padding-top:12px}#specs summary{cursor:pointer;color:var(--y)}
 @media(max-width:1000px){#shop .top button{font-size:11px;padding:7px}#shop .stats{margin:8px 0}#shop #tune{top:13%;left:2%;max-height:69%}}
-@media(max-height:510px){#shop #vehicle .stats{display:none}#shop #specBtn{margin:5px 0;padding:4px 7px}#shop #tune{top:14%;padding:9px;max-height:67%}#shop #tune .swatch{height:24px}}
+@media(max-height:510px){#shop #vehicle .stats{display:none}#shop .carBtns{margin:5px 0}#shop .carBtns button{padding:4px 7px}#shop #tune{top:14%;padding:9px;max-height:67%}#shop #tune .swatch{height:24px}}
 @media(max-aspect-ratio:1/1){#shop .top{left:3%;right:3%}#shop .top button{font-size:10px;letter-spacing:.7px;padding:6px 4px}#shop .top b{font-size:20px}
 #shop .stats{margin:0;bottom:16%}#shop #tune{width:auto;top:auto;left:4%;right:4%;bottom:14%;max-height:36%;padding:12px}#tune .paints{grid-template-columns:repeat(10,1fr);gap:5px}#shop #tune .swatch{height:28px}#tune .presets{margin:4px 0}#shop #choices{bottom:4%}#shop #tune .tgrid{grid-template-columns:repeat(2,1fr)}#shop #tune label{margin:5px 0}
-#shop #vehicle label{bottom:16%}#shop #specBtn{margin-top:6px}#shop #model{font-size:36px}}
+#shop #vehicle label{bottom:16%}#shop .carBtns{margin-top:6px}#shop #model{font-size:36px}}
 @media(max-width:360px){#shop .top button{font-size:9px;padding:5px 3px;letter-spacing:0}#shop .stats span{letter-spacing:0}#shop .stats div{letter-spacing:0}}
 @media(max-height:695px) and (min-aspect-ratio:1/1){#shop #vehicle .stats{margin:5px 0}#shop #vehicle .stats div{padding:4px 0}#shop .summary{top:19%}#shop #model{margin:4px 0 6px}}
 #shop #tune #groups{display:flex;justify-content:space-between;gap:6px;margin:8px 0 12px}#shop #groups button{color:#adbfce;flex:1;letter-spacing:1px;border:none;border-bottom:2px solid #395268;background:transparent}#shop #groups [aria-pressed=true]{color:white;border-color:var(--y)}#shop #tune .tools button{flex:auto}
@@ -392,7 +392,7 @@ dialog{border-radius:3px;border-top:4px solid var(--y);background:#08101bf7}
 <button id=resetLook>Reset</button> <button id=sideView>Side view</button></div>
 </div>
 <div class=top><b>DRIVE <em>X</em></b><div class=tabset><button id=garageTab class=active>GARAGE</button><button id=routeTab>LEVELS</button><button id=raceTab>RACE</button><button id=customTab>CUSTOMIZE</button><button id=padsOpen aria-label="Controls settings" title="Controls settings"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M3 6h4M12 6h9M3 12h10M18 12h3M3 18h4M12 18h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>CONTROLS</span></button><button id=helpTab>HELP</button><button id=driverBtn>Driver</button></div></div>
-<div class=summary><div id=vehicle><div class=eyebrow id=className></div><strong id=model></strong><div id=spec></div><button id=specBtn>CAR DETAILS ↗</button><div class=stats><div>POWER BAND<span id=power></span></div><div>HANDLING<span id=grip></span></div></div><button id=plateBtn type=button title="Change the number plate"><canvas id=plateChip width=354 height=80></canvas>EDIT PLATE</button></div>
+<div class=summary><div id=vehicle><div class=eyebrow id=className></div><strong id=model></strong><div id=spec></div><div class=carBtns><button id=specBtn>CAR DETAILS ↗</button><button id=roundOpen type=button>360° VIEW</button></div><div class=stats><div>POWER BAND<span id=power></span></div><div>HANDLING<span id=grip></span></div></div><button id=plateBtn type=button title="Change the number plate"><canvas id=plateChip width=354 height=80></canvas>EDIT PLATE</button></div>
 <div id=routeInfo hidden><div class=eyebrow>TIME TRIAL · 3.20 KM</div><b>LAKE RUN</b><p><strong>01 &nbsp; CEDAR PASS</strong><br>0.00 km · Forest switchbacks</p><p><strong>02 &nbsp; VALLE ROSA</strong><br>1.00 km · Hillside village</p><p><strong>03 &nbsp; LAKE AZZURRO</strong><br>2.10 km · Waterfront sprint</p></div></div>
 <style>
 
@@ -401,7 +401,7 @@ dialog{border-radius:3px;border-top:4px solid var(--y);background:#08101bf7}
 
 @media(max-height:590px){}
 @media(max-aspect-ratio:1/1){#routeInfo p{display:inline}#routeInfo p br{display:none}#routeInfo p strong{font-size:14px}#routeInfo{line-height:1.1}#shop #routeInfo p{font-size:10px}}
-</style><div id=setup hidden><label>ROAD<select id=course><option value=0>Lake Run</option><option value=1>Pine Ring</option><option value=2>Sunset Bay</option><option value=3>Summit Pass</option></select></label><label>MODE<select id=mode><option value=0>Time trial</option><option value=1>Race · 4 cars</option><option value=2>Duel · 1 rival</option></select></label><label id=aiLabel>LEVEL<select id=difficulty><option value=0>Beginner</option><option value=1 selected>Easy</option><option value=2>Medium</option><option value=3>Hard</option></select></label><label>LAPS<select id=laps><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+</style><div id=setup hidden><label>ROAD<select id=course><option value=0>Lake Run</option><option value=1>Pine Ring</option><option value=2>Sunset Bay</option><option value=3>Summit Pass</option></select></label><label>MODE<select id=mode><option value=0>Time trial</option><option value=1>Race · 4 cars</option><option value=2>Duel · 1 rival</option><option value=3>Free drive</option></select></label><label id=aiLabel>LEVEL<select id=difficulty><option value=0>Beginner</option><option value=1 selected>Easy</option><option value=2>Medium</option><option value=3>Hard</option></select></label><label>LAPS<select id=laps><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
 <div id=perks hidden></div><button id=nextUp type=button></button><button id=homeTip type=button hidden><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 15V3M8 6.5L12 2.8l4 3.7M7.5 10H5v11h14V10h-2.500" fill=none stroke=currentColor stroke-width=2 stroke-linejoin=round stroke-linecap=round /></svg><span><b>FULL SCREEN</b>Share, then Add to Home Screen</span><i>OK</i></button><div id=choices><div id=raceSteps><button type=button data-page=garage>1 · CAR</button><button type=button data-page=race>2 · TRACK</button><button type=button data-page=mode>3 · RACE</button></div><button id=prev aria-label="Previous car">◀</button><button id=next aria-label="Next car">▶</button><button id=race>NEXT ❯</button></div></div>
 <style>
 #guide{position:fixed;left:3vw;top:4vh;pointer-events:none;color:white;display:grid;grid-template-columns:clamp(110px,11.7vw,183px) auto;gap:12px;align-items:start;filter:drop-shadow(0 2px 5px #08111d65)}
@@ -414,8 +414,6 @@ body.selecting #guide,body:not(.selecting) header{display:none}
 
 body:not(.selecting) aside{display:flex;align-items:center;gap:6px;top:3vh;right:2.7vw}
 body:not(.selecting) aside button{background:#08121fbd;font-size:12px;padding:10px 12px}
-body:not(.selecting) #time{font-size:22px;text-shadow:0 2px 4px #0007}
-body:not(.selecting) #best{position:absolute;right:0;top:100%;text-shadow:0 1px 3px #000}
 #levels{display:grid;gap:8px;pointer-events:auto}
 #shop #levels button{padding:10px;display:grid;gap:3px 14px;grid-template-columns:26% 1fr;align-items:center;background:#0c1725d9;border:1px solid #65738361;text-align:left;font:600 13px Road;letter-spacing:.35px}
 #levels button svg{grid-row:1/4;width:100%;max-height:69px}
@@ -431,11 +429,11 @@ body:not(.selecting) #best{position:absolute;right:0;top:100%;text-shadow:0 1px 
 
  
  body:not(.selecting) aside{top:2vh;right:2vw;gap:4px}body:not(.selecting) aside button{font-size:10px;padding:8px}
- body:not(.selecting) #time{font-size:15px}#shop.levels .summary{top:14%;left:3%;width:31%;max-height:68%}#shop #levels button{padding:6px;gap:2px 6px;line-height:1.1}#levels button span{font-size:11px}
+ #shop.levels .summary{top:14%;left:3%;width:31%;max-height:68%}#shop #levels button{padding:6px;gap:2px 6px;line-height:1.1}#levels button span{font-size:11px}
  #shop #levels button b{font-size:17px}#levels{gap:5px}#levels .mode{font-size:9px;letter-spacing:.5px}#challenge{font-size:10px}
  #shop #routeInfo .eyebrow{font-size:10px;letter-spacing:1px;margin-bottom:6px}
 }
-@media(max-width:720px){body:not(.selecting) #time{display:none}#guide{grid-template-columns:65px auto}#shop.levels .summary{width:37%}body:not(.selecting) aside button{padding:7px 5px}}
+@media(max-width:720px){#guide{grid-template-columns:65px auto}#shop.levels .summary{width:37%}body:not(.selecting) aside button{padding:7px 5px}}
 @media(max-aspect-ratio:1/1){#shop.levels .summary{width:90%;max-height:28%;top:13%}#shop #levels button{grid-template-columns:16% 1fr;padding:4px}#shop #levels svg{max-height:40px}}
 </style>
 <style>
@@ -458,8 +456,8 @@ body:not(.selecting) #best{position:absolute;right:0;top:100%;text-shadow:0 1px 
 <div id=curtain hidden><small>LOADING COURSE</small><b id=preparing></b><i><u></u></i></div>
 <div id=guide><canvas id=mini width=320 height=320 aria-label="Live course map"></canvas><div id=callout hidden><span id=turnArrow></span><span id=turnText></span></div></div>
 <style>/*@@RACECSS@@*/
-/*@@CAREERCSS@@*/</style><div id=finale hidden></div><div id=boostVeil></div><div id=toast hidden></div><ol id=standings hidden aria-label="Race standings"></ol><div id=topMid><div id=speedo aria-label=Speed><small id=gear></small><b id=speed>000</b><em>KM/H</em><div id=revBand><div id=revs></div></div><small id=pace></small></div><div id=raceHUD hidden></div><div id=zoomTag hidden></div><div id=slideHUD hidden><b>DRIFT</b><i><u></u></i></div><div id=goalHUD hidden></div><div id=nos hidden aria-label=Nitro><span id=nosFill></span></div><div id=zoneCard hidden></div></div><div id=count hidden><div class=lamps><i></i><i></i><i></i></div><b></b></div><header><b><em>///</em> DRIVE X</b><small id=region>CEDAR PASS</small></header>
-<aside><b id=time>00:00.00</b><small id=best></small><button id=mute>SFX</button><button id=cam title="Switch camera (C)">C · Cockpit 360°</button> <button id=pause>Ⅱ</button></aside>
+/*@@CAREERCSS@@*/</style><div id=finale hidden></div><div id=boostVeil></div><div id=toast hidden></div><ol id=standings hidden aria-label="Race standings"></ol><div id=topMid><div id=speedo aria-label=Speed><small id=gear></small><b id=speed>000</b><em>KM/H</em><div id=revBand><div id=revs></div></div><div id=clock><b id=time>00:00.00</b><span><small id=best></small><small id=pace></small></span></div></div><div id=raceHUD hidden></div><div id=zoomTag hidden></div><div id=slideHUD hidden><b>DRIFT</b><i><u></u></i></div><div id=goalHUD hidden></div><div id=nos hidden aria-label=Nitro><span id=nosFill></span></div><div id=zoneCard hidden></div><div id=count hidden><div class=lamps><i></i><i></i><i></i></div><b></b></div></div><div id=swipeUp hidden><svg viewBox="0 0 48 60" fill=none stroke=currentColor stroke-width=7 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 24 24 7l18 17"/><path d="M6 40 24 23l18 17"/><path d="M6 56 24 39l18 17"/></svg><b>SWIPE UP</b><span>NITRO</span></div><div id=dip></div><div id=round role=group aria-label="360° view of the car" hidden><b id=roundCar></b><p><span class=deskOnly>DRAG TO TURN · SCROLL TO ZOOM</span><span class=touchOnly>DRAG TO TURN · PINCH TO ZOOM</span></p><button id=roundShut type=button>✕ CLOSE</button></div><header><b><em>///</em> DRIVE X</b><small id=region>CEDAR PASS</small></header>
+<aside><button id=song hidden></button><button id=mute aria-label="Sound effects">SFX</button><button id=cam title="Switch camera (C)">C · Cockpit 360°</button> <button id=pause aria-label=Pause>Ⅱ</button></aside>
 <main id=intro style="text-align:center"><button id=go>START RUN &nbsp; ▶</button><small id=keys>WASD / ARROWS · SPACE HANDBRAKE · C VIEW · ESC PAUSE</small></main>
 <style>
 #shop .top #padsOpen{padding:5px 10px;display:flex;align-items:center;color:white;gap:6px}
@@ -521,7 +519,7 @@ body.padEdit #drivePad .moving{cursor:grabbing;z-index:3}
 <label id=tiltRow>Tilt <output id=tiltRead></output><input id=tiltPad type=range min=50 max=180 step=5><i id=tiltMeter><u></u></i></label>
 <label>Chase zoom <output id=zoomRead></output><input id=zoomPad type=range min=60 max=160 step=5></label>
 </div>
-<div class=padHint><select id=padTarget aria-label="Adjust opacity and size for"><option value=all>All buttons</option><option value=ArrowLeft>Left</option><option value=ArrowRight>Right</option><option value=Space>Slide</option><option value=ArrowDown>Brake</option><option value=ArrowUp>Gas</option><option value=ShiftLeft>Nitro</option></select>
+<div class=padHint><select id=padTarget aria-label="Adjust opacity and size for"><option value=all>All buttons</option><option value=ArrowLeft>Left</option><option value=ArrowRight>Right</option><option value=Space>Slide</option><option value=ArrowDown>Brake</option><option value=ArrowUp>Gas</option></select>
 <span id=padHelp>Drag buttons to move</span>
 <label class=touchOnly><input id=padSlide type=checkbox> Slide</label></div>
 </div>
@@ -554,7 +552,6 @@ body.padEdit #drivePad .moving{cursor:grabbing;z-index:3}
 <button id=hand data-k=Space aria-label="Handbrake to slide"><span class=shoe><svg viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3Q1 13 10 23M34 3Q43 13 34 23"/><circle cx="22" cy="13" r="10"/><path d="M22 8v6m0 4v.2" stroke-width="3"/></svg><span class=pedalText>SLIDE</span></span></button>
 <button id=pedal data-k=ArrowDown aria-label="Brake, hold at a stop to reverse"><span class=shoe><span class=grip><span></span><span></span><span></span></span><span class=pedalText id=brakeText>BRAKE</span></span></button>
 <button id=throttle data-k=ArrowUp aria-label="Accelerator"><span class=shoe><span class=grip><span></span><span></span><span></span><span></span></span><span class=pedalText id=gasText>GAS</span></span></button>
-<button id=nosBtn data-k=ShiftLeft aria-label="Nitro"><span class=shoe><span id=nosPad></span><span class=word>N₂O</span></span></button>
 </div>
 </nav>
 <style>
@@ -567,7 +564,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 @media(max-width:480px){#shop .top button{padding:8px 4px;letter-spacing:1px;font-size:10px}#support{padding:16px}#support b{font-size:24px}}
 </style><dialog id=support aria-labelledby=supportTitle><button id=dismiss autofocus>Close</button><b id=supportTitle>HELP <em>DRIVE X</em></b>
 <div class=helpDo><button id=tryAgain type=button><span class=deskOnly>SHOW THE </span>CONTROLS</button><button id=filmAgain type=button><span class=deskOnly>WATCH THE </span>INTRO</button></div>
-<dl class=touchOnly id=quick><dt>Steer</dt><dd>Tilt the phone</dd><dt>Gas</dt><dd>Automatic</dd><dt>Brake</dt><dd>Hold BRAKE</dd><dt>Look round</dt><dd>Swipe in the cockpit</dd><dt>Zoom</dt><dd>Pinch in the chase view</dd><dt>Drift</dt><dd>Hold the road in a bend, let go to boost</dd><dt>Boost</dt><dd>Hold N₂O, from level 2</dd><dt>Stars</dt><dd>3 per level</dd><dt>Perks</dt><dd>Fit 2 under Levels</dd><dt>Buttons</dt><dd>Pause, then Controls</dd><dt>Sound</dt><dd>Pause, then Sound</dd><dt>Full screen</dt><dd id=fullHelp>Tap DRIVE or RESUME</dd></dl>
+<dl class=touchOnly id=quick><dt>Steer</dt><dd>Tilt the phone</dd><dt>Gas</dt><dd>Automatic</dd><dt>Brake</dt><dd>Hold BRAKE</dd><dt>Look round</dt><dd>Swipe in the cockpit</dd><dt>Zoom</dt><dd>Pinch in the chase view</dd><dt>Drift</dt><dd>Hold the road in a bend, let go to boost</dd><dt>Nitro</dt><dd>Swipe up when SWIPE UP shows, from level 2</dd><dt>360° view</dt><dd>Tap the car in the garage, or Pause</dd><dt>Music</dt><dd>♪ button in Free drive</dd><dt>Stars</dt><dd>3 per level</dd><dt>Perks</dt><dd>Fit 2 under Levels</dd><dt>Buttons</dt><dd>Pause, then Controls</dd><dt>Sound</dt><dd>Pause, then Sound</dd><dt>Full screen</dt><dd id=fullHelp>Tap DRIVE or RESUME</dd></dl>
 <div class=deskOnly><h3>Driving</h3>
 <p>Accelerate with W, brake with S, steer with A and D, or use the arrow keys. Hold S at a stop to reverse. Tap Space to slide the tail round a sharp bend. Press C to change the view and Esc to pause. In the cockpit, drag with the mouse to look all the way round.</p>
 <p>On a phone the car accelerates by itself and you steer by tilting it. Arrow buttons and a gas pedal are under Controls.</p>
@@ -576,6 +573,10 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <p>Finish a level to open the next one. Each level gives up to three stars, and stars raise your driver rank. Some levels unlock a perk, such as nitro or bigger brakes. You can fit two perks at a time on the Levels page.</p>
 <h3>Race</h3>
 <p>On the Race page every road is open. Pick one, then choose a time trial, a race against three rivals or a duel against one. Beginner, Easy, Medium and Hard set how fast the rivals are. Pine Ring and Sunset Bay are circuits with one to five laps.</p>
+<h3>Free drive</h3>
+<p>The fourth choice on the Race page has no clock, no rivals and no finish. The road goes on for as long as you like, nitro is always fitted, and music plays. Press M for the next song or to turn it off.</p>
+<h3>360° view</h3>
+<p>Click the car in the garage, or press 360° view in the pause menu, to look at it from every side.</p>
 <h3>Saved on this device</h3>
 <p>Your name, plate, car colors, controls, best times, levels and perks are kept in this browser. Each driver name has its own levels.</p>
 <h3>If something is slow or silent</h3>
@@ -588,7 +589,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <p><a href="https://sketchfab.com/3d-models/2022-porsche-911-gt3-992-ba01afbaf32846e598db315be3507db3" target="_blank" rel="noopener">2022 Porsche 911 GT3 (992)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
 <p><a href="https://sketchfab.com/3d-models/2018-bmw-m5-785e6ad50fae4df5a4abb6a39fcc6fcc" target="_blank" rel="noopener">2018 BMW M5</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Noncommercial use only. Share adaptations alike.</p>
 <p>Changes include scale, alignment, materials, wheel animation and plates. Adaptations retain each model’s license.</p>
-<p>Three.js · MIT<br>Barlow typefaces · The Barlow Project Authors · SIL OFL 1.1<br>Asphalt 01 · Poly Haven · CC0</p></details></dialog><dialog id=menu><b id=heading></b><p id=result></p><div id=award hidden></div><div id=board></div><div id=menuButtons><button id=nextLevel hidden>NEXT LEVEL ❯</button><button id=resume>RESUME</button><button id=restart>RESTART</button><button id=change>CHANGE CAR</button><button id=padPause>CONTROLS</button><button id=sound></button><button id=pauseHelp>HELP &amp; CREDITS</button><button id=dashBack>BACK TO DASHBOARD</button></div></dialog>
+<p>Music in Free drive, from ccMixter, all <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>: <a href="https://ccmixter.org/files/airtone/56520" target="_blank" rel="noopener">nightWalk</a> by airtone · <a href="https://ccmixter.org/files/Kirkoid/43005" target="_blank" rel="noopener">Space Bazooka</a> by Kirkoid · <a href="https://ccmixter.org/files/cdk/17432" target="_blank" rel="noopener">Silence Await</a> by cdk, ft. oldDog. Changed: loudness evened out, files made smaller.</p>
+<p>Three.js · MIT<br>Barlow typefaces · The Barlow Project Authors · SIL OFL 1.1<br>Asphalt 01 · Poly Haven · CC0</p></details></dialog><dialog id=menu aria-labelledby=heading><div id=menuInfo><b id=heading></b><p id=result></p><p id=playing hidden></p><div id=award hidden></div><div id=board></div></div><div id=menuButtons><button id=nextLevel hidden>NEXT LEVEL ❯</button><button id=resume>RESUME</button><button id=restart>RESTART</button><button id=change>CHANGE CAR</button><button id=roundPause>360° VIEW</button><button id=padPause>CONTROLS</button><button id=sound></button><button id=pauseHelp>HELP &amp; CREDITS</button><button id=dashBack>BACK TO DASHBOARD</button></div></dialog>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -5808,12 +5810,12 @@ const red=new T.MeshBasicMaterial({color:0xff2310})
 let orbit=-2.43,elev=.22,drag=null,roll=0
 R.domElement.style.touchAction='none'
 // In the cockpit the head turns the full circle, without an end stop; one sweep across the picture is a little less than one turn
-R.domElement.onpointerdown=e=>{if(Drift.stray(e))return;Drift.down(e);Zoom.down(e);if((!drag||e.isPrimary)&&(view===1||view===4)){drag=[e.clientX,e.clientY,e.pointerId];R.domElement.setPointerCapture(e.pointerId)}}
-R.domElement.onpointermove=e=>{Zoom.move(e);const slides=Drift.move(e);if(!drag||e.pointerId!==drag[2])return
+R.domElement.onpointerdown=e=>{if(Drift.stray(e))return;Round.down(e);Drift.down(e);Zoom.down(e);Swipe.down(e);if((!drag||e.isPrimary)&&(view===1||view===4)){drag=[e.clientX,e.clientY,e.pointerId];R.domElement.setPointerCapture(e.pointerId)}}
+R.domElement.onpointermove=e=>{Zoom.move(e);if(Swipe.move(e)||Round.move(e))return;const slides=Drift.move(e);if(!drag||e.pointerId!==drag[2])return
  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag[0]=e.clientX;drag[1]=e.clientY;if(slides)return
  if(garage?cabinPreview:view===1){lookX=turnBy(lookX,dx*Math.max(.0035,5.4/innerWidth));lookY=Math.max(-1.05,Math.min(.95,lookY+dy*.005));lookRest=0}
  else if(view===4){orbit-=dx*.009;elev=Math.max(.03,Math.min(1.12,elev+dy*.006))}}
-R.domElement.onpointerup=e=>{Drift.up(e);Zoom.up(e)};R.domElement.onpointercancel=e=>{Drift.up(e,true);Zoom.up(e)}
+R.domElement.onpointerup=e=>{Drift.up(e);Zoom.up(e);Swipe.up(e);Round.up(e)};R.domElement.onpointercancel=e=>{Drift.up(e,true);Zoom.up(e);Swipe.up(e);Round.up(e,true)}
 R.domElement.onlostpointercapture=e=>{if(drag&&e.pointerId===drag[2]){drag=null;dirty=true}}
 
 
@@ -5823,22 +5825,26 @@ let lateral=0,spin=0,acc=0,corner=0,camAngle=angle(0),rpm=1100,gear=1
 let raceMode=false,lapCount=1,countdown=0,lapStart=0,lapTimes=[],lastSplit=0
 const courseNames=Roads.NAMES,lengths=Roads.LENGTHS,rivals=[],grid=[]
 let duel=false
+let roam=false,roamed=0,dipped=0 // free drive: no clock, no rivals, no finish · metres of the rounds already driven · how dark the picture is while the road starts again
+const finishAt=()=>roam?Infinity:L*lapCount
 function recordKey(){return 'dx4_'+[courseId,lapCount,+raceMode+(duel?'d':''),choice].join('_')+(raceMode?'_'+['b',0,1,2][tier]:'')}
 function courseLabel(){return Roads.zone(courseId,s)}
 function settings(){const id=+$('course').value
-$('aiLabel').classList.toggle('idle',!+$('mode').value);$('laps').disabled=!Roads.LOOP[id];if(!Roads.LOOP[id])$('laps').value=1
+$('aiLabel').classList.toggle('idle',![1,2].includes(+$('mode').value));$('laps').disabled=!Roads.LOOP[id];if(!Roads.LOOP[id])$('laps').value=1
 Career.draw()}
-$('course').onchange=()=>{$('laps').value=Roads.LOOP[+$('course').value]?2:1;settings()};$('mode').onchange=settings;$('difficulty').onchange=()=>{if($('mode').value==='0')$('mode').value='1';settings()}
+$('course').onchange=()=>{$('laps').value=Roads.LOOP[+$('course').value]?2:1;settings()};$('mode').onchange=settings;$('difficulty').onchange=()=>{if(['0','3'].includes($('mode').value))$('mode').value='1';settings()}
 /*@@RACE@@*/
 /*@@CAREER@@*/
 let tier=1,planTimer=0
 const clamp=T.MathUtils.clamp
+/*@@MUSIC@@*/
+/*@@ROUND@@*/
 const driverProfiles=[
  {name:'APEX',color:0xd82213,power:222,drive:8.2,lat:12.65,stop:12.25,reaction:.19,style:.95,model:0},
  {name:'NOVA',color:0xf7ba18,power:239,drive:8.6,lat:12.1,stop:11.8,reaction:.22,style:1.1,model:1},
  {name:'FLUX',color:0x00aea5,power:211,drive:8.05,lat:13.25,stop:12.55,reaction:.17,style:1.02,model:1}]
 // The further a run goes, the faster every car gets: a quarter more speed after 3 km. Grip and brakes grow with it, but less.
-const swell=d=>.25*clamp(d/3000,0,1)
+const swell=d=>roam?0:.25*clamp(d/3000,0,1)
 const human={i:-1,finished:false},field=[human]
 function rivalModel(i){
  const cfg=driverProfiles[i],m=cfg.model,root=new T.Group(),pivots=[],clone=imports[m].clone(),colors=new Map()
@@ -5905,7 +5911,7 @@ function sampleLine(buf,x){
  return buf[i]+(f-i)*(buf[i+1]-buf[i])
 }
 function resetRace(){K={};tier=+$('difficulty').value;planTimer=0
- countdown=3;goUntil=0;lapStart=lastSplit=0;lapTimes=[];myMarks=[];human.finished=false;w=raceMode?-1.98:0;Finale.clear();Drift.reset();scrape=0;sway=[0,0,0,0];jolt=0
+ countdown=roam?0:3;goUntil=0;roamed=dipped=0;lapStart=lastSplit=0;lapTimes=[];myMarks=[];human.finished=false;w=raceMode?-1.98:0;Finale.clear();Drift.reset();Swipe.reset();scrape=0;sway=[0,0,0,0];jolt=0
  if(!grid.length&&raceMode)createGrid();lastGuide=-1000
  for(const a of grid)a.car.visible=false
  rivals.length=0;field.length=1;if(raceMode)for(const a of duel?[grid[courseId%3]]:grid){rivals.push(a);field.push(a)}
@@ -5915,7 +5921,7 @@ function resetRace(){K={};tier=+$('difficulty').value;planTimer=0
   a.car.visible=raceMode
   if(raceMode)planCourse(a)
  }
- record=0;try{record=+localStorage[recordKey()]||0}catch{}
+ record=0;if(!roam)try{record=+localStorage[recordKey()]||0}catch{}
  Career.begin()
 }
 function gap(d){return circuit?d-L*Math.round(d/L):d}
@@ -6046,8 +6052,8 @@ function countTone(go){
  o.type='triangle';o.frequency.value=go?988:494;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.3,n+.008);g.gain.setValueAtTime(.3,n+long*.6);g.gain.exponentialRampToValueAtTime(.001,n+long)
  o.connect(g).connect(masterMix);o.start(n);o.stop(n+long+.02)}
 function showRace(){routeGuide();liveStandings();$('boostVeil').style.opacity=+nitroOn
-$('raceHUD').hidden=!circuit&&!raceMode
-$('raceHUD').textContent=(raceMode?PLACE[ranking()]+' / '+field.length+'    ':'')+(circuit?' LAP '+Math.max(1,Math.min(lapCount,1+Math.floor(s/L)))+' / '+lapCount:' '+courseNames[courseId].toUpperCase())+(lastSplit>t?'   '+fmt(lapTimes.at(-1)):'')
+$('raceHUD').hidden=!circuit&&!raceMode&&!roam;$('clock').hidden=roam;document.body.classList.toggle('starting',countdown>0)
+$('raceHUD').textContent=roam?'FREE DRIVE   '+((roamed+Math.max(0,s))/1000).toFixed(1)+' KM':(raceMode?PLACE[ranking()]+' / '+field.length+'    ':'')+(circuit?' LAP '+Math.max(1,Math.min(lapCount,1+Math.floor(s/L)))+' / '+lapCount:' '+courseNames[courseId].toUpperCase())+(lastSplit>t?'   '+fmt(lapTimes.at(-1)):'')
 showCount()
 if(!raceMode)return
 for(let a of rivals){
@@ -6113,7 +6119,7 @@ function sound(){
  let now=audio.currentTime,gas=+!!pedals()[reverse?1:0]
  let cabView=view===1,cut=now<shift,n=rpm*(cut?.93:1),hz=n*(choice===0?3:4)/60
  function set(param,value,tc=.043){param.setTargetAtTime(value,now,tc)}
- set(masterMix.gain,muted?0:.92,.015)
+ set(masterMix.gain,muted?0:.92*Music.soft,.015)
  let {roots,synth}=engines[choice],weights=engineMix(choice,n),load=(.80+.34*clamp(n/(choice===0?9000:7200),0,1))*(.86+.18*gas)
  for(let i=0;i<playerLoops.length;i++){
   let loops=playerLoops[i]
@@ -6148,14 +6154,15 @@ function sound(){
 }
 
 
-function showSound(){$('mute').textContent=muted?'OFF':'SFX';$('sound').textContent=muted?'SOUND: OFF':'SOUND: ON'}
+function showSound(){$('mute').textContent=muted?'OFF':'SFX';$('sound').textContent=(roam?'SFX':'SOUND')+(muted?': OFF':': ON')}
 $('mute').onclick=$('sound').onclick=()=>{muted=!muted;Save.set('muted',muted);showSound()}
+$('song').onclick=()=>Music.next()
 
 function start(){holdBack();if(state===2&&autoGas()&&t>0)countdown=Math.max(countdown,1.6) // both hands back on the phone before it drives on
-dirty=true;last=performance.now();state=1;stayAwake(true);$('intro').hidden=true;$('menu').close()
-if(!audio&&window.AudioContext)initSound();audio?.resume();if(!$('orientation').hidden)stop()}
-function stop(done=false){releaseTouches();Drift.drop();quietUntil=performance.now()+(done?700:250);stayAwake(false);dirty=true;document.querySelectorAll('nav .held').forEach(b=>b.classList.remove('held'));state=done?3:2;K={};let best=false,quiet=()=>{if(gain){gain.gain.cancelScheduledValues(audio.currentTime);gain.gain.value=0;tire.gain.cancelScheduledValues(audio.currentTime);tire.gain.value=0;audio.suspend()}}
-$('heading').textContent=(done?'FINISH':'PAUSED')+' · '+playerName;$('board').innerHTML=raceMode?boardHTML(done?finalOrder():racers(),done):'';$('result').textContent=(raceMode?(done?PLACE[ranking()].toUpperCase()+' PLACE':PLACE[ranking()].toUpperCase()+' OF '+field.length)+' · '+DIFFICULTY[tier].toUpperCase()+' · ':'')+fmt(t)+(done&&circuit?' · BEST LAP '+fmt(Math.min(...lapTimes)):'');$('resume').hidden=done
+dirty=true;last=performance.now();state=1;stayAwake(true);$('intro').hidden=true;$('menu').close();document.body.classList.remove('paused')
+if(!audio&&window.AudioContext)initSound();audio?.resume();Music.play();if(!$('orientation').hidden)stop()}
+function stop(done=false){document.body.classList.add('paused');Music.hush();showSound();Music.show();releaseTouches();Drift.drop();quietUntil=performance.now()+(done?700:250);stayAwake(false);dirty=true;document.querySelectorAll('nav .held').forEach(b=>b.classList.remove('held'));state=done?3:2;K={};let best=false,quiet=()=>{if(gain){gain.gain.cancelScheduledValues(audio.currentTime);gain.gain.value=0;tire.gain.cancelScheduledValues(audio.currentTime);tire.gain.value=0;audio.suspend()}}
+$('heading').textContent=(done?'FINISH':'PAUSED')+' · '+playerName;$('board').innerHTML=raceMode?boardHTML(done?finalOrder():racers(),done):'';$('result').textContent=(raceMode?(done?PLACE[ranking()].toUpperCase()+' PLACE':PLACE[ranking()].toUpperCase()+' OF '+field.length)+' · '+DIFFICULTY[tier].toUpperCase()+' · ':'')+(roam?'FREE DRIVE · '+courseNames[courseId].toUpperCase()+' · '+((roamed+Math.max(0,s))/1000).toFixed(1)+' KM':fmt(t))+(done&&circuit?' · BEST LAP '+fmt(Math.min(...lapTimes)):'');$('resume').hidden=done
 Career.finish(done);if(done&&(!record||t<record)){best=true;record=t;$('result').textContent+=' • PERSONAL BEST';try{localStorage[recordKey()]=t}catch{}}
 if(done&&Finale.start(best,()=>$('menu').showModal()))return
 quiet();$('menu').showModal()}
@@ -6173,9 +6180,9 @@ function press(k){if(garage)return;if(!state&&['KeyW','ArrowUp'].includes(k))sta
 $('helpTab').onclick=$('pauseHelp').onclick=()=>{$('support').showModal();$('support').scrollTop=0}
 $('dismiss').onclick=()=>$('support').close()
 $('report').onclick=()=>{
-const report=['Drive X • '+courseNames[courseId],'Car — '+cars[choice].name,'Location — '+(garage?'Garage':Math.round(s)+' m / '+(L*lapCount)+' m'),'Camera — '+['Chase','Cockpit','Hood','Bumper','Orbit'][view],'','What happened?','','How can we reproduce it?','','What would you like to change?',''].join('\r\n')
+const report=['Drive X • '+courseNames[courseId],'Car — '+cars[choice].name,'Location — '+(garage?'Garage':Math.round(s)+' m / '+(roam?'free drive':L*lapCount+' m')),'Camera — '+['Chase','Cockpit','Hood','Bumper','Orbit'][view],'','What happened?','','How can we reproduce it?','','What would you like to change?',''].join('\r\n')
 const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));link.download='Drive X feedback.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
-onkeydown=e=>{if(draft){if(e.code==='Escape'){e.preventDefault();closePads(false)}return}if(!$('orientation').hidden)return;if(!$('entry').hidden){if(!$('skipFilm').hidden&&['Escape','Space','Enter'].includes(e.code)){e.preventDefault();$('skipFilm').click()}else if(!$('pilotForm').hidden&&formStep===1&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();if(editing)arrive();else showStep(2)}return}if($('specs').open||$('support').open||$('menu').open)return;if(garage&&e.target.tagName==='BUTTON'&&['Enter','Space'].includes(e.code))return;if(garage){if(/SELECT|INPUT/.test(e.target.tagName))return;if(e.target===$('tag'))return;if(e.code==='Escape')Career.back();if(!Career.choosing){if(e.code==='ArrowLeft')choose(choice-1);if(e.code==='ArrowRight')choose(choice+1)}if(e.code==='Enter'){e.preventDefault();$('race').click()}return}if(e.repeat){e.preventDefault();return;}if(e.code==='Escape'&&state===1){e.preventDefault();stop();return}if(e.code==='KeyC'&&state===1)cycleCamera();if(e.code==='Space')e.preventDefault();press(e.code)}
+onkeydown=e=>{if(Round.on){Round.key(e);return}if(draft){if(e.code==='Escape'){e.preventDefault();closePads(false)}return}if(!$('orientation').hidden)return;if(!$('entry').hidden){if(!$('skipFilm').hidden&&['Escape','Space','Enter'].includes(e.code)){e.preventDefault();$('skipFilm').click()}else if(!$('pilotForm').hidden&&formStep===1&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();if(editing)arrive();else showStep(2)}return}if($('specs').open||$('support').open||$('menu').open)return;if(garage&&e.target.tagName==='BUTTON'&&['Enter','Space'].includes(e.code))return;if(garage){if(/SELECT|INPUT/.test(e.target.tagName))return;if(e.target===$('tag'))return;if(e.code==='Escape')Career.back();if(!Career.choosing){if(e.code==='ArrowLeft')choose(choice-1);if(e.code==='ArrowRight')choose(choice+1)}if(e.code==='Enter'){e.preventDefault();$('race').click()}return}if(e.repeat){e.preventDefault();return;}if(e.code==='Escape'&&state===1){e.preventDefault();stop();return}if(e.code==='KeyC'&&state===1)cycleCamera();if(e.code==='KeyM'&&state===1&&roam)Music.next();if(e.code==='Space')e.preventDefault();press(e.code)}
 onkeyup=e=>{K[e.code]=0};onblur=()=>{K={};if(state===1)stop()}
 const padNodes=[...document.querySelectorAll('#drivePad [data-k]')]
 const touchKeys=new Map(),modeTouch=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:740px)')
@@ -6193,15 +6200,15 @@ function padLayout(){
  const edge=k=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--e'+k))||0,inL=edge('l'),inR=edge('r') // camera notch, home bar
  let margin=clamp(ww*.022,9,32),bottom=Math.max(clamp(hh*.03,12,32),edge('b')+3),gap=clamp(ww*.011,6,15),sides=[Math.max(margin,inL+4),Math.max(margin,inR+4)]
  let h=clamp(hh*.25,88,142),a=clamp(ww*.112,54,112)
- let sizes=[[a,Math.max(58,h*.74)],[a,Math.max(58,h*.74)],[clamp(ww*.083,51,78),h*.69],[clamp(ww*.123,77,126),h*.86],[clamp(ww*.092,61,91),h],[clamp(ww*.083,51,78),h*.69]]
+ let sizes=[[a,Math.max(58,h*.74)],[a,Math.max(58,h*.74)],[clamp(ww*.083,51,78),h*.69],[clamp(ww*.123,77,126),h*.86],[clamp(ww*.092,61,91),h]]
  if(Tilt.on&&autoGas())sizes[3]=[clamp(ww*.15,100,150),h] // the one pedal that is left gets room
  let rects=padNodes.map((el,i)=>{
   let o=cfg.buttons[el.dataset.k],z=(o.size||cfg.size)/100,[w,h]=sizes[i]
   return {el,o,z,w,h,width:w*z,height:h*z}
  })
- let groups=cfg.layout==='split'?[[0,3,2],[1,4,5]]:cfg.layout==='swap'?[[4,3,2,5],[1,0]]:[[0,1],[4,3,2,5]]
+ let groups=cfg.layout==='split'?[[0,3,2],[1,4]]:cfg.layout==='swap'?[[4,3,2],[1,0]]:[[0,1],[4,3,2]]
  // only the buttons this driver needs: tilt replaces the arrows, automatic gas the pedal
- const lean=Tilt.on,auto=autoGas(),use=[!lean,!lean,!TOUCH||!!cfg.slide,true,!auto,!!draft||document.body.classList.contains('hasNitro')]
+ const lean=Tilt.on,auto=autoGas(),use=[!lean,!lean,!TOUCH||!!cfg.slide,true,!auto]
  padNodes.forEach((n,i)=>{n.style.display=use[i]?'':'none'});groups=groups.map(g=>g.filter(i=>use[i]))
  document.body.classList.toggle('tilting',lean);document.body.classList.toggle('autoGas',auto)
  let required=groups.flat().reduce((n,i)=>n+rects[i].width,0)+4*gap
@@ -6342,6 +6349,11 @@ padLayout()
 /*@@DRIFT@@*/
 /*@@FINALE@@*/
 let fovKick=0,sway=[0,0,0,0],jolt=0,scrape=0
+// Free drive on a road that is no circuit: at its end the picture goes dark for a moment, and the drive goes on from the start, at the same speed
+function goRound(dt){
+ if(circuit)return
+ dipped=clamp(Math.max(dipped-dt*1.8,1-(L-s)/14),0,1)
+ if(s>=L){const was=angle(s);s-=L;roamed+=L;dipped=1;camAngle+=angle(s)-was;lastProbe=-999;lastGuide=-1000;Drift.reset()}}
 function frontAngle(){return steer*(.038+.38/(1+.006*v*v))}
 function tick(dt){
 if(countdown>0){countdown=Math.max(0,countdown-dt);if(v<1)rpm+=((pedals()[0]?3450:920)-rpm)*dt*7;return}
@@ -6389,7 +6401,7 @@ lateral*=1-dt*(.44+9*(1-fade))*(1-drift)
 corner+=(push-corner)*dt*6
 v=Math.max(0,v+dt*(force+lateral*spin*(1-.8*drift)-abs(f*delta)*(1-drift)))
 let old=s,forward=v*cos(yaw)-lateral*sin(yaw),side=v*sin(yaw)+lateral*cos(yaw)
-s=Math.min(L*lapCount,s+Math.max(0,forward)*dt/(1-w*(angle(s+.5)-angle(s-.5))))
+s=Math.min(finishAt(),s+Math.max(0,forward)*dt/(1-w*(angle(s+.5)-angle(s-.5))))
 yaw+=spin*dt-(angle(s)-angle(old));if(!hand&&!drift)yaw*=1-dt*Math.min(1.15,v*.06)*(1-abs(turn))
 w+=side*dt
 if(abs(w)>4.03){
@@ -6397,7 +6409,9 @@ if(abs(w)>4.03){
 let sign=Math.sign(w),first=t>hitUntil;w=sign*4.03;if(first){v=Math.max(0,v-(1.05*abs(side)+.7)*mods.wall);hits++;buzz(35);steer*=.5;jolt=Math.min(1,jolt+abs(side)*.16+.12)}hitUntil=t+.9;scrape=t+.32;driftDir=0
 yaw=-sign*.038;spin=-sign*.08;lateral=0}
 if(t<scrape)v=Math.max(0,v-(2+.022*v*v)*mods.wall*dt) // metal on metal: at 100 km/h it brakes like a foot on the pedal, at 40 hardly
-if(raceMode)separate();noteProgress(myMarks,s,t);if(s>=(lapTimes.length+1)*L){lapTimes.push(t-lapStart);lapStart=t;lastSplit=t+3}
+if(raceMode)separate()
+if(roam){goRound(dt);return}
+noteProgress(myMarks,s,t);if(s>=(lapTimes.length+1)*L){lapTimes.push(t-lapStart);lapStart=t;lastSplit=t+3}
 if(s>=L*lapCount)stop(true)}
 let lookX=0,lookY=0,lookRest=0,frames=0 // where the driver looks: left +, up +, and how long ago the finger was lifted
 function turnBy(a,d){a=(a+d)%(2*PI);return a>PI?a-2*PI:a<=-PI?a+2*PI:a}
@@ -6433,7 +6447,8 @@ const Hall=Cars.hall(studio),studioMap=Hall.map
 function display(){dirty=false;
 let portrait=C.aspect<1;stageCam.aspect=C.aspect;if(cabinPreview){studio.add(car);Hall.fresh(car);cabinStudio();return}stageCam.fov=portrait?48:37;stageCam.updateProjectionMatrix();stageCam.projectionMatrix.elements[8]=portrait?0:-.317;stageCam.projectionMatrix.elements[9]=portrait&&tuning?-.28:0
 let radius=portrait?6.22/C.aspect:Math.max(5.4,13.65/C.aspect+.66)
-if(!portrait){
+if(Round.on){stageCam.projectionMatrix.elements[8]=0;stageCam.projectionMatrix.elements[9]=0;radius=(portrait?radius:Math.max(5,.85+8.18/(C.aspect*.96)))*Round.zoom}
+else if(!portrait){
  let panel=tuning?$('tune').getBoundingClientRect().right/innerWidth:.30
  stageCam.projectionMatrix.elements[8]=-panel
  stageCam.projectionMatrix.elements[9]=tuning?0:-.096
@@ -6763,7 +6778,7 @@ function finishLoad(){
  }
 }
 
-function showroom(){Finale.clear();waitingRoute=0;leaving++;Sharp.drive(false);$('curtain').hidden=true;lastProbe=-999;imports.forEach(obj=>obj.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.material.envMap=studioMap;o.material.envMapIntensity=1.05}}));routePage(false);ready&& (lastGarage=-99);document.body.classList.remove("driver");
+function showroom(){Finale.clear();roam=false;dipped=0;Music.hush();document.body.classList.remove('paused','starting');waitingRoute=0;leaving++;Sharp.drive(false);$('curtain').hidden=true;lastProbe=-999;imports.forEach(obj=>obj.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.material.envMap=studioMap;o.material.envMapIntensity=1.05}}));routePage(false);ready&& (lastGarage=-99);document.body.classList.remove("driver");
 $('menu').close();state=0;garage=true;K={};reverse=false;holdBrake=0;s=v=w=yaw=steer=slip=t=lateral=spin=acc=corner=0;gear=1;rpm=1000;view=4;orbit=-2.36;elev=.17;camAngle=angle(0);lookX=lookY=0;document.body.classList.add('selecting');choose(choice)}
 $('prev').onclick=()=>choose(choice-1);$('next').onclick=()=>choose(choice+1);$('change').onclick=showroom;$('dashBack').onclick=()=>{const n=Career.live<0?'race':'levels';showroom();Career.page(n)}
 // Safari on the iPhone keeps its bars on every web page; only a game opened from the home screen gets the whole screen there. A page inside another app may not have it either. Said once, and in the help.
@@ -6777,23 +6792,23 @@ $('prev').onclick=()=>choose(choice-1);$('next').onclick=()=>choose(choice+1);$(
 $('race').onclick=()=>{
  if(!ready||waitingRoute===3||Career.forward()||Tilt.before(()=>$('race').onclick()))return
  Career.arm();routeLoad();const id=+$('course').value,turn=++leaving
- if(!audio&&window.AudioContext)initSound();audio?.resume() // phones allow sound only from a tap
+ if(!audio&&window.AudioContext)initSound();audio?.resume();Music.wake() // phones allow sound only from a tap
  if(roadHere&&Scenery.has(id)&&built===id&&!Later.left&&!Tilt.asking){setOff(id);return}
  waitingRoute=3 // the curtain is drawn first, then the work begins
  const ahead=()=>turn===leaving&&waitingRoute===3
  Promise.all([fetchRoad(),Scenery.load(id),Tilt.asking,new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)))]).then(()=>{if(ahead())setOff(id)})}
 function setOff(id){
- Later.finish();Sharp.drive(true);if(comparing){comparing=false;applyLook()}world(id);Scenery.use(id);raceMode=+$('mode').value>0;duel=+$('mode').value===2;lapCount=circuit?+$('laps').value:1;camAngle=angle(0);lastProbe=-999;resetRace();last=performance.now();garage=false;view=Save.get('view',1);if(!(view<4))view=1;lookX=lookY=0;frames=0;document.body.classList.remove('selecting');cameraName();start()
+ Later.finish();Sharp.drive(true);if(comparing){comparing=false;applyLook()}world(id);Scenery.use(id);{const m=+$('mode').value;roam=m===3;raceMode=m===1||m===2;duel=m===2}Career.fit();showSound();Music.show();lapCount=circuit?+$('laps').value:1;camAngle=angle(0);lastProbe=-999;resetRace();last=performance.now();garage=false;view=Save.get('view',1);if(!(view<4))view=1;lookX=lookY=0;frames=0;document.body.classList.remove('selecting');cameraName();start()
  waitingRoute=3;const turn=leaving;warmRoad().catch(e=>console.warn(e)).then(()=>{if(turn===leaving&&waitingRoute===3)waitingRoute=2})}
 Career.restore();muted=Save.get('muted',false);showSound();Tilt.bind()
 showroom()
-// ---- start-up: load, film (first visit, or after a week away), title, driver set-up, dashboard ----
+// ---- start-up: load, film and title (first visit, then once a day at most), driver set-up, dashboard ----
 let editing=false,afterFilm=null,watching=false,titleTimer=0,plateBefore=null,primed=false
-const FILM_AGAIN=7*864e5,calm=matchMedia('(prefers-reduced-motion: reduce)')
+const calm=matchMedia('(prefers-reduced-motion: reduce)')
 // Once the garage is on screen, the next level's road is built in the background
 function prime(){if(!primed&&ready){primed=true;setTimeout(()=>{if(built<0)worldLater(Scenery.active);Later.start()},700)}}
-const filmDue=()=>!playerName||Date.now()-Save.get('film',0)>FILM_AGAIN
-let late=false
+const filmDue=()=>!playerName||new Date(Save.get('film',0)).toDateString()!==new Date().toDateString() // the player's own calendar day; the same rule is in files.js
+let late=false,guestDrive=false // a guest goes straight on to Free drive
 const fetchFilm=()=>Files.roll($('trailer'))
 // The film and the driver's page do not need the cars: on a first visit they begin while the cars are still on their way.
 function openEarly(){if(filmDue())Promise.race([calm.matches?0:fetchFilm(),new Promise(r=>setTimeout(r,6000))]).then(completeBoot)}
@@ -6825,7 +6840,7 @@ function endFilm(){
 $('skipFilm').onclick=endFilm
 function completeBoot(){
  if(bootDone)return
- if(performance.now()-bootClock<(late?500:1800)||!$('orientation').hidden){requestAnimationFrame(completeBoot);return}
+ if(performance.now()-bootClock<(late||!filmDue()?500:1800)||!$('orientation').hidden){requestAnimationFrame(completeBoot);return}
  bootDone=true;bootMotion.forEach(a=>a.cancel());const from=bootLevel,at=performance.now();if(bootSpin)bootSpin.playbackRate=2.2
  function end(now){
   const k=Math.min(1,Math.max(0,(now-at)/560));drawProgress(from+(100-from)*(1-(1-k)*(1-k)))
@@ -6835,7 +6850,7 @@ function completeBoot(){
 }
 function leaveBoot(){
  const then=playerName?arrive:()=>openProfile(1),done=()=>{$('boot').hidden=true;bootSpin?.cancel()}
- if(late){late=false;arrive()}else if(!calm.matches&&filmDue()&&$('trailer').src)playFilm(then);else showTitle(then)
+ if(late){late=false;arrive()}else if(!filmDue())then();else if(!calm.matches&&$('trailer').src)playFilm(then);else{Save.set('film',Date.now());showTitle(then)}
  if(calm.matches){done();return}
  // The wheel rushes past the camera while the next picture is already running behind it
  $('bootRig').animate([{transform:'scale(1)'},{transform:'scale(6)'}],{duration:620,easing:'cubic-bezier(.55,0,.85,.35)',fill:'forwards'})
@@ -6854,6 +6869,7 @@ function arrive(){
  const e=$('entry');prime();updatePilot();Career.fit();if(garage)settings();else if(state>1&&!$('menu').open)$('menu').showModal()
  e.classList.add('leaving');$('shop').inert=false
  setTimeout(()=>{e.hidden=true;e.classList.remove('leaving','naming');$('pilotForm').hidden=true},calm.matches?0:400)
+ if(guestDrive){guestDrive=false;Career.freeDrive()}
 }
 function setName(name){playerName=name;try{localStorage.driveXPilot=name}catch{};updatePilot();Career.fit();if(garage)settings()}
 function openProfile(step=1,edit=false){
@@ -6865,7 +6881,7 @@ function showStep(n){
  for(const q of $('pilotForm').querySelectorAll('.st'))q.classList.toggle('on',+q.dataset.st===n)
  ;[...$('pilotForm').querySelectorAll('.steps li')].forEach((q,i)=>{q.className=i+1===n?'on':i+1<n?'did':''})
  $('enterGarage').textContent=editing?(n===1?'DONE ❯':'SAVE ❯'):n<3?'NEXT ❯':'PICK YOUR CAR ❯'
- $('guestBtn').textContent=editing?'CANCEL':'PLAY AS GUEST';$('guestBtn').hidden=editing?n===1:n!==2
+ $('guestBtn').textContent=editing?'CANCEL':'JUST DRIVE AS GUEST';$('guestBtn').hidden=editing?n===1:n===3
  $('stepBack').hidden=editing||n===1;$('skipSteps').hidden=editing||n!==3;$('again').hidden=editing||n!==1
  if(n===3)showPlate();if(n===1){document.activeElement?.blur();drawControls()}else if(!modeTouch.matches)$(n===2?'driverName':'tag').focus({preventScroll:true})
 }
@@ -6886,7 +6902,7 @@ for(const b of $('steerPick').children)b.onclick=()=>{prefs.steering=b.dataset.s
 function drawControls(){
  const touch=TOUCH;$('steerPick').hidden=!touch;if(touch&&Tilt.felt)Save.set('tiltSeen',true)
  for(const b of $('steerPick').children)b.setAttribute('aria-pressed',(b.dataset.steer==='tilt')===Tilt.want())
- if(touch){$('keyList').innerHTML=[[Tilt.want()?'TILT':'◀ ▶','Steer'],[autoGas()?'AUTO':'PEDAL','Gas'],...Tilt.want()?[['HOLD ROAD','Drift','let go: boost']]:[],['BRAKE','Slow down','hold: reverse'],['N₂O','Boost',Career.owns('nitro')?'':'from level 2']]
+ if(touch){$('keyList').innerHTML=[[Tilt.want()?'TILT':'◀ ▶','Steer'],[autoGas()?'AUTO':'PEDAL','Gas'],...Tilt.want()?[['HOLD ROAD','Drift','let go: boost']]:[],['BRAKE','Slow down','hold: reverse'],['SWIPE UP','Nitro',Career.owns('nitro')?'when it shows':'from level 2']]
   .map(([key,what,more])=>'<div class=k><div class=cap>'+key+'</div><div class=t>'+what+(more?'<span>'+more+'</span>':'')+'</div></div>').join('');return}
  $('keyList').innerHTML=[['A','Steer left','or ←'],['D','Steer right','or →'],['W','Accelerate','or ↑'],['S','Brake','hold to reverse'],['SPACE','Drift','hold in a bend, let go for a boost'],['SHIFT','Nitro',Career.owns('nitro')?'burst of speed':'unlocks in level 2'],['C','Change view','drag: look round'],['ESC','Pause','and restart']]
   .map(([key,what,more])=>'<div class=k><div class=cap>'+key+'</div><div class=t>'+what+'<span>'+more+'</span></div></div>').join('')
@@ -6903,7 +6919,10 @@ $('pilotForm').onsubmit=e=>{
 }
 $('guestBtn').onclick=()=>{
  if(editing){if(formStep===3){$('tag').value=plateBefore[0];Save.set('plate',plateBefore[1]);personalize();lastGarage=-99}arrive();return}
- setName('Guest');showStep(3)
+ setName('Guest');guestDrive=true
+ // No questions before the first drive: a phone starts with the arrows, which explain themselves. Leaning the phone is there under Controls.
+ if(TOUCH&&!Save.get('tiltSeen',false)){prefs.steering='arrows';savePads();padLayout()}
+ if(!audio&&window.AudioContext)initSound();audio?.resume();arrive()
 }
 // From the pause menu these pages take its place; arrive() brings it back
 const aside=()=>{$('support').close();if(!garage)$('menu').close()}
@@ -6950,7 +6969,7 @@ function routeGuide(){
  c.lineWidth=1;c.strokeStyle='#44597066'
  for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(-160,40*i);c.lineTo(160,40*i);c.moveTo(40*i,-218);c.lineTo(40*i,190);c.stroke()}
  c.lineCap=c.lineJoin='round'
- let end=Math.min(s+245,L*lapCount),beg=Math.max(-56,s-108)
+ let end=Math.min(s+245,roam&&!circuit?L+60:finishAt()),beg=Math.max(-56,s-108)
  if(circuit)beg=s-115
  c.beginPath()
  for(let m=beg;m<=end;m+=2)c.lineTo(...coords(m))
@@ -6960,9 +6979,9 @@ function routeGuide(){
  if(raceMode)for(let r of rivals)if(!r.finished&&abs(gap(r.d-s))<235){
   c.beginPath();c.arc(...coords(r.d,r.x),9,0,2*PI);c.fillStyle='#ff7946';c.fill();c.lineWidth=3;c.strokeStyle='#121e2a';c.stroke()
  }
- if(end===L*lapCount){c.fillStyle='white';let [x,y]=coords(end);c.fillRect(x-14,y-6,28,12);c.fillStyle='black';c.fillRect(x-14,y-6,7,6);c.fillRect(x,y-6,7,6);c.fillRect(x-7,y,7,6);c.fillRect(x+7,y,7,6)}
+ if(end===finishAt()){c.fillStyle='white';let [x,y]=coords(end);c.fillRect(x-14,y-6,28,12);c.fillStyle='black';c.fillRect(x-14,y-6,7,6);c.fillRect(x,y-6,7,6);c.fillRect(x-7,y,7,6);c.fillRect(x+7,y,7,6)}
  c.rotate(yaw);c.beginPath();c.moveTo(0,-21);c.lineTo(-16,16);c.lineTo(0,10);c.lineTo(16,16);c.closePath();c.fillStyle='#17d9ff';c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.stroke();c.restore()
- let dist=0,k=0,max=0,near=false,stop=Math.min(139,L*lapCount-s)
+ let dist=0,k=0,max=0,near=false,stop=Math.min(139,finishAt()-s)
  for(let m=0;m<stop;m+=3){
   let cur=(angle(s+m+6)-angle(s+m-6))/12
   if(abs(cur)>.0075){
@@ -6974,7 +6993,8 @@ function routeGuide(){
  let safe=Math.sqrt(cars[choice].grip*mods.grip*(1+.4*swell(s))*.84/Math.max(.001,max)),brake=near&&v>safe+1&&((v*v-safe*safe)/20+v*.38>dist)
  // Directions only: the next bend and how far it is. It turns red when the speed is too high for it.
  let arrow=k>0?'↱':'↰',text=near?((max>.022?'TIGHT ':'')+(k>0?'RIGHT':'LEFT')+(dist>9?'  '+Math.round(dist/5)*5+' m':'')):''
- if(L*lapCount-s<120){arrow='⚑';text='FINISH  '+Math.ceil(Math.max(0,L*lapCount-s)/5)*5+' m'}
+ if(roam&&!circuit&&L-s<160){arrow='↻';text='BACK TO THE START  '+Math.ceil(Math.max(0,L-s)/5)*5+' m'}
+ if(finishAt()-s<120){arrow='⚑';text='FINISH  '+Math.ceil(Math.max(0,L*lapCount-s)/5)*5+' m'}
  if(reverse||countdown>0)text=''
  $('callout').hidden=!text;writeText('turnArrow',arrow);writeText('turnText',text);$('callout').classList.toggle('alert',brake)
  let f=clamp(rpm/(choice===0?9000:7100),0,1)
@@ -7020,6 +7040,7 @@ const lost=()=>R.getContext().isContextLost()
 R.domElement.addEventListener('webglcontextlost',()=>{if(state===1)stop()})
 R.domElement.addEventListener('webglcontextrestored',()=>{dirty=true;lastGarage=-99;lastProbe=-999})
 function draw(now){
+ Round.frame(now)
  if(lost()){last=now;requestAnimationFrame(draw);return}
  if(waitingRoute===3){last=now;requestAnimationFrame(draw);return}
  if(waitingRoute===2){waitingRoute=1;requestAnimationFrame(draw);return}
@@ -7054,7 +7075,7 @@ if(view===0&&far>1){ // from farther away the camera swings out wider in a slide
  if(room){C.position.x+=cos(b)*room;C.position.z+=sin(b)*room;dir=Math.atan2(x-C.position.x,C.position.z-z)}}
 C.lookAt(C.position.clone().add(new V(sin(dir),pitch+[-.135+acc*.0009,-.062,-.112,-.025][view],-cos(dir))))
 C.fov=[51,61,67,74][view]+v*.19;if(view===4){
-let distance=4.48,theta=orbit-a-yaw
+let distance=4.48*Round.zoom,theta=orbit-a-yaw
 C.position.copy(car.position).add(new V(distance*sin(theta)*cos(elev),.75+distance*sin(elev),distance*cos(theta)*cos(elev)))
 C.lookAt(car.position.clone().add(new V(0,.68,0)));C.fov=Math.min(101,52*Math.max(1,1.38/C.aspect))}
 Cars.glow(ownTails[choice],!garage&&braking&&!reverse)
@@ -7071,7 +7092,7 @@ if(!garage){fovKick+=((nitroOn?8:kick>0?5:0)-fovKick)*Math.min(1,frame*7);C.fov+
 if(Finale.on||Finale.shown)Finale.film(C)
 C.updateProjectionMatrix();sky.position.copy(C.position)
 writeSpeed(Math.round(v*3.6));writeText('gear',reverse?'R':String(g));writeText('pace',swell(s)<.01?'':'PACE +'+Math.round(swell(s)*100)+'%')
-$('time').textContent=fmt(t);$('best').textContent='BEST  '+(record?fmt(record):'--:--.--')
+$('time').textContent=fmt(t);writeText('best',record?'BEST  '+fmt(record):'');$('dip').style.opacity=dipped
 if((state===1||Finale.loud)&&audio)sound();
 try{render()}catch(e){if(!lost())throw e;requestAnimationFrame(draw);return}finishLoad();if(!ready){ready=true;$('load').remove();fetchRoad();completeBoot()}requestAnimationFrame(draw)}
 openEarly();install().catch(e=>{console.error(e);bootDone=true;$('boot').hidden=false;$("prepText").textContent=e.message})

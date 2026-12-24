@@ -28,9 +28,12 @@
 @keyframes zoneIn{0%{opacity:0;transform:translateX(-46%)}9%{opacity:1;transform:translateX(-50%)}84%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-53%)}}
 #goalHUD{color:var(--y);font:600 14px Road;letter-spacing:.06em;white-space:pre;text-shadow:0 1px 3px #000c,0 0 9px #0008}
 #nos{width:176px;height:9px;border-radius:2px;background:#0a1420d0;border:1px solid #6f8698;overflow:hidden}#nosFill{display:block;width:100%;height:100%;background:#49c9ff;transform-origin:left}#nos.on #nosFill{background:#e9fbff}#nos.low #nosFill{background:#ff7a45}
-#feet #nosBtn{--line:#49c9ff;width:clamp(50px,8vw,72px);height:calc(var(--size)*.64);font-size:clamp(12px,1.6vw,16px)}#feet #nosBtn .shoe{position:relative;overflow:hidden;height:96%;background:linear-gradient(155deg,#26465c,#0e1a26 66%);border-radius:12px;padding:4px;box-shadow:inset 0 1px 1px #ffffff70,0 3px #0a0d11,0 6px 10px #0006}
-#nosPad{position:absolute;inset:0;background:linear-gradient(#5fd3ff,#1c7fb5);transform-origin:bottom;opacity:.85}#nosBtn .word{position:relative;margin:auto;font:italic 900 1.35em Race;text-shadow:0 1px 4px #000a}
-body:not(.hasNitro) #nosBtn,body.withPads #nos{display:none!important}
+/* phones: nitro is a swipe up. The words show only while the bar is full, at the side where the right thumb is, clear of the car. */
+#swipeUp{position:fixed;z-index:3;right:max(3.6vw,calc(var(--er) + 10px));top:48%;transform:translateY(-50%);display:grid;justify-items:center;gap:.18em;padding:.5em 1em;pointer-events:none;color:#fff;font:italic 900 clamp(20px,6.6vh,36px)/1 Race;white-space:nowrap;text-shadow:0 1px 3px #000c,0 0 12px #000a;background:radial-gradient(closest-side,#04080f99,transparent)}#swipeUp[hidden],body.padEdit #swipeUp{display:none}
+#swipeUp svg{width:1.5em;height:1.9em;color:#49c9ff;filter:drop-shadow(0 1px 3px #000a)}#swipeUp b{font:inherit}#swipeUp span{font:600 .48em/1 Road;letter-spacing:.34em;text-indent:.34em;color:#9fe3ff}
+#swipeUp path{animation:riseUp 1.2s ease-in-out infinite}#swipeUp path:nth-child(2){animation-delay:-.18s}#swipeUp path:nth-child(3){animation-delay:-.36s}@keyframes riseUp{0%,100%{opacity:.25;transform:translateY(5px)}50%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#swipeUp path{animation:none}}
+#dip{position:fixed;inset:0;z-index:0;background:#000;opacity:0;pointer-events:none}
 #boostVeil{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .18s;background:radial-gradient(ellipse at 50% 46%,transparent 46%,#8fe0ff3d 100%)}
 /* results */
 #award{display:grid;justify-items:start;gap:3px;margin:0 0 14px;padding:11px 14px;background:#101d2bd9;border-left:3px solid #5b7087;font:600 14px/1.35 Road;color:#c9d8e6}#award.won{border-color:var(--y)}
@@ -46,7 +49,6 @@ body:not(.hasNitro) #nosBtn,body.withPads #nos{display:none!important}
  #shop #nextUp{bottom:18%;padding:6px 10px;font-size:11px}#nextUp strong{font-size:19px}#nextUp .eyebrow{font-size:10px}#shop #plateChip{height:24px}#shop #plateBtn{margin-top:7px;font-size:10px}
  #goalHUD{font-size:11px}#nos{width:120px;height:7px}
  #award{padding:6px 10px;margin:0 0 6px;font-size:11px}#award strong{font-size:16px}#award .stars{font-size:21px}#menuButtons #nextLevel{font-size:17px}}
-@media(max-height:520px) and (min-aspect-ratio:1/1){#menu[open]{grid-template-rows:auto auto auto 1fr}#menu #menuButtons{grid-row:1/5}}
 @media(min-width:1001px) and (min-height:560px) and (pointer:fine){
  #shop #nextUp{bottom:9%;padding:clamp(12px,1.1vw,22px) clamp(16px,1.5vw,30px);font-size:clamp(14px,1.1vw,22px);gap:.25em}#nextUp strong{font-size:clamp(28px,2.5vw,52px)}#nextUp .eyebrow{font-size:clamp(13px,1vw,20px)}
  #perks{bottom:5%;width:clamp(460px,43vw,900px);padding:clamp(13px,1.1vw,22px)}#shop #perks .perk{font-size:clamp(12px,.92vw,19px);padding:.8em .2em .7em}#perks .need{font-size:clamp(10px,.75vw,15px)}#perks .perk svg{width:clamp(26px,2vw,42px);height:clamp(26px,2vw,42px)}#perks p{font-size:clamp(13px,1vw,20px)}
@@ -54,12 +56,11 @@ body:not(.hasNitro) #nosBtn,body.withPads #nos{display:none!important}
  #shop #plateChip{height:clamp(34px,2.7vw,56px)}#shop #plateBtn{font-size:clamp(13px,.95vw,19px);margin-top:clamp(12px,1.4vw,24px)}#goalHUD{font-size:clamp(14px,1.05vw,20px)}}
 
 /* phones: tilt steering and automatic gas leave few buttons, so what is left can be larger */
-.touch .deskOnly,body:not(.touch) .touchOnly,#padDock [hidden],body:not(.touch) #menuButtons #sound{display:none!important}
+.touch .deskOnly,body:not(.touch) .touchOnly,#padDock [hidden]{display:none!important}
 #padDock .touchOnly input{display:inline-block;width:17px;height:17px;margin:0 3px 0 0;vertical-align:-4px}
 #tiltMeter{display:block;height:4px;margin:2px 0 0;background:linear-gradient(90deg,transparent calc(50% - 1px),#fff8 0 calc(50% + 1px),transparent 0),#2b3d50;position:relative;overflow:hidden}#tiltMeter u{position:absolute;inset:0;transform:none}#tiltMeter u:after{content:'';position:absolute;left:calc(50% - 7px);width:14px;height:100%;background:var(--y)}
 .touch #mute{display:none}.touch aside #pause{min-width:48px;height:40px;font-size:16px}.touch aside #cam{height:40px;padding:0 13px}
 .touch.tilting #drivePad button[data-k]::before{content:'';position:absolute;inset:-22px} /* thumbs do not have to aim */
-@media(max-height:520px) and (min-aspect-ratio:1/1){.touch #menu #menuButtons{grid-template-columns:1fr 1fr;gap:8px}.touch #menuButtons button{padding:11px 6px}.touch #menuButtons #pauseHelp{grid-column:1/-1}.touch #menu[open]{grid-template-columns:1.2fr 1fr}}
 
 /* full screen on every phone: the picture runs under the camera notch and the home bar, everything to read or touch stays clear of them (--e* are set by the page around the game) */
 :root{--et:env(safe-area-inset-top,0px);--er:env(safe-area-inset-right,0px);--eb:env(safe-area-inset-bottom,0px);--el:env(safe-area-inset-left,0px)}
@@ -67,13 +68,12 @@ body:not(.hasNitro) #nosBtn,body.withPads #nos{display:none!important}
 .touch #guide,.touch #standings{margin-left:max(0px,calc(var(--el) - 2vw))}.touch:not(.selecting) aside{margin-right:max(0px,calc(var(--er) - 1.6vw))}
 .touch #entry #pilotForm{margin-left:max(5vw,calc(var(--el) + 8px));margin-right:calc(var(--er) + 8px);max-width:calc(100vw - var(--el) - var(--er) - 5vw)}.touch #skipFilm{margin-right:var(--er)}
 .touch dialog{max-width:calc(100vw - 2*max(var(--el),var(--er),8px));box-sizing:border-box}.touch #padDock{max-width:calc(100vw - 2*max(var(--el),var(--er),8px));max-height:calc(100vh - 16px);overflow:auto}
-body.padEdit :is(aside,#topMid,#guide,#zoneCard,#toast){visibility:hidden}
+body.padEdit :is(aside,#topMid,#guide,#toast){visibility:hidden}
 #shop .top button{position:relative}.touch #shop .top button::after{content:'';position:absolute;inset:-12px -1px} /* small words, easy to hit */
 .touch #padDock button,.touch #padDock select{min-height:36px}
 @media(max-height:520px),(max-width:740px){.touch #padDock .padRow select{min-width:0;flex:0 1 auto}.touch #padDock button,.touch #padDock select{min-height:32px}.touch #padDock input[type=range]{height:26px}.touch #padDock .touchOnly input{width:22px;height:22px;vertical-align:-6px}}
 @media(max-width:600px){.touch #padDock .padRow b{display:none}}@media(max-width:560px){.touch #padDock .padRow{flex-wrap:wrap;justify-content:flex-start}.touch #padDock #padMove{margin-left:auto}}
-@media(min-width:540px) and (max-width:720px){body.touch:not(.selecting) #time{display:block;font-size:13px}}
-.touch #shop #plateBtn,.touch #shop #specBtn{position:relative}.touch #shop #plateBtn::after,.touch #shop #specBtn::after{content:'';position:absolute;inset:-7px}.touch #padDock label.touchOnly{padding:6px 0}
+.touch #shop #plateBtn,.touch #shop .carBtns button{position:relative}.touch #shop #plateBtn::after,.touch #shop .carBtns button::after{content:'';position:absolute;inset:-7px -4px}.touch #padDock label.touchOnly{padding:6px 0}
 @media(max-height:380px){.touch #entry #pilotForm{gap:6px;max-height:100vh;padding:4px 0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}.touch #pilotForm .st{gap:6px}.touch #pilotForm .big{font-size:26px}.touch #pilotForm #enterGarage{font-size:18px;padding:.4em 1.1em}.touch #keyList .k{padding:4px 8px}}
 #shop #homeTip{position:absolute;right:5%;top:15%;z-index:3;display:flex;align-items:center;gap:12px;width:min(430px,62vw);padding:10px 14px;text-align:left;pointer-events:auto;background:#08111ef2;border:1px solid #ffffff2b;border-left:3px solid var(--y);color:#d5e2ee;font:600 13px/1.35 Road;letter-spacing:.2px;clip-path:none;box-shadow:0 8px 26px #0008}#shop #homeTip[hidden]{display:none}
 #homeTip b{display:block;font:italic 900 17px/1.1 Race;color:#fff;margin-bottom:2px}#homeTip svg{flex:none;width:26px;height:26px;color:var(--ice)}#homeTip span{flex:1}#homeTip i{flex:none;width:auto;height:auto;padding:9px 14px;margin:0;background:var(--y);color:#0a1422;font:700 13px Road;border-radius:2px}
@@ -89,18 +89,20 @@ body.selecting #topMid{display:none}
 #speedo em{color:var(--y);padding-bottom:.3em}
 #speedo small{margin:0;letter-spacing:.08em}#gear{justify-self:end;font-size:1.5em;color:#ecf7ff;padding-bottom:.12em}#gear::before{content:'G';font-size:.62em;color:#8fa6bb;margin-right:.3em}
 #revBand{grid-column:1/-1;background:#ffffff38;height:max(3px,.32em);margin-top:.55em;transform:skewX(-22deg)}#revBand div{background:var(--y);width:0;height:100%}
-#speedo #pace{grid-column:1/-1;justify-self:center;font:600 max(9px,.8em)/1 Road;letter-spacing:.16em;color:var(--ice);margin-top:.5em}#speedo #pace:empty{display:none}
+#clock{grid-column:1/-1;display:grid;justify-items:center;gap:.4em;margin-top:.5em}#clock[hidden]{display:none}#clock #time{font:italic 900 2em/1 Race;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#clock span{display:flex;gap:1.3em}#clock small{font:600 max(9px,.8em)/1 Road;letter-spacing:.12em;color:#d3e0ec;white-space:pre}#clock #pace{color:var(--ice)}#clock small:empty,#clock span:not(:has(small:not(:empty))){display:none}
 #raceHUD{white-space:pre;font:italic 900 clamp(12px,min(1.15vw,2.4vh),21px)/1 Race;letter-spacing:.5px;padding:.42em 1.5em;background:#0a1525cd;border-bottom:2px solid var(--y);clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)}
 #slideHUD{display:flex;align-items:center;gap:.7em;font:italic 900 clamp(12px,min(1.15vw,2.5vh),21px)/1 Race;padding:.3em 1em;background:#0a1525cd;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}#slideHUD[hidden]{display:none}#slideHUD i{margin:0;width:7em;height:.42em;background:#ffffff30;overflow:hidden}#slideHUD u{width:100%;background:#9fb6cc;transform-origin:left}#slideHUD b{font:inherit;min-width:3.4em}
 #slideHUD.ready b{color:var(--y)}#slideHUD.ready u{background:var(--y)}#slideHUD.push b{color:#49c9ff}#slideHUD.push u{background:#49c9ff}
-/* three lights and a number before the start */
-#count{position:fixed;z-index:3;left:50%;top:68%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:min(2.6vh,22px);pointer-events:none}#count[hidden]{display:none}
-#count .lamps{display:flex;gap:min(1.5vh,1vw);padding:min(1.3vh,.9vw) min(2vh,1.3vw);background:#060c14e0;border:1px solid #ffffff26;border-radius:99px}
-#count .lamps i{all:unset;width:min(5vh,3.2vw);height:min(5vh,3.2vw);border-radius:50%;background:radial-gradient(circle at 40% 32%,#3a1c20,#170a0d 70%);box-shadow:inset 0 2px 5px #000}
+/* three lights and a number before the start: under the speed, above the roof of the car. What the run is about stands there in small letters, so nothing reaches down to the car. */
+#count{display:grid;justify-items:center;gap:min(1.3vh,12px);margin-top:.5vh}#count[hidden]{display:none}
+.starting :is(#raceHUD,#goalHUD,#nos,#zoomTag){display:none}#zoneCard.brief{margin-top:.3vh}#zoneCard.brief span{font-size:clamp(10px,.85vw,14px)}#zoneCard.brief strong{font-size:clamp(17px,min(2vw,4.4vh),34px)}#zoneCard.brief em{font-size:clamp(11px,.95vw,16px)}
+#count .lamps{display:flex;gap:min(1vh,.8vw);padding:min(.8vh,.7vw) min(1.4vh,1vw);background:#060c14e0;border:1px solid #ffffff26;border-radius:99px}
+#count .lamps i{all:unset;width:min(2.7vh,2vw);height:min(2.7vh,2vw);border-radius:50%;background:radial-gradient(circle at 40% 32%,#3a1c20,#170a0d 70%);box-shadow:inset 0 2px 5px #000}
 #count .lamps .on{background:radial-gradient(circle at 40% 32%,#ffb2a2,#ff2c18 48%,#c20f04);box-shadow:0 0 min(5vh,34px) #ff2c18b8}
 #count.go .lamps .on{background:radial-gradient(circle at 40% 32%,#f4ffb8,#b9f01e 48%,#6fa800);box-shadow:0 0 min(5vh,34px) #b9f01eb8}
-#count b{font:italic 900 min(29vh,18vw)/.8 Race;letter-spacing:-.02em;color:#fff;text-shadow:0 .04em .16em #000a;animation:countIn 1s linear both}#count.go b{color:var(--y)}
-@keyframes countIn{0%{opacity:0;transform:scale(1.8)}14%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(.8)}}
+#count b{transform-origin:50% 0;font:italic 900 min(13vh,9vw)/.8 Race;letter-spacing:-.02em;color:#fff;text-shadow:0 .04em .16em #000a;animation:countIn 1s linear both}#count.go b{color:var(--y)}
+@keyframes countIn{0%{opacity:0;transform:scale(1.3)}14%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){#count b{animation:none}}
 /* garage: one arrow at each side of the screen, and the three steps to a race */
 #shop #choices #prev,#shop #choices #next{position:fixed;top:50%;transform:translateY(-50%);width:clamp(32px,3.5vw,66px);min-width:0;height:clamp(58px,13vh,130px);padding:0;font-size:clamp(16px,1.7vw,32px);background:#0b1826c9;border:1px solid #9fb6cc80;z-index:2}
@@ -122,7 +124,7 @@ body.selecting #topMid{display:none}
 @media(max-height:520px),(max-width:980px){
  #shop.levels[data-page=race] .summary,#shop.levels[data-page=mode] .summary{max-height:70%!important}
  #shop[data-page=race] #levels .road{padding:4px 8px;gap:0 10px}#shop[data-page=race] #levels .road svg{max-height:min(11vh,44px)}#shop[data-page=race] #levels .road .best{display:none}
- #shop[data-page=mode] #levels{grid-template-columns:repeat(3,1fr)}#shop[data-page=mode] #levels .kind{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:7px 4px}#shop[data-page=mode] #levels .kind svg{grid-row:auto}#shop[data-page=mode] #levels .kind span{font-size:10px}}
+ #shop[data-page=mode] #levels{grid-template-columns:repeat(2,1fr)}#shop[data-page=mode] #levels .kind{grid-template-columns:30px 1fr;gap:1px 8px;padding:8px 7px;align-content:center}#shop[data-page=mode] #levels .kind svg{height:26px}#shop[data-page=mode] #levels .kind span{font-size:10.5px;line-height:1.2}}
 /* the finish */
 body.finale :is(aside,#topMid,#standings,#guide,#drivePad,#count,#toast,nav,header){display:none!important}
 #finale{position:fixed;inset:0;z-index:3;pointer-events:none;color:#fff;overflow:hidden}#finale[hidden]{display:none}
@@ -137,4 +139,12 @@ body.finale :is(aside,#topMid,#standings,#guide,#drivePad,#count,#toast,nav,head
 #finale .card>div{padding:1.7vh 2.6vh 1.8vh;display:grid;align-content:center;gap:.5vh}#finale .card span{font:600 clamp(11px,2.3vh,20px)/1 Road;letter-spacing:.26em;color:var(--y)}#finale .card strong{font:italic 900 min(6.4vh,4.4vw)/1.02 Race;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:.1em}
 #finale .card small{margin:0;font:600 clamp(11px,2.2vh,19px)/1 Road;letter-spacing:.05em;color:#b9cadb}#finale .card em{align-self:center;padding:0 5.4vh 0 1vh;font:italic 900 min(5.6vh,3.8vw)/1 Race;color:#fff;font-variant-numeric:tabular-nums}
 #finale .skip{position:absolute;right:max(4vw,calc(var(--er) + 12px));bottom:calc(4.75vh - .5em);margin:0;font:600 clamp(10px,2vh,15px)/1 Road;letter-spacing:.2em;color:#ffffff9c}
-body.finale #menu::backdrop{background:linear-gradient(#04080f66,#04080fb0)}
+
+/* 360° view: only the car, its name and the way out */
+.around #shop{visibility:hidden}#round{position:fixed;inset:0;z-index:12;pointer-events:none;color:#fff;text-shadow:0 1px 8px #000b,0 0 2px #0009}#round[hidden]{display:none}
+#roundCar{position:absolute;left:max(4vw,calc(var(--el) + 14px));top:max(4vh,calc(var(--et) + 10px));font:italic 900 clamp(28px,4.2vw,70px)/1 Race}
+#round p{position:absolute;left:0;right:0;bottom:max(4vh,calc(var(--eb) + 8px));margin:0;text-align:center;font:600 clamp(12px,1vw,18px) Road;letter-spacing:.16em}
+#roundShut{position:absolute;right:max(4vw,calc(var(--er) + 14px));top:max(4vh,calc(var(--et) + 10px));min-height:44px;padding:0 18px;pointer-events:auto;font:600 clamp(13px,1.05vw,19px) Road;letter-spacing:.08em;background:#08111ed9;border:1px solid #ffffff52}#roundShut:hover{background:#31485c}#roundShut:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* the song of Free drive */
+#song[hidden]{display:none}#song span{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}.touch aside #song{height:40px;min-width:44px;padding:0 11px}
+@media(max-width:720px){aside #song span{display:none}}

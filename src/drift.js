@@ -6,13 +6,13 @@ let tap=null,until=0
 // A thumb resting on the rim of the phone, or the ball of the hand, is no order
 const stray=e=>e.pointerType==='touch'&&(Math.min(e.clientX,e.clientY,innerWidth-e.clientX,innerHeight-e.clientY)<14||Math.max(e.width,e.height)>90)
 function down(e){if(tap||e.pointerType!=='touch'||!Tilt.on||garage||state!==1)return
- const mine=tap={id:e.pointerId,x:e.clientX,y:e.clientY,at:e.timeStamp,on:false};setTimeout(()=>{if(tap===mine)mine.on=true},90)}
+ const mine=tap={id:e.pointerId,x:e.clientX,y:e.clientY,at:e.timeStamp,on:false};const wake=()=>{if(tap!==mine)return;if(Swipe.rising(mine.id))setTimeout(wake,60);else mine.on=true};setTimeout(wake,90)}
 // true: this finger drifts. One that moves off at once looks round instead.
 function move(e){if(!tap||e.pointerId!==tap.id)return false
  if((view===1||view===4)&&e.timeStamp-tap.at<260&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>(tap.on?26:13)){tap=null;return false}return true}
 function up(e,dropped){if(tap?.id!==e.pointerId)return;if(!tap.on&&!dropped)until=t+.55;tap=null}
 const held=()=>!!(tap?.on||t<until)
-const drop=()=>{tap=null;until=0}
+const drop=()=>{tap=null;until=0},forget=id=>{if(tap?.id===id)tap=null}
 function reset(){drop();drift=driftDir=driftFor=kick=0}
 // Works out this moment of the slide: how hard the tyres push sideways, and how fast the car turns
 function step(dt,turn,want,grip){
@@ -59,7 +59,7 @@ function frame(dt){
  smoke.visible=alive;if(alive){cloud.attributes.position.needsUpdate=cloud.attributes.look.needsUpdate=true;R.getDrawingBufferSize(size);smoke.material.uniforms.scale.value=size.y*.5*C.projectionMatrix.elements[5];smoke.material.uniforms.tone.value.setRGB(.57,.60,.65).multiplyScalar(1-.62*Roads.inTunnel(courseId,s))}
  const box=$('slideHUD'),shown=driftDir&&drift>.45||kick>0;box.hidden=!shown;if(shown){const push=!driftDir;box.classList.toggle('push',push);box.classList.toggle('ready',!push&&driftFor>.5);box.firstChild.textContent=push?'BOOST':'DRIFT';box.lastChild.firstChild.style.transform='scaleX('+(push?kick/1.7:Math.min(1,.06+driftFor/2.7)).toFixed(3)+')'}}
 const size=new T.Vector2()
-return {stray,down,move,up,held,drop,reset(){reset();clear()},step,frame}
+return {stray,down,move,up,held,drop,forget,reset(){reset();clear()},step,frame}
 })()
 // ---- two fingers on the road in the chase view bring the camera closer or take it farther away. A second thumb that only rests there changes nothing. ----
 const Zoom=(()=>{
@@ -77,6 +77,20 @@ function up(e){if(spots.delete(e.pointerId))end()}
 function far(dt){if(!said&&can()&&countdown<=0){said=true;hint()}const aim=100/(draft||prefs).zoom;now=draft?aim:now+(aim-now)*(1-Math.exp(-dt*12));return now}
 function hint(){if(TOUCH&&can()&&!Save.get('pinched',false))tag('PINCH TO ZOOM',2600);else $('zoomTag').hidden=true}
 return {down,move,up,far,hint}
+})()
+// ---- nitro by finger: a quick swipe up on the road, once the bar is full. It burns until the bar is empty or the driver brakes. ----
+const Swipe=(()=>{
+const LONG=44,QUICK=450;let path=null,lit=false
+const ready=()=>TOUCH&&!!mods.nitro&&nitro>=1&&!nitroOn&&!lit&&state===1&&!garage&&!reverse&&countdown<=0&&!waitingRoute
+// a second finger on the road means a pinch, not a swipe
+function down(e){if(e.pointerType==='touch')path=path&&e.timeStamp-path.at<QUICK?null:{id:e.pointerId,x:e.clientX,y:e.clientY,at:e.timeStamp,up:0,look:[lookX,lookY,orbit,elev]}}
+function move(e){
+ const q=path;if(!q||e.pointerId!==q.id)return false
+ if(e.timeStamp-q.at>QUICK)Object.assign(q,{x:e.clientX,y:e.clientY,at:e.timeStamp,look:[lookX,lookY,orbit,elev]}) // a finger that rested, or drifted, may still flick up
+ q.up=q.y-e.clientY;if(q.up<LONG||abs(e.clientX-q.x)>q.up*.7||!ready())return false
+ path=null;lit=true;Drift.forget(q.id);drag=null;[lookX,lookY,orbit,elev]=q.look;buzz(20);return true}
+function up(e){if(path?.id===e.pointerId)path=null}
+return {down,move,up,ready,rising:id=>path?.id===id&&path.up>7&&ready(),reset(){path=null;lit=false},out(){lit=false},get lit(){return lit}}
 })()
 // ---- while a race runs, a stray touch must not open, select, zoom or leave anything ----
 if(TOUCH)for(const w of new Set([window,parent]))try{for(const kind of ['contextmenu','gesturestart','dragstart','selectstart'])w.document.addEventListener(kind,e=>{if(!e.target.closest?.('input,textarea'))e.preventDefault()},{passive:false})}catch{}

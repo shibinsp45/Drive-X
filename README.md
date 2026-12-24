@@ -9,24 +9,34 @@ A racing game for the browser: two sports cars, the Porsche 911 GT3 and the BMW 
 ## First start
 
 1. The cover picture shows, with a turning wheel, while the garage loads.
-2. A 24-second film plays, in 4K where the computer and the connection can keep up: first the 911 GT3 and the M5 come out of the dark, then the start of a race and all four roads. **Skip** ends it. It shows on the first visit, and again if you come back after a week.
+2. A 24-second film plays, in 4K where the computer and the connection can keep up: first the 911 GT3 and the M5 come out of the dark, then the start of a race and all four roads. **Skip** ends it. It shows on the first visit, and after that once a day at most.
 3. See the controls.
-4. Type your name, or play as a guest.
+4. Type your name. Or press **Just drive as guest**: no name, no plate, no questions, you are on the road at Sunset Bay in Free drive.
 5. Choose your number plate: your own text, your name, or DRIVE X. **Skip** jumps over this.
 6. Choose the car, then the road, then the kind of race. Three lamps count down: 3, 2, 1, GO.
 
-Next time you go straight to the dashboard. Your name, plate, car, colors, controls, camera, best times, levels and perks are saved in the browser on that device. Each driver name has its own levels. Another browser, another device or a moved file starts fresh.
+If you come back on the same day you go straight to the dashboard, without the film and without the title. Nobody is asked for a name twice. Your name, plate, car, colors, controls, camera, best times, levels and perks are saved in the browser on that device. Each driver name has its own levels. Another browser, another device or a moved file starts fresh.
 
 ## Dashboard
 
 | Page | What it is for |
 | --- | --- |
-| Garage | Choose a car with the arrows at the sides, edit the plate, press **Next** for road and race, or open your next level |
+| Garage | Choose a car with the arrows at the sides, tap the car to see it from every side, edit the plate, press **Next** for road and race, or open your next level |
 | Levels | The twelve levels, your stars and your perks |
-| Race | Any road, any time, in two steps: the road, then a time trial, a race against three rivals, or a duel, with difficulty and laps |
+| Race | Any road, any time, in two steps: the road, then a time trial, a race against three rivals, a duel, or Free drive, with difficulty and laps where they count |
 | Customize | Paint, details and cabin colors |
 | Controls | Tilt or arrows, automatic gas or a pedal, tilt sensitivity; move, resize or fade the touch buttons |
 | Help | Driving help, the controls, the intro film, credits |
+
+## Free drive
+
+No clock, no rivals, no finish, no rules: only the road and music. Circuits go round for as long as you like. On the two roads that are not circuits the picture goes dark for a moment at the end and the drive goes on from the start. Nitro is fitted in every car here. Records, stars and levels are not touched.
+
+Three songs take turns. The ♪ button at the top, or **M**, goes on to the next one, and after the third to silence. The game remembers the choice. The engine is quieter while a song plays, and SFX turns off only the engine and the road.
+
+## 360° view
+
+Tap the car in the garage, or press **360° view** there or in the pause menu. The car turns slowly until you take hold of it. Drag to turn it, pinch or scroll to come closer. On a keyboard: the arrows, + and −, and Esc to close.
 
 ## Levels
 
@@ -63,16 +73,21 @@ Finish a level to open the next one. Each gives up to three stars, and stars rai
 | Reverse | Hold S or ↓ at a stop | Hold Brake |
 | Steer | A / D or ← / → | Tilt the phone |
 | Drift | Space in a bend | Tap or hold the road with a finger while you lean into a bend |
-| Nitro (perk) | Hold Shift | Hold N₂O |
+| Nitro (perk; always there in Free drive) | Hold Shift | Swipe up on the road when SWIPE UP shows |
 | Change view | C | Camera button |
+| Next song, music off (Free drive) | M | ♪ button |
 | Look round (cockpit, orbit) | Drag with the mouse | Swipe |
 | Zoom (chase view) | | Pinch with two fingers, or the slider under Controls |
 | Pause | Esc | Ⅱ |
-| Sound on or off | SFX button | Pause menu |
+| Sound on or off | SFX button, pause menu | Pause menu |
 
 On a phone the car accelerates by itself and brakes a little before sharp bends. Arrow buttons and a gas pedal can be chosen under Controls. An iPhone asks for permission before the game may feel it tilt; if the answer is no, the arrows appear.
 
-The cars grow faster the longer a run lasts, up to a quarter more, and the brakes and tyres grow with them. The speed stands at the top centre, with the gear, the revs and this gain ("PACE") under it.
+The cars grow faster the longer a run lasts, up to a quarter more, and the brakes and tyres grow with them. The speed stands at the top centre, with the gear, the revs, the clock, your best time and this gain ("PACE") under it. The three lamps and the countdown come right below, clear of the car. The map is at the top left.
+
+On a phone SWIPE UP stands at the right side only while the nitro bar is full. One swipe burns the whole bar; the brake stops it.
+
+The pause menu and the results have no panel: the race stays in sight behind them.
 
 Hold a drift through a real bend and let go: the car gets a short push forward, longer for a longer drift. Touching the rail costs a little speed at first and more the longer you scrape along it.
 
@@ -80,7 +95,7 @@ On a phone, touches at the very rim, the ball of a hand, long presses and links 
 
 After the finish line the camera shows the car passing the flag, then rises round it like a helicopter. A winner burns a donut in a shower of paper. A tap or any key goes on to the results.
 
-No hints appear while you drive. The map shows the road in green, you in cyan and rivals in orange. Small text shows the next bend and how far away it is; it turns orange when you are too fast for it.
+Apart from SWIPE UP, no hints appear while you drive. The map shows the road in green, you in cyan and rivals in orange. Small text shows the next bend and how far away it is; it turns orange when you are too fast for it.
 
 The view "Cockpit 360°", which a new driver starts in, shows the real interior of the car: working dials, a road map on the center screen, mirrors and a turning steering wheel. Drag or swipe to look round the full circle, also over your shoulder through the rear window. About a second after you let go, your eyes go back to the road. While the car stands, they stay where you look. The same works in the garage, under Customize, Cabin. The M5 has black seats with the M5 badge and black and grey trim. Seat and stitching colors can be changed under Customize.
 
@@ -99,6 +114,10 @@ If a device is slow, the game lowers the sharpness a little while driving and ra
 - Both supplied GLBs are embedded in the game. Drive X adjusts their scale, orientation, materials, wheel animation and number plates at runtime. It also turns the steering wheel, replaces the dials, screens and mirrors with working ones, recolors the M5 interior in black and grey with a redrawn M5 badge, and adds light and shade worked out by `src/bake.mjs`. The model adaptations retain their respective licenses.
 - [Rock Face 03](https://polyhaven.com/a/rock_face_03) from Poly Haven, CC0, for the textured cliff faces.
 - [Asphalt 01](https://polyhaven.com/a/asphalt_01) from Poly Haven, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The texture is blended with procedural road shading and reflections.
+- Music in Free drive, from ccMixter, all [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Changed: loudness evened out, files made smaller.
+  - [nightWalk](https://ccmixter.org/files/airtone/56520) by airtone, with samples from “Short fiction” by mwic.
+  - [Space Bazooka](https://ccmixter.org/files/Kirkoid/43005) by Kirkoid, with “Space Bouzouki” by Doxent Zsigmond.
+  - [Silence Await](https://ccmixter.org/files/cdk/17432) by cdk, with “too quiet (piano)” by oldDog.
 - [Three.js](https://github.com/mrdoob/three.js/tree/r160), including GLTFLoader and geometry utilities, by the Three.js authors, MIT license. The license is included in the HTML.
 - [Barlow and Barlow Condensed](https://github.com/jpt/barlow) by The Barlow Project Authors, copyright 2017, SIL Open Font License 1.1. See [Barlow license](barlow-LICENSE.txt) and [Barlow Condensed license](barlow-condensed-LICENSE.txt).
 - The mountain, sky and cloud panoramas, hills, forest and lakes are original to this build and generated by the scripts in `src/`. [Pine Tree 01](https://polyhaven.com/a/pine_tree_01) by Rico Cilliers and Rob Tuytel supplies bark and pine textures. [Tree Small 02](https://polyhaven.com/a/tree_small_02) by Rico Cilliers supplies leaf textures. [Forest Leaves 02](https://polyhaven.com/a/forest_leaves_02) supplies ground cover. These Poly Haven assets are [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
@@ -132,7 +151,9 @@ node src/check.mjs                 # syntax check
 | `src/bake.mjs` | Works out light and shade for every point of the cars (about 80 seconds, only needed when a model changes) |
 | `src/race.js`, `race.css` | Standings and results |
 | `src/tilt.js` | Phones: tilt steering, automatic gas |
-| `src/drift.js` | Drifting by key or by finger, tyre marks and smoke, stray touches |
+| `src/drift.js` | Drifting by key or by finger, the swipe up for nitro, tyre marks and smoke, stray touches |
+| `src/round.js` | The 360° view of the car |
+| `src/music.js`, `src/music/` | The music of Free drive and its three songs |
 | `src/finale.js` | The finish: slow pass, helicopter, donut, paper |
 | `src/files.js`, `unpack.js`, `pack.mjs` | Fetching and unpacking pictures, sound and models, and the script that packs the cars |
 | `src/roads.js`, `structures.js`, `scenery.js` | Courses, tunnels and bridges, landscape |
@@ -143,4 +164,4 @@ node src/check.mjs                 # syntax check
 | `src/engine.mjs`, `dsp.mjs` | Cuts recordings into engine loops |
 | `src/blobs/` | Embedded models, textures, film and sound |
 
-The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, all levels), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `look-test.mjs` (looking round in the cockpit, with the mouse and with fingers), `tilt-test.mjs` (tilt, permission, arrows), `tilt-levels.mjs` (all levels by tilt), `touch-test.mjs` (drifting by finger, stray touches), `fit-test.mjs` (every page on 21 screen sizes), `full-test.mjs` (full screen), `load-test.mjs` (loading time), `sharp-test.mjs`, `recover.mjs` and `listen.mjs`. `around.mjs` photographs both cabins in every direction.
+The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, all levels), `free-test.mjs` (Free drive, music, swipe up, 360° view, guests, the film once a day), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `look-test.mjs` (looking round in the cockpit, with the mouse and with fingers), `tilt-test.mjs` (tilt, permission, arrows), `tilt-levels.mjs` (all levels by tilt), `touch-test.mjs` (drifting by finger, stray touches), `fit-test.mjs` (every page on 21 screen sizes), `full-test.mjs` (full screen), `load-test.mjs` (loading time), `sharp-test.mjs`, `recover.mjs` and `listen.mjs`. `around.mjs` photographs both cabins in every direction.

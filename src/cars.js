@@ -195,7 +195,7 @@ function nav(c,x,y,w,h,col){
  const a=angle(s),o=p(s),cx=x+w*.68,cy=y+h*.80,k=h/230;c.beginPath();for(let j=-40;j<=300;j+=6){const m=circuit?s+j:clamp(s+j,0,L),q=p(m).sub(o);c.lineTo(cx+k*(q.x*cos(a)+q.z*sin(a)),cy+k*(q.z*cos(a)-q.x*sin(a)))}
  c.lineJoin=c.lineCap='round';c.strokeStyle='#e8eef3';c.lineWidth=h*.075;c.stroke();c.strokeStyle=col;c.lineWidth=h*.045;c.stroke()
  c.beginPath();c.moveTo(cx,cy-h*.07);c.lineTo(cx-h*.05,cy+h*.05);c.lineTo(cx,cy+h*.022);c.lineTo(cx+h*.05,cy+h*.05);c.closePath();c.fillStyle='#fff';c.fill();c.strokeStyle='#0a1118';c.lineWidth=2;c.stroke()
- text(c,courseLabel(),x+h*.10,y+h*.20,h*.105,'#fff','Road','left');text(c,(Math.max(0,L*lapCount-s)/1000).toFixed(2),x+h*.10,y+h*.52,h*.25,'#fff','Road','left');text(c,'km to go',x+h*.10,y+h*.66,h*.085,'#93a6b5','Road','left');text(c,fmt(t),x+h*.10,y+h*.90,h*.12,'#d9e3ea','Road','left')
+ text(c,courseLabel(),x+h*.10,y+h*.20,h*.105,'#fff','Road','left');text(c,((roam?roamed+Math.max(0,s):Math.max(0,L*lapCount-s))/1000).toFixed(2),x+h*.10,y+h*.52,h*.25,'#fff','Road','left');text(c,roam?'km driven':'km to go',x+h*.10,y+h*.66,h*.085,'#93a6b5','Road','left');text(c,roam?'Free drive':fmt(t),x+h*.10,y+h*.90,h*.12,'#d9e3ea','Road','left')
  c.restore()}
 const GT={a:-2.18,b:2.18,n:10,red:9,minor:'#d8b23a',size:.17,label:k=>k},SPD={a:-2.30,b:2.30,n:11,minor:'#8a949c',size:.135,skip:1,label:k=>k*30},REV={a:-2.30,b:2.30,n:8,red:7,minor:'#8a949c',size:.17,label:k=>k}
 function board911(c){
@@ -204,7 +204,7 @@ function board911(c){
  c.beginPath();c.arc(192,192,72,0,TAU);c.fillStyle='#07090b';c.fill();c.lineWidth=3;c.strokeStyle='#3b4147';c.stroke();text(c,Math.round(v*3.6),192,204,62);text(c,'km/h',192,228,18,'#9aa6b0');text(c,reverse?'R':gear,192,146,30,'#ffd21f')
  nav(c,384,0,384,218,'#ef3a2a')
  c.fillStyle='#07090b';c.fillRect(384,218,384,121)
- text(c,circuit?'LAP':'ROUTE',392,248,13,'#8b98a3','Road','left');text(c,circuit?(Math.min(lapCount,Math.floor(Math.max(0,s)/L)+1)+'/'+lapCount):Math.round(clamp(s/L,0,1)*100)+'%',392,276,25,'#fff','Road','left')
+ text(c,circuit?'LAP':'ROUTE',392,248,13,'#8b98a3','Road','left');text(c,circuit?(Math.min(roam?Infinity:lapCount,Math.floor(Math.max(0,s)/L)+1)+(roam?'':'/'+lapCount)):Math.round(clamp(s/L,0,1)*100)+'%',392,276,25,'#fff','Road','left')
  text(c,'G-FORCE',760,248,13,'#8b98a3','Road','right');text(c,Math.min(9.9,Math.hypot(acc,corner)/9.81).toFixed(1),760,276,25,'#fff','Road','right')
 }
 function boardM5(c){
