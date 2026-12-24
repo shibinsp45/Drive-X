@@ -32,15 +32,15 @@ const rubber=new T.Mesh(ribbon,new T.ShaderMaterial({transparent:true,depthWrite
  vertexShader:'attribute float dark;varying float vDark;void main(){vDark=dark;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vDark;void main(){gl_FragColor=vec4(.012,.012,.014,vDark);}'}))
 const where=new Float32Array(PUFFS*3),look=new Float32Array(PUFFS*2),puffs=Array.from({length:PUFFS},()=>({age:9,life:1,x:0,y:-50,z:0,vx:0,vy:0,vz:0,size:1,thick:0}))
 const cloud=new T.BufferGeometry();cloud.setAttribute('position',new T.BufferAttribute(where,3));cloud.setAttribute('look',new T.BufferAttribute(look,2))
-const smoke=new T.Points(cloud,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{scale:{value:700},tone:{value:new T.Color(.78,.8,.83)}},
+const smoke=new T.Points(cloud,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{scale:{value:700},tone:{value:new T.Color(.57,.60,.65)}},
  vertexShader:'attribute vec2 look;uniform float scale;varying float vA;void main(){vA=look.y;vec4 q=modelViewMatrix*vec4(position,1.);gl_PointSize=min(420.,look.x*scale/max(.6,-q.z));gl_Position=projectionMatrix*q;}',
- fragmentShader:'uniform vec3 tone;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c)*2.,n=.5+.5*sin(c.x*9.+vA*31.)*sin(c.y*8.-vA*23.);gl_FragColor=vec4(tone,vA*(.72+.28*n)*smoothstep(1.,.12,d));}'}))
+ fragmentShader:'uniform vec3 tone;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c)*2.,n=.5+.5*sin(c.x*9.+vA*31.)*sin(c.y*8.-vA*23.);gl_FragColor=vec4(tone,vA*(.72+.28*n)*smoothstep(1.,.12,d));\n#include <colorspace_fragment>\n}'}))
 for(const o of [rubber,smoke]){o.frustumCulled=false;o.visible=false;S.add(o)}smoke.renderOrder=3
 const wheel=new V(),near=new V()
 function clear(){shade.fill(0);trail.fill(0);last=[null,null];for(const q of puffs)q.age=9;ribbon.attributes.position.needsUpdate=ribbon.attributes.dark.needsUpdate=true;rubber.visible=smoke.visible=false}
 function frame(dt){
  if(garage){rubber.visible=smoke.visible=false;return}
- const bite=clamp((abs(lateral-1.36*spin)-1.5)/4,0,1)*clamp(v/7,0,1),on=state===1&&!reverse&&bite>.05
+ const bite=clamp((abs(lateral-1.36*spin)-1.5)/4,0,1)*clamp(v/7,0,1),on=(state===1||Finale.burn)&&!reverse&&bite>.05
  for(let k=0;k<2;k++){
   if(!on){last[k]=null;continue}
   wheel.set((k?1:-1)*[.80,.79][choice],0,[1.24,1.47][choice]);car.localToWorld(wheel);wheel.y=height(s)+.035+(wheel.y-car.position.y)
@@ -56,7 +56,7 @@ function frame(dt){
  puffs.forEach((q,i)=>{q.age+=dt;const k=q.age/q.life;if(k>=1){look[i*2+1]=0;return}
   alive=true;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.vx*=1-dt*1.6;q.vz*=1-dt*1.6
   where[i*3]=q.x;where[i*3+1]=q.y;where[i*3+2]=q.z;look[i*2]=q.size*(1+k*3.4);look[i*2+1]=q.thick*(1-k)*Math.min(1,k*7)})
- smoke.visible=alive;if(alive){cloud.attributes.position.needsUpdate=cloud.attributes.look.needsUpdate=true;R.getDrawingBufferSize(size);smoke.material.uniforms.scale.value=size.y*.5*C.projectionMatrix.elements[5];smoke.material.uniforms.tone.value.setRGB(.78,.8,.83).multiplyScalar(1-.62*Roads.inTunnel(courseId,s))}
+ smoke.visible=alive;if(alive){cloud.attributes.position.needsUpdate=cloud.attributes.look.needsUpdate=true;R.getDrawingBufferSize(size);smoke.material.uniforms.scale.value=size.y*.5*C.projectionMatrix.elements[5];smoke.material.uniforms.tone.value.setRGB(.57,.60,.65).multiplyScalar(1-.62*Roads.inTunnel(courseId,s))}
  const box=$('slideHUD'),shown=driftDir&&drift>.45||kick>0;box.hidden=!shown;if(shown){const push=!driftDir;box.classList.toggle('push',push);box.classList.toggle('ready',!push&&driftFor>.5);box.firstChild.textContent=push?'BOOST':'DRIFT';box.lastChild.firstChild.style.transform='scaleX('+(push?kick/1.7:Math.min(1,.06+driftFor/2.7)).toFixed(3)+')'}}
 const size=new T.Vector2()
 return {stray,down,move,up,held,drop,reset(){reset();clear()},step,frame}
