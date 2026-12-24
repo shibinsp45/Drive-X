@@ -6787,12 +6787,12 @@ Career.restore();muted=Save.get('muted',false);showSound();Tilt.bind()
 showroom()
 // ---- start-up: load, film (first visit, or after a week away), title, driver set-up, dashboard ----
 let editing=false,afterFilm=null,watching=false,titleTimer=0,plateBefore=null,primed=false
-const FILM_END=14.8,FILM_AGAIN=7*864e5,calm=matchMedia('(prefers-reduced-motion: reduce)')
+const FILM_AGAIN=7*864e5,calm=matchMedia('(prefers-reduced-motion: reduce)')
 // Once the garage is on screen, the next level's road is built in the background
 function prime(){if(!primed&&ready){primed=true;setTimeout(()=>{if(built<0)worldLater(Scenery.active);Later.start()},700)}}
 const filmDue=()=>!playerName||Date.now()-Save.get('film',0)>FILM_AGAIN
-let filmIn=null,late=false
-const fetchFilm=()=>filmIn??=Files.bytes('003').then(d=>{$('trailer').src=URL.createObjectURL(new Blob([d],{type:'video/mp4'}));Files.drop('003')})
+let late=false
+const fetchFilm=()=>Files.roll($('trailer'))
 // The film and the driver's page do not need the cars: on a first visit they begin while the cars are still on their way.
 function openEarly(){if(filmDue())Promise.race([calm.matches?0:fetchFilm(),new Promise(r=>setTimeout(r,6000))]).then(completeBoot)}
 function playFilm(then){
@@ -6809,7 +6809,7 @@ function runFilm(){
 }
 function watchFilm(){
  const f=$('trailer');if(f.hidden||!$('titleCard').hidden){watching=false;return}
- if(f.currentTime>=FILM_END||f.ended){watching=false;f.pause();showTitle(afterFilm);return}
+ if(f.currentTime>=f.duration-.05||f.ended){watching=false;f.pause();showTitle(afterFilm);return}
  requestAnimationFrame(watchFilm)
 }
 $('trailer').onplay=()=>{if(!watching){watching=true;watchFilm()}}
@@ -7062,7 +7062,7 @@ if(garage){C.fov=62;C.position.lerp(car.position,-Math.max(0,1.25/C.aspect-1)*.8
 if(!garage){fovKick+=((nitroOn?8:kick>0?5:0)-fovKick)*Math.min(1,frame*7);C.fov+=fovKick;Goal.frame(frame);Drift.frame(frame)
  // the camera shivers a little at high speed and jumps when the car hits something
  jolt*=Math.exp(-frame*6);const shiver=calm.matches||state!==1?0:jolt*.05+clamp((v-42)/40,0,1)*.0045*(view===1?.5:1);if(shiver>.0002){C.position.y+=shiver*sin(now*.061);C.position.x+=shiver*sin(now*.047+1.3);C.rotateZ(shiver*.35*sin(now*.039))}}
-if(Finale.on)Finale.film(C)
+if(Finale.on||Finale.shown)Finale.film(C)
 C.updateProjectionMatrix();sky.position.copy(C.position)
 writeSpeed(Math.round(v*3.6));writeText('gear',reverse?'R':String(g));writeText('pace',swell(s)<.01?'':'PACE +'+Math.round(swell(s)*100)+'%')
 $('time').textContent=fmt(t);$('best').textContent='BEST  '+(record?fmt(record):'--:--.--')

@@ -9,10 +9,11 @@ A racing game for the browser: two sports cars, the Porsche 911 GT3 and the BMW 
 ## First start
 
 1. The cover picture shows, with a turning wheel, while the garage loads.
-2. A 15-second film plays: both cars, the roads, and driving seen from inside. **Skip** ends it. It shows on the first visit, and again if you come back after a week.
-3. Type your name, or play as a guest.
-4. Choose your number plate: your own text, your name, or DRIVE X.
-5. See the controls once, then open the dashboard. **Skip** jumps over this and the plate.
+2. A 24-second film plays, in 4K where the computer and the connection can keep up: first the 911 GT3 and the M5 come out of the dark, then the start of a race and all four roads. **Skip** ends it. It shows on the first visit, and again if you come back after a week.
+3. See the controls.
+4. Type your name, or play as a guest.
+5. Choose your number plate: your own text, your name, or DRIVE X. **Skip** jumps over this.
+6. Choose the car, then the road, then the kind of race. Three lamps count down: 3, 2, 1, GO.
 
 Next time you go straight to the dashboard. Your name, plate, car, colors, controls, camera, best times, levels and perks are saved in the browser on that device. Each driver name has its own levels. Another browser, another device or a moved file starts fresh.
 
@@ -20,9 +21,9 @@ Next time you go straight to the dashboard. Your name, plate, car, colors, contr
 
 | Page | What it is for |
 | --- | --- |
-| Garage | Choose a car, edit the plate, press **Drive** for your next level |
+| Garage | Choose a car with the arrows at the sides, edit the plate, press **Next** for road and race, or open your next level |
 | Levels | The twelve levels, your stars and your perks |
-| Race | Any road, any time: time trial, race against three rivals, or a duel. Set the difficulty and laps |
+| Race | Any road, any time, in two steps: the road, then a time trial, a race against three rivals, or a duel, with difficulty and laps |
 | Customize | Paint, details and cabin colors |
 | Controls | Tilt or arrows, automatic gas or a pedal, tilt sensitivity; move, resize or fade the touch buttons |
 | Help | Driving help, the controls, the intro film, credits |
@@ -33,11 +34,11 @@ Finish a level to open the next one. Each gives up to three stars, and stars rai
 
 | Level | Road | Goal for one star | Unlocks |
 | --- | --- | --- | --- |
-| 1 First drive | Lake Run | Finish within 3:20 | |
+| 1 First drive | Lake Run | Finish within 3:15 | |
 | 2 Into the pines | Pine Ring | Top 3, Beginner | Nitro |
 | 3 Smooth hands | Sunset Bay | 5 rail touches or fewer | Sport tyres |
 | 4 Valley run | Lake Run | Top 3, Easy | Soft bumpers |
-| 5 Over the summit | Summit Pass | Reach 165 km/h | |
+| 5 Over the summit | Summit Pass | Reach 170 km/h | |
 | 6 Head to head | Pine Ring, 2 laps | Win the duel, Easy | Big brakes |
 | 7 Golden hour | Sunset Bay, 2 laps | Finish within 3:05 | |
 | 8 Four tunnels | Summit Pass | Top 3, Easy | Slipstream |
@@ -61,7 +62,7 @@ Finish a level to open the next one. Each gives up to three stars, and stars rai
 | Brake | S or ↓ | Brake |
 | Reverse | Hold S or ↓ at a stop | Hold Brake |
 | Steer | A / D or ← / → | Tilt the phone |
-| Slide | Space | Off, can be switched on under Controls |
+| Drift | Space in a bend | Tap or hold the road with a finger while you lean into a bend |
 | Nitro (perk) | Hold Shift | Hold N₂O |
 | Change view | C | Camera button |
 | Look round (cockpit, orbit) | Drag with the mouse | Swipe |
@@ -70,15 +71,23 @@ Finish a level to open the next one. Each gives up to three stars, and stars rai
 
 On a phone the car accelerates by itself and brakes a little before sharp bends. Arrow buttons and a gas pedal can be chosen under Controls. An iPhone asks for permission before the game may feel it tilt; if the answer is no, the arrows appear.
 
+The cars grow faster the longer a run lasts, up to a quarter more, and the brakes and tyres grow with them. The speed stands at the top centre, with the gear, the revs and this gain ("PACE") under it.
+
+Hold a drift through a real bend and let go: the car gets a short push forward, longer for a longer drift. Touching the rail costs a little speed at first and more the longer you scrape along it.
+
+On a phone, touches at the very rim, the ball of a hand, long presses and links do nothing during a race, and the back gesture pauses instead of leaving.
+
+After the finish line the camera shows the car passing the flag, then rises round it like a helicopter. A winner burns a donut in a shower of paper. A tap or any key goes on to the results.
+
 No hints appear while you drive. The map shows the road in green, you in cyan and rivals in orange. Small text shows the next bend and how far away it is; it turns orange when you are too fast for it.
 
 The view "Cockpit 360°", which a new driver starts in, shows the real interior of the car: working dials, a road map on the center screen, mirrors and a turning steering wheel. Drag or swipe to look round the full circle, also over your shoulder through the rear window. About a second after you let go, your eyes go back to the road. While the car stands, they stay where you look. The same works in the garage, under Customize, Cabin. The M5 has black seats with the M5 badge and black and grey trim. Seat and stitching colors can be changed under Customize.
 
 ## On a phone
 
-The picture turns sideways by itself, even if the phone is held upright, and fills the whole screen from the first tap. **Drive** and **Resume** bring full screen back after leaving it. Safari on the iPhone keeps its bars on every web page: there, tap Share, then Add to Home Screen, and open the game from its icon.
+The picture turns sideways by itself, even if the phone is held upright, and fills the whole screen from the first tap. If a stray swipe leaves full screen, the next tap brings it back, also in the middle of a race. Safari on the iPhone keeps its bars on every web page: there, tap Share, then Add to Home Screen, and open the game from its icon.
 
-Phones load smaller pictures and a smaller film, and fetch the roads while the garage is already open.
+Phones load smaller pictures and a lighter film, and fetch the roads while the garage is already open.
 
 If a device is slow, the game lowers the sharpness a little while driving and raises it again when it can. If the graphics card is taken away for a moment, the race pauses. Tap **Resume** when the picture is back. If there is no sound, check the sound button and the device volume.
 
@@ -122,12 +131,15 @@ node src/check.mjs                 # syntax check
 | `src/bake.mjs` | Works out light and shade for every point of the cars (about 80 seconds, only needed when a model changes) |
 | `src/race.js`, `race.css` | Standings and results |
 | `src/tilt.js` | Phones: tilt steering, automatic gas |
+| `src/drift.js` | Drifting by key or by finger, tyre marks and smoke, stray touches |
+| `src/finale.js` | The finish: slow pass, helicopter, donut, paper |
 | `src/files.js`, `unpack.js`, `pack.mjs` | Fetching and unpacking pictures, sound and models, and the script that packs the cars |
 | `src/roads.js`, `structures.js`, `scenery.js` | Courses, tunnels and bridges, landscape |
 | `src/site/`, `src/icon.mjs`, `share.mjs` | Icons, manifest and the preview picture for shared links, and the scripts that draw them |
-| `src/film.mjs`, `film-cut.mjs` | Record the scenes of the film in the game and join them |
-| `src/lite/`, `lite.mjs` | Smaller pictures and film for phones, and the script that makes them |
+| `src/film.mjs`, `film-cut.mjs` | Render the scenes of the film with the game itself, picture by picture, and join them |
+| `src/film/` | The film: 4K (AV1, and HEVC for Safari), 1080 lines, and 720 lines for phones |
+| `src/lite/`, `lite.mjs` | Smaller pictures for phones, and the script that makes them |
 | `src/engine.mjs`, `dsp.mjs` | Cuts recordings into engine loops |
 | `src/blobs/` | Embedded models, textures, film and sound |
 
-The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, all levels), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `look-test.mjs` (looking round in the cockpit, with the mouse and with fingers), `tilt-test.mjs` (tilt, permission, arrows), `tilt-levels.mjs` (all levels by tilt), `fit-test.mjs` (every page on 21 screen sizes), `full-test.mjs` (full screen), `load-test.mjs` (loading time), `sharp-test.mjs`, `recover.mjs` and `listen.mjs`. `around.mjs` photographs both cabins in every direction.
+The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, all levels), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `look-test.mjs` (looking round in the cockpit, with the mouse and with fingers), `tilt-test.mjs` (tilt, permission, arrows), `tilt-levels.mjs` (all levels by tilt), `touch-test.mjs` (drifting by finger, stray touches), `fit-test.mjs` (every page on 21 screen sizes), `full-test.mjs` (full screen), `load-test.mjs` (loading time), `sharp-test.mjs`, `recover.mjs` and `listen.mjs`. `around.mjs` photographs both cabins in every direction.

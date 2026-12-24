@@ -57,8 +57,8 @@ function results(){
  time=Math.max(time,SLOW+SCENE);shown=true;if(audio){masterMix.gain.setTargetAtTime(0,audio.currentTime,.12);const now=state;setTimeout(()=>{if(state===3)audio.suspend()},650)}
  hush();box.hidden=true;box.classList.remove('air');quietUntil=performance.now()+450;then?.()}
 // a new run, or the garage
-function clear(){if(!on&&!document.body.classList.contains('finale'))return;hush();on=false;view=keep;bits.length=0;paper.visible=false;box.hidden=true;box.classList.remove('air');document.body.classList.remove('finale','winner');C.up.set(0,1,0)}
-const skip=e=>{if(!on||shown||time<.9||e.repeat)return;e.preventDefault();e.stopPropagation();results()}
+function clear(){if(!on&&!document.body.classList.contains('finale'))return;hush();on=shown=false;view=keep;bits.length=0;paper.visible=false;box.hidden=true;box.classList.remove('air');document.body.classList.remove('finale','winner');C.up.set(0,1,0)}
+const skip=e=>{if(!on||shown||time<1.4||e.repeat)return;e.preventDefault();e.stopPropagation();results()}
 addEventListener('pointerdown',skip,true);addEventListener('keydown',skip,true)
 return {start,drive,film,clear,get on(){return on},get loud(){return loud},get burn(){return burn},get shown(){return shown},get time(){return time}}
 })()

@@ -226,5 +226,5 @@ function head(cam,turn,tip,frame=0){
 const inside=(on,light=1)=>{pane.value=on?0:1;fill.value=on?light:0}
 const tails=root=>{const l=new Set;root.traverse(o=>{if(o.isMesh&&o.material.userData.tail)l.add(o.material)});return [...l]}
 const glow=(list,on)=>{for(const m of list)m.emissiveIntensity=m.userData.tail[+!!on]}
-return {prepare,settle,outside,hall,flakes,flake,lacquer,dress,boards,behind,head,inside,tails,glow,drawM5,back,get spec(){return SPEC[choice]}}
+return {day,prepare,settle,outside,hall,flakes,flake,lacquer,dress,boards,behind,head,inside,tails,glow,drawM5,back,get spec(){return SPEC[choice]}}
 })()

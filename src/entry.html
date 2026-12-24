@@ -21,7 +21,7 @@
 #boot .odo{height:1.3em;line-height:1.3;overflow:hidden;font:italic 900 clamp(26px,6.6vh,56px) Race;letter-spacing:0;color:#fff;width:1.62em;text-align:right;font-variant-numeric:tabular-nums}
 #boot .odo div{will-change:transform}#boot .odo span{display:block;height:1.3em}
 #boot .read .pc{font:italic 900 clamp(18px,4.6vh,36px) Race;color:var(--y);letter-spacing:0;margin-left:-.35em}
-#entry #trailer{--w:max(100vw,206vh);inset:auto auto calc(var(--w)*-.0372) calc((100vw - var(--w))*.1);width:var(--w);max-width:none;height:calc(var(--w)*.5625);object-fit:fill;background:#02050b}
+#entry #trailer{inset:0;width:100%;max-width:none;height:100%;object-fit:cover;background:#000}
 #moviePlay{z-index:2;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:13px 24px;background:var(--y);color:#08101b}
 #skipFilm{z-index:4}
 #titleCard{inset:0;z-index:2;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 60%,#0b1928e0,#03070dfa 75%);animation:tcDim .5s ease-out both}
@@ -86,7 +86,7 @@ html.nonet #prepText:after,html.nonet #curtain small:after{content:' · WAITING 
 <div class="half r"><div id=ringR></div></div><div class="half l"><div id=ringL></div></div></div>
 <div class=read><span id=prepText>DRIVERS LOADING</span><div class=odo><div id=odoStrip></div></div><span class=pc>%</span></div></div>
 <button id=moviePlay hidden>PLAY INTRO ▶</button>
-<video id=trailer hidden muted playsinline preload=auto></video>
+<video id=trailer hidden muted playsinline disablepictureinpicture disableremoteplayback></video><script>if(Files.early)Files.roll(document.getElementById('trailer'))</script>
 <div id=titleCard hidden aria-label="Drive X, Alpine Series"><div class=word aria-hidden=true><span><span>D</span><span style="animation-delay:.05s">R</span><span style="animation-delay:.1s">I</span><span style="animation-delay:.15s">V</span><span style="animation-delay:.2s">E</span></span><svg viewBox="0 0 100 100" fill="#daff39"><path class=sl d="M4 96H34L96 4H66Z"/><path class=cu d="M16 4H44L50.670 19.330 33.650 44.590ZM49.330 80.670 66.350 55.410 84 96H56Z"/></svg></div><div class=line></div><div class=sub>ALPINE SERIES</div></div>
 <button id=skipFilm hidden>SKIP ❯</button>
 <form id=pilotForm hidden data-step=1 autocomplete=off>

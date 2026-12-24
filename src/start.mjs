@@ -13,16 +13,16 @@ const load = async () => { for (let n = 0; ; n++) { if (await pg.evaluate('typeo
 const part = process.env.PART || '';
 if (part !== 'back') {
 await open(); await pg.waitForTimeout(1300); await snap('1-loader'); await load(); 
-await pg.waitForSelector('#trailer', {state: 'visible'}); await pg.waitForFunction(() => document.getElementById('trailer').currentTime > .8, null, {timeout: 9000}); await snap('2-film');
-await pg.waitForSelector('#titleCard', {state: 'visible', timeout: 25000}); /* the film lasts 15 s */ for (const n of [1, 2, 3]) { await pg.waitForTimeout(n === 1 ? 160 : 220); await snap('3-title' + n); }
-await pg.waitForSelector('#pilotForm', {state: 'visible', timeout: 6000}); check('film then title then name form', !(await seen('trailer')) && !(await seen('boot'))); await pg.waitForTimeout(500); await snap('4-name');
-await pg.click('#enterGarage'); check('empty name stays on step 1', await pg.evaluate('formStep') === 1);
-await pg.fill('#driverName', 'Soul'); await pg.click('#enterGarage'); await pg.waitForTimeout(250); check('step 2 is the plate', await pg.evaluate('formStep') === 2);
-await pg.click('#plateName'); await pg.click('#plateStyles button:nth-child(2)'); await pg.waitForTimeout(150); await snap('5-plate'); await pg.click('#enterGarage'); await pg.waitForTimeout(250);
-const list = () => pg.evaluate(() => $('keyList').outerHTML + document.getAnimations().filter(a => $('keyList').contains(a.effect.target)).length), was = await list(); await pg.keyboard.press('a'); await pg.waitForTimeout(500); await snap('6-controls');
-check('controls are listed and stay still', await pg.evaluate(() => $('keyList').children.length) >= 8 && await list() === was && was.endsWith('0')); check('controls can be skipped', await seen('skipSteps')); await pg.click('#enterGarage'); await pg.waitForTimeout(1300); await snap('7-garage');
+await pg.waitForSelector('#trailer', {state: 'visible'}); await pg.waitForFunction(() => document.getElementById('trailer').currentTime > .8, null, {timeout: 9000}); await snap('2-film'); console.log('film', await pg.evaluate(() => [$('trailer').dataset.size, $('trailer').videoWidth, $('trailer').videoHeight, $('trailer').duration.toFixed(1) + ' s'].join())); await pg.waitForTimeout(3500); await snap('2-film2'); await pg.evaluate(() => { const f = $('trailer'); f.currentTime = f.duration - 2.5; });
+await pg.waitForSelector('#titleCard', {state: 'visible', timeout: 25000}); for (const n of [1, 2, 3]) { await pg.waitForTimeout(n === 1 ? 160 : 220); await snap('3-title' + n); }
+await pg.waitForSelector('#pilotForm', {state: 'visible', timeout: 6000}); check('film then title then controls', !(await seen('trailer')) && !(await seen('boot'))); await pg.waitForTimeout(500);
+const list = () => pg.evaluate(() => $('keyList').outerHTML + document.getAnimations().filter(a => $('keyList').contains(a.effect.target)).length), was = await list(); await pg.keyboard.press('a'); await pg.waitForTimeout(500); await snap('4-controls');
+check('controls come first, are listed and stay still', await pg.evaluate(() => formStep === 1 && $('keyList').children.length) >= (touch ? 4 : 8) && await list() === was && was.endsWith('0')); await pg.click('#enterGarage'); await pg.waitForTimeout(250); await snap('5-name');
+await pg.click('#enterGarage'); check('empty name stays on step 2', await pg.evaluate('formStep') === 2);
+await pg.fill('#driverName', 'Soul'); await pg.click('#enterGarage'); await pg.waitForTimeout(250); check('step 3 is the plate', await pg.evaluate('formStep') === 3);
+await pg.click('#plateName'); await pg.click('#plateStyles button:nth-child(2)'); await pg.waitForTimeout(150); await snap('6-plate'); check('the plate can be skipped', await seen('skipSteps')); await pg.click('#enterGarage'); await pg.waitForTimeout(1300); await snap('7-garage');
 check('dashboard open', !(await seen('entry')) && await seen('shop'));
-for (const [tab, n] of [['routeTab', '8-levels'], ['raceTab', '9-race'], ['customTab', '10-custom']]) { await pg.click('#' + tab); await pg.waitForTimeout(450); await snap(n); }
+for (const [tab, n] of [['routeTab', '8-levels'], ['raceTab', '9-track'], ['race', '9-mode'], ['customTab', '10-custom']]) { await pg.click('#' + tab); await pg.waitForTimeout(450); await snap(n); }
 await pg.click('#garageTab'); await pg.click('#next'); await pg.waitForTimeout(700); await pg.click('#helpTab'); await pg.waitForTimeout(200); await snap('11-help'); await pg.click('#dismiss');
 }
 if (part !== 'first') {
