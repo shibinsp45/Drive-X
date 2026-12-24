@@ -74,7 +74,7 @@ function move(e){const q=spots.get(e.pointerId);if(!q)return;q[0]=e.clientX;q[1]
  prefs.zoom=Math.round(clamp(from*d/base,60,160));dirty=true;Save.set('pinched',true);tag('ZOOM '+prefs.zoom+'%',1100)}
 function up(e){if(spots.delete(e.pointerId))end()}
 // how many times as far away as usual; it glides there
-function far(dt){if(!said&&can()&&countdown<=0){said=true;hint()}now+=(100/(draft||prefs).zoom-now)*(1-Math.exp(-dt*12));return now}
+function far(dt){if(!said&&can()&&countdown<=0){said=true;hint()}const aim=100/(draft||prefs).zoom;now=draft?aim:now+(aim-now)*(1-Math.exp(-dt*12));return now}
 function hint(){if(TOUCH&&can()&&!Save.get('pinched',false))tag('PINCH TO ZOOM',2600);else $('zoomTag').hidden=true}
 return {down,move,up,far,hint}
 })()

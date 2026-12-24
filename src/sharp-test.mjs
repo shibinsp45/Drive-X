@@ -7,7 +7,7 @@ const pg = await b.newPage({viewport: {width: 1366, height: 768}}), errs = []; p
 await pg.goto(pathToFileURL(path.resolve(process.argv[2])).href, {waitUntil: 'commit'}); await pg.waitForFunction('typeof ready!=="undefined"&&ready', null, {timeout: 40000});
 const r = await pg.evaluate(async () => {
   bootDone = true; document.querySelectorAll('#entry').forEach(e => { e.hidden = true; e.style.display = 'none'; }); const W = () => R.domElement.width, out = {garage: W()};
-  Career.page('race'); $('course').value = 3; $('mode').value = 0; settings(); $('race').onclick(); await new Promise(f => { const g = () => state === 1 && !waitingRoute ? f() : setTimeout(g, 50); g(); }); state = 2;
+  Career.page('mode'); $('course').value = 3; $('mode').value = 0; settings(); $('race').onclick(); await new Promise(f => { const g = () => state === 1 && !waitingRoute ? f() : setTimeout(g, 50); g(); }); state = 2;
   const feed = (ms, n) => { for (let i = 0; i < n; i++) Sharp.frame(ms); return W(); };
   out.steady = feed(16.7, 200); out.oneHitch = (Sharp.frame(400), feed(16.7, 120)); out.slow1 = feed(30, 60); out.slowest = feed(50, 700); out.saved = Save.get('sharp'); out.soon = feed(16.7, 500); out.recovered = feed(16.7, 9000); out.again = feed(30, 100);
   const gl = R.getContext(), px = new Uint8Array(4), time = () => { const t = []; for (let i = 0; i < 13; i++) { const a = performance.now(); render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t.push(performance.now() - a); } return +t.sort((x, y) => x - y)[6].toFixed(1); };

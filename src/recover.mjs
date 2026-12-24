@@ -5,7 +5,7 @@ const b = await chromium.launch({headless: true, channel: 'chromium', args: ['--
 setTimeout(async () => { console.log('TIME LIMIT reached, closing'); await b.close().catch(() => {}); process.exit(2); }, (+process.env.LIMIT || 55) * 1000).unref();
 const pg = await b.newPage({viewport: {width: 960, height: 540}}), errs = []; pg.on('pageerror', e => errs.push(e.message));
 await pg.goto(pathToFileURL(path.resolve(process.argv[2])).href); await pg.waitForFunction('typeof ready!=="undefined"&&ready', null, {timeout: 40000});
-await pg.evaluate(() => { document.querySelectorAll('#entry,#trailer').forEach(e => { e.hidden = true; e.style.display = 'none'; }); bootDone = true; Career.page('race'); $('course').value = 1; $('mode').value = 1; settings(); $('race').onclick(); });
+await pg.evaluate(() => { document.querySelectorAll('#entry,#trailer').forEach(e => { e.hidden = true; e.style.display = 'none'; }); bootDone = true; Career.page('mode'); $('course').value = 1; $('mode').value = 1; settings(); $('race').onclick(); });
 await pg.waitForFunction('t>1', null, {timeout: 45000});
 const out = await pg.evaluate(async () => {
   const wait = ms => new Promise(r => setTimeout(r, ms)), alive = async () => { dirty = true; for (let i = 0; i < 40 && dirty; i++) await wait(50); return !dirty; };

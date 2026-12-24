@@ -490,7 +490,7 @@ body.padEdit #drivePad .moving{cursor:grabbing;z-index:3}
 #padDock button,#padDock select{font:600 13px Road;background:#17263b;color:#f2f7fb;border:1px solid #40566d;padding:8px 10px;letter-spacing:.5px;border-radius:3px;cursor:pointer}
 #padDock #padSave{background:var(--y);color:#0a1422;border-color:transparent;padding-inline:20px}
 #padDock #padMove{font-size:18px;padding:4px 9px}
-#padDock .ranges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin:13px 0 7px}
+#padDock .ranges{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:13px 0 7px}
 #padDock label{font-size:12px;color:#e2f0ff;letter-spacing:.8px}
 #padDock output{color:var(--ice);float:right}
 #padDock input{accent-color:#d5ff38;display:block;width:100%;margin:3px 0;height:22px;touch-action:none;cursor:pointer}
@@ -505,6 +505,7 @@ body.padEdit #drivePad .moving{cursor:grabbing;z-index:3}
  #padDock #padMove{padding:3px 7px;font-size:15px}
 }
 @media(max-width:575px){#padDock .padRow b{display:none}#padDock .padRow{justify-content:space-between}#padHelp{max-width:200px}#padDock .ranges{gap:9px}}
+@media(max-width:500px){#padDock .ranges{grid-template-columns:1fr 1fr;gap:4px 12px}}
 @media(max-width:450px){#padDock .padRow{flex-wrap:wrap}#padDock label{letter-spacing:0;font-size:10px}#padDock .padHint{flex-wrap:wrap}#padDock select{max-width:102px}}
 </style>
 <div id=padDock role=dialog aria-label="Driving controls" hidden>
@@ -6290,7 +6291,7 @@ $('padGas').onchange=()=>{draft.auto=$('padGas').value==='auto';syncTools()}
 $('padSlide').onchange=()=>{draft.slide=$('padSlide').checked;syncTools()}
 for(let k of ['alpha','size','steer','tilt','zoom'])$(k+'Pad').oninput=()=>{
  let target=/steer|tilt|zoom/.test(k)||pick==='all'?draft:draft.buttons[pick]
- target[k]=+$(k+'Pad').value
+ target[k]=+$(k+'Pad').value;if(k==='zoom')dirty=true
  if(pick==='all')for(let item of Object.values(draft.buttons))delete item[k]
  syncTools()
 }

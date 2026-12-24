@@ -16,7 +16,7 @@ if (!site) { // the cabin preview in the garage
   await swipe(.55, .95); await rest(250); const g = await lx(); check('garage: dragging turns the view, and it stays', Math.abs(g) > 1 && await (await rest(1600), lx()) === g, deg(g) + '°'); await swipe(.55, .95); await rest(300); await snap('garage-1'); await ev(() => { $('garageTab').click(); }); await rest(300); }
 // the phone is held sideways and leaned a little, before the race starts: the game has felt it by then, as with a real player
 let side = 0, tilt = 0; if (site) { const lean = roll => { const r = roll * Math.PI / 180, p = 35 * Math.PI / 180; return cdp.send('DeviceOrientation.setDeviceOrientationOverride', {alpha: 0, beta: Math.asin(Math.sin(r)) * 180 / Math.PI, gamma: Math.atan2(-Math.cos(r) * Math.cos(p), Math.cos(r) * Math.sin(p)) * 180 / Math.PI}).catch(() => {}); }; tilt = setInterval(() => lean(12 + (side = !side) * .5), 60); await rest(400); }
-await ev(() => { Career.page('race'); $('course').value = 0; $('mode').value = '0'; settings(); $('race').onclick(); }); await f.waitForFunction('state===1&&!waitingRoute', null, {timeout: 50000}); await rest(400);
+await ev(() => { Career.page('mode'); $('course').value = 0; $('mode').value = '0'; settings(); $('race').onclick(); }); await f.waitForFunction('state===1&&!waitingRoute', null, {timeout: 50000}); await rest(400);
 check('the old "3D cabin" choice opens the cockpit', await ev('view===1&&car.visible') && (await ev(() => $('cam').textContent)).includes('Cockpit 360°')); check('the photo cockpit is gone', await ev(() => !document.getElementById('dash') && document.body.classList.contains('driver')));
 if (all) {
 await ev(() => { window.stand = setInterval(() => { v = 0; s = 700; }, 4); }); await rest(200); // standing still first
