@@ -19,10 +19,10 @@ const list = () => pg.evaluate(() => $('keyList').outerHTML + document.getAnimat
 check('controls come first, are listed and stay still', await pg.evaluate(() => formStep === 1 && $('keyList').children.length) >= (touch ? 4 : 8) && await list() === was && was.endsWith('0')); await pg.click('#enterGarage'); await pg.waitForTimeout(250); await snap('5-name');
 await pg.click('#enterGarage'); check('empty name stays on step 2', await pg.evaluate('formStep') === 2);
 await pg.fill('#driverName', 'Soul'); await pg.click('#enterGarage'); await pg.waitForTimeout(250); check('step 3 is the plate', await pg.evaluate('formStep') === 3);
-await pg.click('#plateName'); await pg.click('#plateStyles button:nth-child(2)'); await pg.waitForTimeout(150); await snap('6-plate'); check('the plate can be skipped', await seen('skipSteps')); await pg.click('#enterGarage'); await pg.waitForTimeout(1300); await snap('7-garage');
+await pg.click('#plateName'); await pg.click('#plateStyles button:text-is("INDIA")'); await pg.waitForTimeout(150); await snap('6-plate'); check('the plate can be skipped', await seen('skipSteps')); await pg.click('#enterGarage'); await pg.waitForTimeout(1300); await snap('7-garage');
 check('dashboard open', !(await seen('entry')) && await seen('shop'));
-for (const [tab, n] of [['routeTab', '8-levels'], ['raceTab', '9-track'], ['race', '9-mode'], ['customTab', '10-custom']]) { await pg.click('#' + tab); await pg.waitForTimeout(450); await snap(n); }
-await pg.click('#garageTab'); await pg.click('#next'); await pg.waitForTimeout(700); await pg.click('#helpTab'); await pg.waitForTimeout(200); await snap('11-help'); await pg.click('#dismiss');
+for (const [sel, n] of [['#routeTab', '8-levels'], ['#homeTab', '9-home'], ['.world[aria-pressed=true]', '9-road'], ['#pickTabs button:nth-child(2)', '9-race'], ['#garageTab', '10-garage'], ['#paintBtn', '10-paint']]) { await pg.click(sel); await pg.waitForTimeout(450); await snap(n); }
+await pg.click('#garageTab'); await pg.click('#next'); await pg.waitForTimeout(700); await pg.click('#setOpen'); await pg.click('#setHelp'); await pg.waitForTimeout(200); await snap('11-help'); await pg.click('#dismiss');
 }
 if (part !== 'first') {
 // the same player again (PART=back starts from what a first visit leaves on the device)

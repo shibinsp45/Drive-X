@@ -9,11 +9,11 @@ export async function launch(limit = 55) { const b = await chromium.launch({head
 export async function phone(b, url, {w = 390, h = 844, dpr = 2, init, fresh, touch = true, ua} = {}) {
   const ctx = await b.newContext({viewport: {width: w, height: h}, hasTouch: touch, isMobile: touch, deviceScaleFactor: dpr, userAgent: ua}), errs = [];
   await flat(ctx); await ctx.grantPermissions(['accelerometer', 'gyroscope', 'magnetometer']).catch(() => {}); // newer Chrome asks before a page may feel the phone lean, like an iPhone
-  if (!fresh) await ctx.addInitScript(() => { try { if (!localStorage.driveXPilot) { localStorage.driveXPilot = 'Soul'; localStorage.driveXSave = JSON.stringify({film: Date.now()}); } } catch {} });
+  if (!fresh) await ctx.addInitScript(() => { try { if (!localStorage.driveXPilot) { localStorage.driveXPilot = 'Soul'; localStorage.driveXSave = JSON.stringify({film: Date.now(), getin: 0}); } } catch {} });
   if (init) await ctx.addInitScript(init);
   const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => m.type() === 'error' && errs.push(m.text().slice(0, 300)));
   await pg.goto(url, {waitUntil: 'commit'}); let f = pg; if (touch) { await pg.waitForSelector('iframe', {timeout: 9000}); f = await (await pg.$('iframe')).contentFrame(); }
   const tap = async sel => { const q = await (await f.$(sel)).boundingBox(); if (touch) await pg.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2); else await pg.mouse.click(q.x + q.width / 2, q.y + q.height / 2); };
   const garage = async () => { await f.waitForFunction('typeof ready!=="undefined"&&ready&&bootDone', null, {timeout: 40000}); await f.waitForFunction(() => document.getElementById('entry').hidden || !document.getElementById('skipFilm').hidden, null, {timeout: 15000}); await pg.waitForTimeout(300); if (!await f.evaluate(() => document.getElementById('skipFilm').hidden)) await tap('#skipFilm').catch(() => {}); /* the title may have gone by itself just now */ await f.waitForFunction(() => document.getElementById('entry').hidden, null, {timeout: 9000}); };
-  const start = async () => { for (let i = 0; i < 3 && await f.evaluate('Career.where!=="mode"&&Career.where!=="levels"'); i++) { await tap('#race'); await pg.waitForTimeout(250); } await tap('#race'); }; // car, track, race, and off
+  const start = async () => { if (await f.evaluate('Career.where!=="home"&&Career.where!=="levels"')) { await tap('#homeTab'); await pg.waitForTimeout(250); } await tap('#race'); }; // START stands on the first page and on Levels
   return {ctx, pg, f, errs, tap, garage, start, cdp: await ctx.newCDPSession(pg)}; }

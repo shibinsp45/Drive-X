@@ -2,7 +2,7 @@
 const Round=(()=>{
 let on=false,zoom=1,turning=false,tap=null,keep=null,from=null,base=1,first=1,then=0
 const spots=new Map(),gap=()=>{const [a,b]=[...spots.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])}
-const quiet=()=>$('entry').hidden&&!document.querySelector('dialog[open]')&&!cabinPreview&&!draft&&!waitingRoute
+const quiet=()=>$('entry').hidden&&!document.querySelector('dialog[open]')&&!cabinPreview&&!Door.on&&!draft&&!waitingRoute
 function open(){
  if(on||!ready||!(garage?quiet():state===2))return
  on=true;keep={view,orbit,elev};from=document.activeElement;zoom=1;turning=!calm.matches;then=0;spots.clear();drag=null

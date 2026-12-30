@@ -1,0 +1,21 @@
+# Technical decisions
+
+| Decision | Why |
+| --- | --- |
+| Three.js r160, plain JavaScript, no framework, own build script | One offline file and a website come from the same source; nothing to install |
+| Modules are pasted into `src/game.html` by `src/build.mjs` (`MODULES`) | Works by double click from a folder, where browsers refuse separate modules |
+| Everything binary sits in `src/blobs` as base64, and becomes files with hashed names on the website | Browser caches never show an old version |
+| One table `cars` in `src/game.html` holds size, power, gears, sound, lamps, plates and camera height of each car | A new car is one entry, one model and one light file |
+| Cars 2 to 6 load when chosen | The start is as quick as with two cars |
+| Rivals and traffic use the first two models and own simple shapes | They are there in every race, so they must not wait for a download |
+| Light inside and on the cars is worked out beforehand (`src/bake.mjs`), one byte per point | Real shade in the cabin at no cost while driving |
+| Night is a set of shader pieces (`src/night.js`) added to the same materials | Same roads and cars by day and night, no second copy |
+| The scene is drawn into a half-float picture and finished in `src/lens.js` (shading, glow, shafts, blur, curve) | Lamps and sun may be brighter than white, so glow comes from real light. Without that ability the browser draws straight to the screen as before |
+| Motion blur is worked out from depth and the last camera, with boxes round the cars | No second drawing of the scene, which phones could not afford |
+| Interiors of the GT-R, G 63 and Rally 31 are built from measurements in `src/cabin.js` | Their models have none; code weighs almost nothing and is free of other people's rights |
+| Plants are made of real blades and leaves in instanced groups, bent in the shader | Thousands move in the wind at the cost of a few drawing calls |
+| From day to night: one light is first the sun, then the moon, and changes places while neither shines | A second light with shadows would double the cost |
+| The driver's door is cut out of the model in the browser when somebody gets in (`src/door.js`), along an outline measured for each car, and put back afterwards | The models have no doors of their own to turn. Nothing has to be downloaded or changed in the files, and on the road the car is exactly what it was |
+| Door, latch and starter are made of noise and tones when they are heard | No recordings whose rights would have to be cleared |
+| Physics runs in steps of 8 ms at most, apart from the drawing | Same driving on slow and fast devices; tests can run without pictures |
+| New cars were rebuilt from free models by a script (`src/models/make.mjs`) | Every change is on record, as the licences ask |

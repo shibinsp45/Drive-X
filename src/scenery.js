@@ -1,44 +1,58 @@
-// ---- Drive X scenery: pre-rendered alpine panoramas, 3D hills and forest, reflective water, glass garage ----
+// ---- Drive X scenery: pre-rendered mountain panoramas, 3D hills and forest, reflective water, glass garage ----
 const Scenery=(()=>{
 const MOOD=[
  {sun:[32,31,-32],sunCol:[1,.93,.80],amb:[.40,.52,.68],ground:[.19,.20,.12],deep:[.012,.050,.066],shallow:[.055,.150,.135],glint:1},
  {sun:[32,31,-32],sunCol:[1,.955,.87],amb:[.36,.50,.70],ground:[.17,.20,.12],deep:[.010,.044,.058],shallow:[.045,.140,.130],glint:.8},
  {sun:[32,11,-32],sunCol:[1.25,.62,.30],amb:[.36,.30,.42],ground:[.17,.12,.10],deep:[.022,.040,.066],shallow:[.080,.100,.110],glint:2.1},
- {sun:[32,31,-32],sunCol:[1,.96,.88],amb:[.42,.56,.78],ground:[.18,.20,.13],deep:[.010,.052,.066],shallow:[.050,.160,.150],glint:1}]
-const uni={pano:{value:null},panoSize:{value:1},pixel:{value:14},time:{value:0},sunDir:{value:new V(0,1,0)},sunCol:{value:new V(1,1,1)},amb:{value:new V},ground:{value:new V},deep:{value:new V},shallow:{value:new V},glint:{value:1},expo:{value:1},snowAt:{value:9999}}
+ {sun:[32,31,-32],sunCol:[1,.96,.88],amb:[.42,.56,.78],ground:[.18,.20,.13],deep:[.010,.052,.066],shallow:[.050,.160,.150],glint:1},
+ {sun:[32,31,-32],sunCol:[1,.94,.82],amb:[.40,.53,.70],ground:[.19,.20,.12],deep:[.010,.044,.062],shallow:[.050,.140,.135],glint:1},
+ {sun:[32,11.5,-32],sunCol:[.62,.47,.325],amb:[.27,.345,.50],ground:[.20,.23,.30],deep:[.010,.044,.062],shallow:[.050,.140,.135],glint:1},
+ {sun:[32,20,-32],sunCol:[1.02,.90,.70],amb:[.40,.52,.60],ground:[.15,.19,.09],deep:[.020,.044,.034],shallow:[.070,.110,.060],glint:1}] // the snow stage: a low winter sun, the same strength as the light on the snow beside the road · the forest trail: a clear morning after rain
+// The same courses under the moon, which stands where the sun was
+const DARK=MOOD.map((m,i)=>({sun:m.sun,sunCol:[.095,.125,.205],amb:i===2?[.020,.024,.050]:[.016,.026,.054],ground:[.008,.010,.014],deep:[.0016,.0048,.0095],shallow:[.0030,.0075,.0110],glint:i===2?1.5:1.1}));Object.assign(DARK[5],{sunCol:[.048,.067,.121],amb:[.019,.041,.125],ground:[.004,.006,.012]})
+// which view each course looks out on, by day and by night (src/night.py)
+const VIEW=[0,1,2,3,0,4,5],FILES=['pano0','pano1','pano2','pano3','pano4','pano5','night0','night1','night2','night3','night4','night5'],SIGHTS=FILES.length/2;let dark=false
+const face=(id,n=dark)=>VIEW[id]+(n?SIGHTS:0)
+const uni={pano:{value:null},panoN:{value:null},eve:{value:new T.Vector2},setting:{value:new V(1,0,0)},noon:{value:new V(0,1,0)},panoSize:{value:1},pixel:{value:14},time:{value:0},sunDir:{value:new V(0,1,0)},sunCol:{value:new V(1,1,1)},amb:{value:new V},ground:{value:new V},deep:{value:new V},shallow:{value:new V},glint:{value:1},expo:{value:1},snowAt:{value:9999},wild:{value:0}}
 let onReady=()=>{}
 const SMALL=innerWidth<1000&&matchMedia('(pointer:coarse)').matches
 
 // One 360 degree panorama per course, fetched when it is first wanted; only the active one stays on the GPU.
-const panos=[0,1,2,3].map(i=>{
+const panos=FILES.map((file,i)=>{
  const t=new T.Texture();t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter
- let going;t.userData.load=()=>going??=Files.image('pano'+i).then(img=>{t.userData.haze=horizon(img);t.image=img;if(SMALL&&img.width>4096){const c=document.createElement('canvas');c.width=4096;c.height=640;c.getContext('2d').drawImage(img,0,0,4096,640);t.image=c}Files.drop('pano'+i);t.needsUpdate=true;if(want===i)use(i);onReady(i)})
+ let going;t.userData.load=()=>going??=Files.image(file).then(img=>{t.userData.haze=horizon(img);t.image=img;if(SMALL&&img.width>4096){const c=document.createElement('canvas');c.width=4096;c.height=640;c.getContext('2d').drawImage(img,0,0,4096,640);t.image=c}Files.drop(file);t.needsUpdate=true;if(want>=0&&face(want)===i)use(want);onReady(i)})
  return t})
-const load=i=>panos[i].userData.load(),has=i=>!!panos[i].userData.haze
+const load=(id,n)=>panos[face(id,n)].userData.load(),has=(id,n)=>!!panos[face(id,n)].userData.haze
 // Average the misty band just above the horizon, all the way round, so roadside fog matches the backdrop behind it.
 function horizon(img){
  const c=document.createElement('canvas');c.width=64;c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(img,0,0,64,40)
  const px=x.getImageData(0,32,64,3).data,out=[]
  for(let i=0;i<64;i++){let q=[0,0,0];for(let j=0;j<3;j++)for(let k=0;k<3;k++)q[k]+=px[(j*64+i)*4+k]/765;out.push(new T.Color().setRGB(...q,T.SRGBColorSpace))}
  return out}
-let active=-1,want=-1
+let active=-1,want=-1,shown=-1
 function use(id){
  want=id;load(id);if(!has(id)&&active>=0)return // the last backdrop stays until the new one has arrived
- const t=panos[id];uni.pano.value=t;if(active!==id&&active>=0){panos[active].dispose();setTimeout(onReady,0)}active=id
+ const k=face(id),t=panos[k];uni.pano.value=t;if(shown!==k&&shown>=0){panos[shown].dispose();setTimeout(onReady,0)}shown=k;active=id
  uni.panoSize.value=Math.min(SMALL?4096:8192,R.capabilities.maxTextureSize)/360}
 
 const PANO=`
-uniform sampler2D pano;uniform float panoSize,pixel,expo;
+uniform sampler2D pano,panoN;uniform float panoSize,pixel,expo;uniform vec2 eve;uniform vec3 setting,noon;
 vec2 panoUv(vec3 d){float e=degrees(asin(clamp(d.y,-1.,1.)));
  return vec2(.5+atan(d.x,-d.z)*.15915494,clamp(log(1.+max(e+6.,0.)/48.)*.91023923,.004,.996));}
-vec3 panorama(vec3 d,float blur){return textureLod(pano,panoUv(d),max(0.,log2(panoSize/pixel))+blur).rgb;}
+// eve: how much of the night view shows, how red the evening is. The painted sun melts away; the glow goes down behind the hills instead.
+vec3 panorama(vec3 d,float blur){vec2 q=panoUv(d);float l=max(0.,log2(panoSize/pixel))+blur;if(eve.y<=0.)return textureLod(pano,q,l).rgb;
+ float to=max(0.,dot(d,setting)),side=.5+.5*dot(normalize(d.xz+vec2(1e-5)),normalize(setting.xz)),up=clamp(d.y*1.9,0.,1.);
+ vec3 c=textureLod(pano,q,l+6.5*eve.y*smoothstep(.90,.975,dot(d,noon))).rgb;float g=dot(c,vec3(.30,.55,.15));side*=side;
+ vec3 s=mix(c,vec3(g),.52)*mix(mix(vec3(.80,.58,.66),vec3(1.30,.70,.36),side),mix(vec3(.40,.42,.74),vec3(.78,.52,.62),side),up);
+ s+=vec3(1.,.36,.08)*(.34*pow(to,7.)+.80*pow(to,60.))*(1.-.75*eve.x);c=mix(c,s,eve.y)*mix(vec3(1.),vec3(.60,.70,1.12),eve.x);
+ return eve.x>0.?mix(c,textureLod(panoN,q,l).rgb,eve.x):c;}
 float dither(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))))-.5;}
 `
 const HAZE=`
 vec3 aerial(vec3 c,vec3 ray,float dist,float reach){vec3 q=normalize(vec3(ray.x,max(ray.y,.012),ray.z));
  return mix(c,panorama(q,5.),1.-exp(-pow(dist/reach,1.35)));}
 `
-const END='col*=expo;gl_FragColor=vec4(col,1.);\n#include <colorspace_fragment>\ngl_FragColor.rgb+=dither(gl_FragCoord.xy)/255.;\n'
+const END='col*=expo;gl_FragColor=vec4(col,1.);\n#include <colorspace_fragment>\nif(toneMappingExposure>0.)gl_FragColor.rgb+=dither(gl_FragCoord.xy)/255.;\n'
 
 const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{...uni,gain:{value:1}},
  vertexShader:'varying vec3 v;void main(){v=position;vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=vec4(p.xy,p.w*.999999,p.w);}',
@@ -80,6 +94,8 @@ function hills(id,level){
   if(over>0){const crest=y+30+34*(peak-.35)+10*(ridged(x/95,z/95,3)-.45),shut=Roads.at(id,m,6)?.open?0:1,e=step(36,62,d)
    up+=Math.max(0,crest+18*step(60,170,d)-up)*over*e;const spur=crest+(level-36-crest)*step(70,330,d);down+=Math.max(0,spur-down)*over*e*shut}
   if(cut>0){const bed=level-15-9*big;up+=Math.min(0,bed+(d>70?(d-70)*.30:0)-up)*cut*(1-step(120,420,d))+cut*step(48,90,d)*(1-step(200,420,d))*34*(ridged(x/74+4,z/74,3)-.40);down+=Math.min(0,bed-down)*cut*(1-step(170,460,d))}
+  if(id===4)up=down=level-36 // open water all round
+  if(id>4)up=down=(id===5?Frost:Trail).land(id,x,z,d,lat,m,y,big,peak)
   const k=j*nx+i;H[k]=down+(up-down)*left;D[k]=d*(left>.5?-1:1)}
  // normals and a soft sun shadow, computed once
  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),lit=new Float32Array(n),S0=new V(...MOOD[id].sun).normalize()
@@ -99,12 +115,13 @@ function hills(id,level){
  const m=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...uni,soil:{value:soil},rock:{value:cliff},level:{value:level}},
   vertexShader:'attribute float lit;varying vec3 wp,n;varying float sh;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;n=normal;sh=lit;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}',
   fragmentShader:PANO+HAZE+`
-  varying vec3 wp,n;varying float sh;uniform sampler2D soil,rock;uniform vec3 sunDir,sunCol,amb,ground;uniform float level,snowAt;
+  varying vec3 wp,n;varying float sh;uniform sampler2D soil,rock;uniform vec3 sunDir,sunCol,amb,ground;uniform float level,snowAt,wild;
   void main(){vec3 N=normalize(n);vec3 ray=wp-cameraPosition;float dist=length(ray);ray/=dist;
   float a=texture2D(soil,wp.xz/173.).g,b=texture2D(rock,wp.zx/67.).g;vec3 g1=texture2D(soil,wp.xz/6.3).rgb,g2=texture2D(soil,wp.zx/29.).rgb;
   vec3 r1=texture2D(rock,vec2(wp.x+wp.z,wp.y*1.25)/19.).rgb,r2=texture2D(rock,vec2(wp.z-wp.x*.6,wp.y)/61.).rgb;
   float patchy=smoothstep(.05,.34,a+b*.5);
   vec3 meadow=mix(vec3(.050,.078,.022),vec3(.150,.150,.052),patchy)*(.55+2.6*mix(g1.g,g2.g,smoothstep(40.,190.,dist)));
+  meadow=mix(meadow,mix(vec3(.030,.052,.012),vec3(.075,.105,.026),patchy)*(.45+2.3*mix(g1.g,g2.g,.5)),wild);
   vec3 stone=(r1*.65+r2*.75)*vec3(1.35,1.38,1.40)+.015;
   float face=smoothstep(.80,.66,N.y+.34*(b-.22));
   vec3 base=mix(meadow,stone,face);base=mix(base,vec3(.30,.27,.21)*(.6+1.6*g1.g),smoothstep(3.2,.9,wp.y-level)*(1.-face*.6));
@@ -166,20 +183,21 @@ const quad=new T.PlaneGeometry(1,1)
 function forest(id,level){
  const snowAt=uni.snowAt.value
  const {at,D,H,nx,nz,x0,z0,CELL}=field,cells=new Map();let q=9001+id;const r=()=>(q=q*16807%2147483647)/2147483647
- const many=SMALL?5000:13000,M=new T.Matrix4,P=new V,Q=new T.Quaternion,Z=new V
- function plant(x,y,z,h){const k=r()<(id===2?.42:.14)?3:Math.floor(r()*3);if(k===3)h*=.72
-  M.compose(P.set(x,y-.5,z),Q,Z.set(h*(k===3?.80:.64)*(.85+.3*r()),h,k+1));const c=Math.floor(x/300)+':'+Math.floor(z/300);if(!cells.has(c))cells.set(c,[]);cells.get(c).push(M.clone())}
+ if(id===4||id===5)return
+ const many=(SMALL?5000:13000)*(id===6?1.9:1),M=new T.Matrix4,P=new V,Q=new T.Quaternion,Z=new V
+ function plant(x,y,z,h){const k=id===6?(r()<.12?3:Math.floor(r()*3)):r()<(id===2?.42:.14)?3:Math.floor(r()*3);if(k===3&&id<6)h*=.72;if(id===6)h*=1.05
+  M.compose(P.set(x,y-.5,z),Q,Z.set(h*(k===3||id===6?.80:.64)*(.85+.3*r()),h,k+1));const c=Math.floor(x/300)+':'+Math.floor(z/300);if(!cells.has(c))cells.set(c,[]);cells.get(c).push(M.clone())}
  for(let i=0,got=0;i<many*12&&got<many;i++){
   const u=r()*(nx-2),v=r()*(nz-2),k=(v|0)*nx+(u|0),d=D[k],x=x0+u*CELL,z=z0+v*CELL,y=at(x,z)
   if(y<level+3||(d<0?d>-50:d<70)||y>snowAt+20+40*r())continue
-  const slope=Math.hypot(H[k+1]-H[k],H[k+nx]-H[k])/CELL;if(slope>1.05||r()>1.12-abs(d)/900)continue
-  if(fbm(x/140+40,z/140,3)+.10*r()<(id===2?.45:.30))continue
+  const slope=Math.hypot(H[k+1]-H[k],H[k+nx]-H[k])/CELL;if(slope>(id===6?1.4:1.05)||r()>(id===6?Math.exp(-abs(d)/260)*1.5:1.12-abs(d)/900))continue;if(id===6&&abs(d)<260&&Trail.open(x,z))continue
+  if(fbm(x/140+40,z/140,3)+.10*r()<(id===2?.45:id===6?.12:.30))continue
   plant(x,y,z,9+r()*10);got++}
  // the bare upper verge between the roadside trees and the hills
- for(let m=circuit?0:-40;m<L;m+=id===2?4.2:2.1){const d=25+r()*21,a=angle(m);if(!id&&m>985&&m<2100&&d<33)continue;if(fbm(m/38,d/30+5,2)<(id===2?.40:.27)||Roads.at(id,m,14)||id===3&&m>2100&&m<3700&&r()<.6)continue
+ if(id<5)for(let m=circuit?0:-40;m<L;m+=id===2?4.2:2.1){const d=25+r()*21,a=angle(m);if(!id&&m>985&&m<2100&&d<33)continue;if(fbm(m/38,d/30+5,2)<(id===2?.40:.27)||Roads.at(id,m,14)||id===3&&m>2100&&m<3700&&r()<.6)continue
   const o=p(m,-d,1+(d-10)/34*(24+10*sin(m/60)));plant(o.x,o.y,o.z,8+r()*8)}
  for(const {q,h} of covers)for(let m=q.from+3;m<q.to-2;m+=1.1){const u=q.open?-10-52*r():(r()<.5?-1:1)*(5+58*r()),o=p(m,u);if(fbm(o.x/40,o.z/40,2)<.33||height(m)>snowAt-34&&r()<.7)continue;plant(o.x,h(m,u)-.4,o.z,8+r()*10)}
- const mat=new T.ShaderMaterial({uniforms:{...uni,leaf:{value:sprites}},alphaToCoverage:true,side:T.DoubleSide,
+ const mat=new T.ShaderMaterial({uniforms:{...uni,leaf:{value:id===6?Verdure.far.tex:sprites}},alphaToCoverage:true,side:T.DoubleSide,
   vertexShader:`varying vec2 uvs;varying vec3 wp;varying float tone,up;void main(){vec3 b=instanceMatrix[3].xyz;vec2 sc=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));float k=length(instanceMatrix[2].xyz)-1.;
   vec2 f=normalize(cameraPosition.xz-b.xz);float s=fract(b.x*.37+b.z*.71);wp=b+vec3(f.y,0.,-f.x)*position.x*sc.x+vec3(0.,(position.y+.5)*sc.y,0.);
   uvs=vec2((floor(k+.5)+.5+position.x*(s>.5?.98:-.98))*.25,uv.y);tone=.72+.5*fract(s*7.3);up=uv.y;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
@@ -248,11 +266,11 @@ function garage(studio,floor){
 function mood(mode){const [g,t,c]=LOOK[mode];garageView.gain.value=g;garageView.tint.value.set(...t);garageView.tile.value.set(...c)}
 
 // ---- per course and per frame ----
-function level(id){if(id===2)return 33;if(!Roads.LOOP[id])return height(L)-2.4
+function level(id){if(id===2)return 33;if(id===4)return 8;if(id>4)return 20;if(!Roads.LOOP[id])return height(L)-2.4
  let low=1e9;for(let m=0;m<L;m+=4)low=Math.min(low,height(m));return low-5} // Pine Ring: keep the lake below its lowest bend
 function enter(id){
- use(id);const m=MOOD[id];uni.sunDir.value.set(...m.sun).normalize();uni.sunCol.value.set(...m.sunCol);for(const k of ['amb','ground','deep','shallow'])uni[k].value.set(...m[k]);uni.glint.value=m.glint
- uni.snowAt.value=id===3?218:9999;covers=[];const y=level(id);hills(id,y);forest(id,y);return lake(y)}
+ use(id);const m=(dark?DARK:MOOD)[id];uni.sunDir.value.set(...m.sun).normalize();uni.sunCol.value.set(...m.sunCol);for(const k of ['amb','ground','deep','shallow'])uni[k].value.set(...m[k]);uni.glint.value=m.glint
+ uni.snowAt.value=id===3?218:id===5?-9999:9999;uni.wild.value=id===6?1:0;covers=[];const y=level(id);hills(id,y);forest(id,y);const o=lake(y);o.visible=id<5;return o}
 // ---- drifting snow: a small box of flakes that wraps around the camera ----
 const flakes=(()=>{const n=SMALL?1400:3600,v=new Float32Array(n*3);let q=311;const r=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<v.length;i++)v[i]=r()
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(v,3))
@@ -263,12 +281,27 @@ const flakes=(()=>{const n=SMALL?1400:3600,v=new Float32Array(n*3);let q=311;con
   fragmentShader:`uniform float expo;varying float fade;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.15,d)*fade*.78;if(a<.01)discard;gl_FragColor=vec4(vec3(.93,.95,1.)*min(expo,1.2),a);}`})
  const o=new T.Points(g,m);o.frustumCulled=false;o.visible=false;o.renderOrder=6;return o})()
 function weather(amount){flakes.visible=amount>.01;flakes.material.uniforms.snowing.value=amount}
-const tmp=new T.Color
+const tmp=new T.Color,tmp2=new T.Color
 function haze(dir,out){
- const h=panos[active]?.userData.haze;if(!h)return out;const u=((dir/(2*PI)+.5)%1+1)%1*64-.5,i=Math.floor(u);return out.copy(h[(i+64)%64]).lerp(tmp.copy(h[(i+65)%64]),u-i)}
+ const h=panos[shown]?.userData.haze;if(!h)return out;const u=((dir/(2*PI)+.5)%1+1)%1*64-.5,i=Math.floor(u);out.copy(h[(i+64)%64]).lerp(tmp.copy(h[(i+65)%64]),u-i)
+ const e=uni.eve.value;if(e.y>0){const q=uni.setting.value,side=(.5+.5*(sin(dir)*q.x-cos(dir)*q.z)/Math.hypot(q.x,q.z))**2,g=out.r*.3+out.g*.55+out.b*.15,glow=.34*side**5*(1-.75*e.x),warm=[[.80,1.30,1],[.58,.70,.36],[.66,.36,.08]]
+  out.setRGB(...['r','g','b'].map((c,j)=>{const v=out[c];return (v+((v*.48+g*.52)*(warm[j][0]+(warm[j][1]-warm[j][0])*side)+glow*warm[j][2]-v)*e.y)*(1+([.60,.70,1.12][j]-1)*e.x)}))
+  const n=paired>=0&&panos[face(paired,true)].userData.haze;if(n&&e.x>0)out.lerp(tmp.copy(n[(i+64)%64]).lerp(tmp2.copy(n[(i+65)%64]),u-i),e.x)}
+ return out}
+// ---- between day and night (src/dusk.js) ----
+let paired=-1;const duskTint={sunCol:[1.02,.50,.22],amb:[.80,.60,.72],ground:[.78,.58,.52],deep:[.95,.72,.80],shallow:[.95,.68,.70]}
+function pair(id){ // both views of a road at hand
+ if(paired>=0&&paired!==id){const t=panos[face(paired,true)];if(uni.pano.value!==t)t.dispose()}
+ paired=id;if(id<0){uni.panoN.value=null;uni.eve.value.set(0,0);return}
+ const t=uni.panoN.value=panos[face(id,true)];if(t.image)R.initTexture(t);const m=MOOD[id].sun;uni.noon.value.set(...m).normalize()}
+function dusk(id,{k,red,low,sun,moon}){
+ const D=MOOD[id],N=DARK[id],warm=id===2?red*.45:red;uni.eve.value.set(k,warm)
+ for(const key in duskTint){const a=D[key],b=N[key],t=duskTint[key],by=key==='sunCol';uni[key].value.set(...[0,1,2].map(i=>{const day=a[i]*(1+(t[i]-1)*warm);return by?day*sun+b[i]*moon:day+(b[i]-day)*k}))}
+ uni.glint.value=D.glint*(1+.7*red)*(1-k)+N.glint*k
+ const y=sun>0?D.sun[1]+(6-D.sun[1])*low:D.sun[1];uni.sunDir.value.set(D.sun[0],y,D.sun[2]).normalize();uni.setting.value.set(D.sun[0],D.sun[1]+(-1.5-D.sun[1])*low,D.sun[2]).normalize()}
 function lens(cam,heightPx){uni.pixel.value=heightPx/cam.fov}
 // What each kind of roadside object is worth drawing at, in the main view and in the wet-road mirror.
 function cull(parts,eye,mirror){for(const o of parts)if(o.isInstancedMesh){const q=mirror?o.userData.mirror:o.userData.reach,d=o.boundingSphere.center.distanceTo(eye)-o.boundingSphere.radius;o.visible=d<q
- if(o.userData.low)o.geometry=mirror||d>70?o.userData.low:o.userData.high}}
-return {gloss,load,has,get active(){return active},get ready(){return !!panos[active]?.userData.haze},ground:()=>field,flakes,weather,uni,sky:skyMesh,skyMat,enter,use,haze,lens,cull,garage,mood,level,set onReady(f){onReady=f}}
+ if(o.userData.low)o.geometry=mirror||d>(o.userData.swap||70)?o.userData.low:o.userData.high}}
+return {pair,dusk,skyUni:{pano:uni.pano,panoN:uni.panoN,eve:uni.eve,setting:uni.setting,noon:uni.noon,panoSize:uni.panoSize,pixel:uni.pixel},PANO,HAZE,END,gloss,load,has,get active(){return active},get ready(){return !!panos[shown]?.userData.haze},night(on){dark=!!on},get dark(){return dark},DARK,ground:()=>field,flakes,weather,uni,sky:skyMesh,skyMat,enter,use,haze,lens,cull,garage,mood,level,set onReady(f){onReady=f}}
 })()

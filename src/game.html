@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Drive X • Alpine Series</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Drive X</title>
 <!--@@SHARE@@--><link rel=icon type=image/png sizes=32x32 href="data:image/png;base64,@@BLOB_icon32@@"><link rel=icon type=image/svg+xml sizes=any href="data:image/svg+xml;base64,@@BLOB_iconsvg@@"><link rel=apple-touch-icon href=apple-touch-icon.png><meta name=theme-color content="#04080f"><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><meta name=apple-mobile-web-app-title content="Drive X"><style>html{background:#04080f}</style></head><body><script>
 // On a website the game can be put on the home screen like an app; a file opened by double click has no use for this.
 if(location.protocol.startsWith('http')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)
@@ -239,7 +239,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 --><!-- Drive X • Vehicle credits
-Models embedded as supplied. Runtime changes include scaling, placement, materials, custom plates, working dials, screens and mirrors, and a black and grey M5 interior with a redrawn badge. Model adaptations retain the respective licenses below.
+The 911 GT3 and M5 are embedded as supplied; the other three were changed as noted. Runtime changes include scaling, placement, materials, custom plates, working dials, screens and mirrors, and a black and grey M5 interior with a redrawn badge. Model adaptations retain the respective licenses below.
 
 2022 Porsche 911 GT3 (992)
 Ddiaz Design (https://sketchfab.com/ddiaz-design)
@@ -250,12 +250,41 @@ CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 Ddiaz Design (https://sketchfab.com/ddiaz-design)
 https://sketchfab.com/3d-models/2018-bmw-m5-785e6ad50fae4df5a4abb6a39fcc6fcc
 CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+2020 Porsche 911 Turbo S (992)
+"Porsche 911 with interior" by n.brizitskaya
+https://sketchfab.com/3d-models/porsche-911-with-interior-877b1bc1739f4a2bb65d62fd7ffd9f75
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changed: fewer triangles, new materials without textures, door closed, wheels and steering wheel made to turn.
+
+2017 Nissan GT-R (R35)
+"Nissan GTR R35" by Ciasny
+https://sketchfab.com/3d-models/nissan-gtr-r35-51c912a8310c4e00a82ad7673d84228a
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changed: fewer triangles, new materials without textures, dark windows, wheels made to turn, an interior drawn for this game.
+
+2018 Mercedes-AMG G 63
+"Mercedes-Benz G-Class G63 AMG" by pranav27
+https://sketchfab.com/3d-models/mercedes-benz-g-class-g63-amg-fa70ea228e5749c2b4951a895385b055
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changed: shorter wheelbase, new wheels, tyres, mirrors, side pipes, grille, front and rear lamps, new materials without textures, dark windows, an interior drawn for this game.
+
+1980s-style rally car ("Rally 31")
+From the snow rally pack supplied for this game: car, snow, ice, sky, mountains and branches were made with code.
+Its licence: "You may use and change all of it."
+Changed: spot lamps turned to the front, bumper, grille, fog lamps and towing eye added, fewer triangles, light worked out per point. Not a model of a real car.
+
+2007 Land Rover Defender 110
+"Land Rover Defender 110" by meeww
+https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changed: fewer triangles, new materials without textures, panels that faced inwards turned round, wheels made to turn, dashboard and screens drawn for this game.
  -->
 <style>
 body{margin:0;background:#182436;color:white;font:700 13px Arial;letter-spacing:2px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 canvas{position:absolute;inset:0;z-index:-2}body:before{pointer-events:none;content:'';position:absolute;inset:0;background:linear-gradient(#14233973,transparent 23%,transparent 68%,#08122199);z-index:-1}
 aside,header,main,nav{position:absolute}header{left:4vw}header,aside{top:5vh}aside{right:4vw;text-align:right}b{font:italic 1000 32px Arial;letter-spacing:-1px}em{color:#ffd463}small{display:block;font-size:10px;margin:7px 0}main,nav{bottom:2vh;left:50%;transform:translateX(-50%);white-space:nowrap}button{font:inherit;color:white;letter-spacing:1px;background:#142335aa;border:1px solid #ffffff60;border-radius:6px;padding:12px;cursor:pointer;touch-action:none}button:active{background:#ef9333}#go{background:#ffcd50;color:#172030;padding:15px 26px;border:none}nav{display:none}dialog{background:#112030ed;color:white;border:none;text-align:center;border-radius:16px;padding:40px}dialog::backdrop{background:#15213355}i{display:block;height:4px;background:#ffffff55;margin-top:12px;width:19vw}u{display:block;background:#ffce50;height:100%;width:0} @media(pointer:coarse),(max-width:740px){nav{display:flex;width:94%;justify-content:space-between;bottom:2vh}main{bottom:auto;top:24vh}#keys{display:none}b{font-size:21px}small{letter-spacing:1px}button{padding:10px}}
-body.driver:before{background:linear-gradient(#14233966,transparent 17%)}.driver aside{top:1.4vh;right:2vw;display:flex;gap:12px;align-items:center}.driver aside b{font-size:19px}.driver aside small{display:none}.driver aside button{padding:6px 11px}.driver main{bottom:auto;top:3vh;background:#101c25a1;border-radius:9px;padding:8px 14px}.driver main small{font-size:9px;letter-spacing:1px}.driver #go{padding:10px 18px}.driver header b{font-size:23px}.driver header{text-shadow:0 2px 6px #111} @media(max-aspect-ratio:1/1){.driver header{top:11vh}.driver main{top:22vh}}</style>
+body.driver #speedo,body.driver #guide{display:none!important}body.driver:before{background:linear-gradient(#14233966,transparent 17%)}.driver aside{top:1.4vh;right:2vw;display:flex;gap:12px;align-items:center}.driver aside b{font-size:19px}.driver aside small{display:none}.driver aside button{padding:6px 11px}.driver main{bottom:auto;top:3vh;background:#101c25a1;border-radius:9px;padding:8px 14px}.driver main small{font-size:9px;letter-spacing:1px}.driver #go{padding:10px 18px}.driver header b{font-size:23px}.driver header{text-shadow:0 2px 6px #111} @media(max-aspect-ratio:1/1){.driver header{top:11vh}.driver main{top:22vh}}</style>
 <style>
 #load{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 100%,#214052,#09111c 66%);display:grid;place-content:center;text-align:center;z-index:20}
 #load i{width:220px;overflow:hidden}#load u{width:40%;animation:run 1.1s infinite alternate ease-in-out}@keyframes run{to{transform:translateX(150%)}}
@@ -298,12 +327,10 @@ nav button{padding:0;width:clamp(48px,12vw,95px);height:clamp(58px,13vh,92px)}
 #orientation{z-index:999;background:radial-gradient(ellipse at 72% 24%,#1c354d,#060b14 80%);text-align:center}
 html.upright dialog[open]{visibility:hidden}html.upright dialog::backdrop{background:transparent}#orientation svg{display:block;width:100px;margin:0 auto 30px}
 #orientation b{font-size:38px}#orientation p{font-size:17px;color:#cfdeee;letter-spacing:.5px}
-#shop #driverBtn{padding:7px 12px;max-width:min(17vw,174px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase;color:var(--ice);border-left:1px solid #90a9ce66;letter-spacing:1px}
-#driverBtn:before{content:'✎ ';font:16px Arial}
 @media(max-height:460px){#pilotForm{gap:10px}#pilotForm input{padding:9px 13px;margin-top:5px}#pilotForm button{font-size:18px}}
 @media(max-height:260px){#pilotForm{gap:4px}#pilotForm b{display:none}}
-@media(max-width:720px){#shop #driverBtn{max-width:16vw;padding:6px 5px}#shop .top button{font-size:10px;letter-spacing:.5px;padding:6px 5px}#shop .top b{font-size:22px}}
-@media(max-width:520px){#shop #driverBtn{max-width:10vw}#shop .top button{font-size:9px;padding:4px;letter-spacing:0}}
+@media(max-width:720px){#shop .top button{font-size:10px;letter-spacing:.5px;padding:6px 5px}#shop .top b{font-size:22px}}
+@media(max-width:520px){#shop .top button{font-size:9px;padding:4px;letter-spacing:0}}
 </style>
 <div id=orientation hidden><div><svg viewBox="0 0 110 96" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-36 55 48)" stroke="#fff"><rect x="17" y="26" width="76" height="44" rx="7"/><path d="M86 42v12"/></g><path stroke="#daff39" d="M22 38Q22 9 54 7M45 1l10 6-8 9M87 57Q87 86 57 89M64 94l-9-5 8-9"/></svg><b>ROTATE <em>TO DRIVE</em></b><p>Turn your phone sideways for Drive X.</p></div></div>
 <script>/*@@FILES@@*/</script><!--@@ENTRY@@-->requestAnimationFrame(loadingFrame)
@@ -333,8 +360,8 @@ em,#shop em{color:var(--y)}button{border-radius:2px;transition:background .18s}b
 #shop #model{font-size:clamp(45px,6.5vw,120px);display:block;line-height:.95;margin:10px 0 16px;text-transform:uppercase}
 #shop #spec{color:#bfcbd6;font-size:13px;letter-spacing:.4px}
 #shop .eyebrow{font-size:12px;letter-spacing:3px;color:var(--y)}
-#shop .stats{margin:24px 0;width:min(23vw,300px)}.stats div{display:flex;justify-content:space-between;font-size:12px;padding:8px 0;border-bottom:1px solid #b8d0e93b}
-.stats span{color:var(--ice)}
+
+
 #shop label{pointer-events:auto;font-size:11px;letter-spacing:2px;color:#b6c3d4;display:block}
 #tag{margin-top:7px;display:block;background:#0b1420db;color:white;border:1px solid #7991aa;border-left:3px solid var(--y);padding:9px 12px;width:150px;font:bold 16px Road;text-transform:uppercase;letter-spacing:2px}
 #shop #choices{left:5%;right:5%;bottom:6%;width:auto;display:flex;align-items:center;gap:12px}
@@ -348,8 +375,8 @@ em,#shop em{color:var(--y)}button{border-radius:2px;transition:background .18s}b
 dialog{border-radius:3px;border-top:4px solid var(--y);background:#08101bf7}
 #resume,#restart{border-color:#c3daeb66}
 #shop .top>div{pointer-events:auto}
-@media(max-height:580px){#shop .summary{top:19%}#shop #model{font-size:42px;margin:4px 0 7px}#shop .stats{margin:8px 0}.stats div{padding:3px 0;font-size:10px}#shop #spec{font-size:11px}#tag{font-size:12px;padding:5px;width:125px}#shop #choices button{height:39px;min-width:40px;padding:4px}#shop #choices #race{font-size:19px;padding:0 25px;min-width:112px}#shop .top{top:2%}#shop #choices{bottom:3%}#shop #routeInfo p{font-size:11px;margin:4px 0}}
-@media(max-aspect-ratio:1/1){.selecting #shop{background:linear-gradient(#050814ad,transparent 45%,transparent 61%,#050814ed)}#shop .summary{top:14%;width:91%}#shop #model{font-size:48px;margin:5px 0}#shop .top button{padding:8px 6px;font-size:10px}#shop #spec{font-size:12px}#shop .stats{position:fixed;bottom:17%;left:5%;width:41%;margin:0}.stats div{font-size:10px}#shop label{position:fixed;bottom:18%;right:5%}#tag{width:125px;font-size:13px}#shop #choices{gap:5px}#shop #choices button{min-width:42px;height:42px;padding:5px}#shop #choices #race{font-size:18px;padding:0 21px;min-width:106px}#shop #routeInfo p{margin:3px 0;font-size:12px}#shop #routeInfo strong{font-size:17px}}
+@media(max-height:580px){#shop .summary{top:19%}#shop #model{font-size:42px;margin:4px 0 7px}#shop #spec{font-size:11px}#tag{font-size:12px;padding:5px;width:125px}#shop #choices button{height:39px;min-width:40px;padding:4px}#shop #choices #race{font-size:19px;padding:0 25px;min-width:112px}#shop .top{top:2%}#shop #choices{bottom:3%}#shop #routeInfo p{font-size:11px;margin:4px 0}}
+@media(max-aspect-ratio:1/1){.selecting #shop{background:linear-gradient(#050814ad,transparent 45%,transparent 61%,#050814ed)}#shop .summary{top:14%;width:91%}#shop #model{font-size:48px;margin:5px 0}#shop .top button{padding:8px 6px;font-size:10px}#shop #spec{font-size:12px}#shop label{position:fixed;bottom:18%;right:5%}#tag{width:125px;font-size:13px}#shop #choices{gap:5px}#shop #choices button{min-width:42px;height:42px;padding:5px}#shop #choices #race{font-size:18px;padding:0 21px;min-width:106px}#shop #routeInfo p{margin:3px 0;font-size:12px}#shop #routeInfo strong{font-size:17px}}
 </style>
 <style>
 #shop .top .tabset{display:flex;align-items:center}
@@ -370,47 +397,47 @@ dialog{border-radius:3px;border-top:4px solid var(--y);background:#08101bf7}
 #shop #aiLabel[hidden]{display:none}
 #specs{width:min(490px,84vw);padding:23px;text-align:left;max-height:82dvh;overflow-y:auto;touch-action:pan-y;font:600 16px/1.42 Road;letter-spacing:.25px}
 #specs *{touch-action:pan-y}#specs h2{margin:8px 0 4px;font:italic 900 31px Race}#specs #specClose{float:right;padding:7px 12px}#specs a,#specs small{color:var(--ice)}#specs p{margin:6px 0 11px}#specs dl{display:grid;grid-template-columns:1fr auto;gap:6px;margin:12px 0}#specs dd{font-size:17px;color:#e1ff75;text-align:right;margin:0}#specs dt{color:#cdd9e7}#specs details{border-top:1px solid #657183;margin-top:14px;padding-top:12px}#specs summary{cursor:pointer;color:var(--y)}
-@media(max-width:1000px){#shop .top button{font-size:11px;padding:7px}#shop .stats{margin:8px 0}#shop #tune{top:13%;left:2%;max-height:69%}}
-@media(max-height:510px){#shop #vehicle .stats{display:none}#shop .carBtns{margin:5px 0}#shop .carBtns button{padding:4px 7px}#shop #tune{top:14%;padding:9px;max-height:67%}#shop #tune .swatch{height:24px}}
+@media(max-width:1000px){#shop .top button{font-size:11px;padding:7px}#shop #tune{top:13%;left:2%;max-height:69%}}
+@media(max-height:510px){#shop .carBtns{margin:5px 0}#shop .carBtns button{padding:4px 7px}#shop #tune{top:14%;padding:9px;max-height:67%}#shop #tune .swatch{height:24px}}
 @media(max-aspect-ratio:1/1){#shop .top{left:3%;right:3%}#shop .top button{font-size:10px;letter-spacing:.7px;padding:6px 4px}#shop .top b{font-size:20px}
-#shop .stats{margin:0;bottom:16%}#shop #tune{width:auto;top:auto;left:4%;right:4%;bottom:14%;max-height:36%;padding:12px}#tune .paints{grid-template-columns:repeat(10,1fr);gap:5px}#shop #tune .swatch{height:28px}#tune .presets{margin:4px 0}#shop #choices{bottom:4%}#shop #tune .tgrid{grid-template-columns:repeat(2,1fr)}#shop #tune label{margin:5px 0}
+#shop #tune{width:auto;top:auto;left:4%;right:4%;bottom:14%;max-height:36%;padding:12px}#tune .paints{grid-template-columns:repeat(10,1fr);gap:5px}#shop #tune .swatch{height:28px}#tune .presets{margin:4px 0}#shop #choices{bottom:4%}#shop #tune .tgrid{grid-template-columns:repeat(2,1fr)}#shop #tune label{margin:5px 0}
 #shop #vehicle label{bottom:16%}#shop .carBtns{margin-top:6px}#shop #model{font-size:36px}}
-@media(max-width:360px){#shop .top button{font-size:9px;padding:5px 3px;letter-spacing:0}#shop .stats span{letter-spacing:0}#shop .stats div{letter-spacing:0}}
-@media(max-height:695px) and (min-aspect-ratio:1/1){#shop #vehicle .stats{margin:5px 0}#shop #vehicle .stats div{padding:4px 0}#shop .summary{top:19%}#shop #model{margin:4px 0 6px}}
+@media(max-width:360px){#shop .top button{font-size:9px;padding:5px 3px;letter-spacing:0}}
+@media(max-height:695px) and (min-aspect-ratio:1/1){#shop .summary{top:19%}#shop #model{margin:4px 0 6px}}
 #shop #tune #groups{display:flex;justify-content:space-between;gap:6px;margin:8px 0 12px}#shop #groups button{color:#adbfce;flex:1;letter-spacing:1px;border:none;border-bottom:2px solid #395268;background:transparent}#shop #groups [aria-pressed=true]{color:white;border-color:var(--y)}#shop #tune .tools button{flex:auto}
 #bmwColors:not([hidden]){display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:10px 0 13px}#shop #bmwColors button.swatch{border-radius:50%;height:auto;padding:0;aspect-ratio:1}#shop #tune .tgrid label{margin:5px 0}#shop #group2 button{background:#15293c}
 #shop #tune.tiny{font-size:13px}
 @media(max-height:510px){#shop #tune{width:clamp(215px,31vw,300px);padding:10px;max-height:70%}#shop #tune .presets{margin:7px 0}#shop #tune button{padding:6px 4px}#shop #tune #groups{margin:3px 0 6px}#shop #tune b{line-height:25px;font-size:21px}#shop #tune .swatch{height:21px}#shop #tune #bmwColors .swatch{height:auto;padding:0}#tune input,#tune select{height:26px;font-size:13px}}
 </style>
-<dialog id=specs><button id=specClose>Close</button><div id=specContent></div></dialog>
+<dialog id=specs><button id=specClose type=button></button><div id=specContent></div></dialog>
 
 <div id=shop><div id=tune hidden>
-<b id=tuneName></b><button class=done id=saveLook>Done</button>
+<b id=tuneName></b><button class=done id=saveLook type=button></button>
 
 <div id=groups><button data-group=0>PAINT</button><button data-group=1>DETAILS</button><button data-group=2>CABIN</button></div>
 <div id=group0><div class=presets id=presets><button id=redRS>RS · Red</button><button id=iceRS>RS · Ice silver</button></div>
 <label>BODY <span id=paintName></span></label><div id=bmwColors hidden></div><div id=colors class=paints></div>
-<div class=tgrid><label>Custom paint<input id=picker type=color value="#ef2832"></label><label>Finish<select id=finish><option value=default>Factory</option><option value=gloss>Gloss</option><option value=metal>Metallic</option><option value=satin>Satin</option></select></label><label>Studio light<select id=lightSet><option value="studio">Studio</option><option value="day">Daylight</option><option value="night">Night</option></select></label><label>Roof<select id=roofFinish><option value="body">Body color</option><option value="carbon">Carbon weave</option></select></label></div></div><div id=group1 hidden><div class=tgrid><label>Wheels<select id=rims><option value="">Factory</option><option value="#b51d19">Guards red</option><option value="#c59953">California gold</option><option value="#bac1c9">Silver</option><option value="#292a30">Satin black</option><option value="#525763">Dark silver</option></select></label><label>Rim border<select id=edgeTint><option value="">Standard</option><option value="#f61609">Red</option><option value="#fafafa">White</option><option value="#e9bc60">Gold</option><option value="#151515">Black</option></select></label><label>Brake calipers<select id=calipers><option value="">Factory</option><option value="#efbb0a">Yellow</option><option value="#e21d0a">Red</option><option value="#0b1014">Black</option><option value="#9eff05">Acid green</option></select></label><label>Side graphics<select id=sideArt><option value=none>None</option><option value=rs>GT3 RS</option><option value=name>Model name</option><option value=bars>Speed bars</option></select></label><label>Stripe color<input id=decal type=color value="#d42117"></label><label>Hood & roof<select id=hood><option value=off>Clean</option><option value=single>Center stripe</option><option value=dual>Twin stripes</option></select></label></div></div><div id=group2 hidden><div class=tgrid><label>Cabin accents<input type=color id=trimColor value="#ee2029"></label><label>3D upholstery<input type=color id=cabinSeat value="#414246"></label></div><div class=presets><button id=driverCam>Dashboard</button><button id=seatCam>Seats</button></div></div><div class=tools><button id=compare>Compare</button>
+<div class=tgrid><label>Custom paint<input id=picker type=color value="#ef2832"></label><label>Finish<select id=finish><option value=default>Factory</option><option value=gloss>Gloss</option><option value=metal>Metallic</option><option value=satin>Satin</option></select></label><label>Studio light<select id=lightSet><option value="studio">Studio</option><option value="day">Daylight</option><option value="night">Night</option></select></label><label>Roof<select id=roofFinish><option value="body">Body color</option><option value="carbon">Carbon weave</option></select></label></div></div><div id=group1 hidden><div class=tgrid><label>Wheels<select id=rims><option value="">Factory</option><option value="#b51d19">Guards red</option><option value="#c59953">California gold</option><option value="#bac1c9">Silver</option><option value="#292a30">Satin black</option><option value="#525763">Dark silver</option></select></label><label>Rim border<select id=edgeTint><option value="">Standard</option><option value="#f61609">Red</option><option value="#fafafa">White</option><option value="#e9bc60">Gold</option><option value="#151515">Black</option></select></label><label>Brake calipers<select id=calipers><option value="">Factory</option><option value="#efbb0a">Yellow</option><option value="#e21d0a">Red</option><option value="#0b1014">Black</option><option value="#9eff05">Acid green</option></select></label><label>Side graphics<select id=sideArt><option value=none>None</option><option value=rs>GT3 RS</option><option value=name>Model name</option><option value=bars>Speed bars</option></select></label><label>Stripe color<input id=decal type=color value="#d42117"></label><label>Hood & roof<select id=hood><option value=off>Clean</option><option value=single>Center stripe</option><option value=dual>Twin stripes</option></select></label></div></div><div id=group2 hidden><div class=tgrid><label>Cabin accents<input type=color id=trimColor value="#ee2029"></label><label>3D upholstery<input type=color id=cabinSeat value="#414246"></label></div><div class="tools views" role=group aria-label="Look at"><button id=driverCam aria-pressed=true>Dashboard</button><button id=seatCam aria-pressed=false>Seats</button></div></div><div class=tools><button id=compare>Compare</button>
 <button id=resetLook>Reset</button> <button id=sideView>Side view</button></div>
 </div>
-<div class=top><b>DRIVE <em>X</em></b><div class=tabset><button id=garageTab class=active>GARAGE</button><button id=routeTab>LEVELS</button><button id=raceTab>RACE</button><button id=customTab>CUSTOMIZE</button><button id=padsOpen aria-label="Controls settings" title="Controls settings"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M3 6h4M12 6h9M3 12h10M18 12h3M3 18h4M12 18h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>CONTROLS</span></button><button id=helpTab>HELP</button><button id=driverBtn>Driver</button></div></div>
-<div class=summary><div id=vehicle><div class=eyebrow id=className></div><strong id=model></strong><div id=spec></div><div class=carBtns><button id=specBtn>CAR DETAILS ↗</button><button id=roundOpen type=button>360° VIEW</button></div><div class=stats><div>POWER BAND<span id=power></span></div><div>HANDLING<span id=grip></span></div></div><button id=plateBtn type=button title="Change the number plate"><canvas id=plateChip width=354 height=80></canvas>EDIT PLATE</button></div>
+<div class=top><b>DRIVE <em>X</em></b><div class=tabset><button id=homeTab class=active>HOME</button><button id=garageTab>GARAGE</button><button id=routeTab>LEVELS</button><button id=setOpen aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M10.300 3h3.400l.5 2.600 1.900 1.100 2.500-.9 1.700 2.900-2 1.700v2.200l2 1.700-1.700 2.900-2.500-.9-1.900 1.100-.5 2.600h-3.400l-.5-2.600-1.900-1.100-2.500.9-1.700-2.900 2-1.700v-2.200l-2-1.700 1.700-2.900 2.500.9 1.900-1.100z"/><circle cx="12" cy="11.500" r="3"/></svg></button></div></div>
+<button id=goBack type=button class=exit hidden><svg viewBox="0 0 24 24" aria-hidden=true><path d="M14.500 5 7.500 12l7 7"/></svg><span>BACK</span></button><div id=pickTabs role=group aria-label="Choose for this run" hidden><button type=button data-to=race>ROAD</button><button type=button data-to=mode>RACE</button></div><div class=summary><div id=vehicle><div class=eyebrow id=className></div><strong id=model></strong><button id=carGo type=button aria-label="Change car" title="Change car"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M9 4l8 8-8 8"/></svg></button><div id=spec></div><div id=carWait role=status hidden></div><div class=carBtns><button id=specBtn type=button>DETAILS</button><button id=roundOpen type=button>360° VIEW</button><button id=paintBtn type=button>PAINT</button></div><div id=bars></div><button id=plateBtn type=button title="Change the number plate"><canvas id=plateChip width=354 height=80></canvas>EDIT PLATE</button></div>
 <div id=routeInfo hidden><div class=eyebrow>TIME TRIAL · 3.20 KM</div><b>LAKE RUN</b><p><strong>01 &nbsp; CEDAR PASS</strong><br>0.00 km · Forest switchbacks</p><p><strong>02 &nbsp; VALLE ROSA</strong><br>1.00 km · Hillside village</p><p><strong>03 &nbsp; LAKE AZZURRO</strong><br>2.10 km · Waterfront sprint</p></div></div>
 <style>
 
 
 
 
-@media(max-height:590px){}
 @media(max-aspect-ratio:1/1){#routeInfo p{display:inline}#routeInfo p br{display:none}#routeInfo p strong{font-size:14px}#routeInfo{line-height:1.1}#shop #routeInfo p{font-size:10px}}
-</style><div id=setup hidden><label>ROAD<select id=course><option value=0>Lake Run</option><option value=1>Pine Ring</option><option value=2>Sunset Bay</option><option value=3>Summit Pass</option></select></label><label>MODE<select id=mode><option value=0>Time trial</option><option value=1>Race · 4 cars</option><option value=2>Duel · 1 rival</option><option value=3>Free drive</option></select></label><label id=aiLabel>LEVEL<select id=difficulty><option value=0>Beginner</option><option value=1 selected>Easy</option><option value=2>Medium</option><option value=3>Hard</option></select></label><label>LAPS<select id=laps><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
-<div id=perks hidden></div><button id=nextUp type=button></button><div id=choices><div id=raceSteps><button type=button data-page=garage>1 · CAR</button><button type=button data-page=race>2 · TRACK</button><button type=button data-page=mode>3 · RACE</button></div><button id=prev aria-label="Previous car">◀</button><button id=next aria-label="Next car">▶</button><button id=race>NEXT ❯</button></div></div>
+</style><div id=setup hidden><label>ROAD<select id=course><option value=0>Lake Run</option><option value=1>Pine Ring</option><option value=2>Sunset Bay</option><option value=3>Summit Pass</option><option value=4>Midnight Bridge</option><option value=5>Frostline</option><option value=6>Monsoon Trail</option></select></label><label>TIME<select id=daytime><option value=0>Day</option><option value=1>Night</option><option value=2>Day to night</option></select></label><label>MODE<select id=mode><option value=0>Time trial</option><option value=1>Race · 4 cars</option><option value=2>Duel · 1 rival</option><option value=3>Free drive</option><option value=4>Clean weave</option><option value=5>Crystal</option><option value=6>Bomb</option><option value=7>One streak</option><option value=8>Sprint</option><option value=9>Breakaway</option><option value=10>Rally</option></select></label><label>TRAFFIC<select id=crowd><option value=0>None</option><option value=1 selected>Light</option><option value=2>Busy</option></select></label><label id=aiLabel>LEVEL<select id=difficulty><option value=0>Beginner</option><option value=1 selected>Easy</option><option value=2>Medium</option><option value=3>Hard</option></select></label><label>LAPS<select id=laps><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+<div id=perks hidden></div><div id=deck hidden><div id=worlds role=group aria-label="Three ways to play"></div></div><div id=lineup role=group aria-label="Cars" hidden></div><div id=choices><button id=prev type=button aria-label="Previous car"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M15 4l-8 8 8 8"/></svg></button><button id=next type=button aria-label="Next car"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M9 4l8 8-8 8"/></svg></button><div id=gas><button id=getIn type=button><svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 21V10.500L10.500 3H19v18zM5 11h14M14.500 15H17"/></svg><span>GET IN</span></button><button id=race type=button aria-describedby=ticket><span>START</span><svg viewBox="0 0 40 24" aria-hidden=true><path d="M4 3l9 9-9 9M16 3l9 9-9 9M28 3l9 9-9 9"/></svg></button><p id=ticket></p></div></div></div>
 <style>
 #guide{position:fixed;left:3vw;top:4vh;pointer-events:none;color:white;display:grid;grid-template-columns:clamp(110px,11.7vw,183px) auto;gap:12px;align-items:start;filter:drop-shadow(0 2px 5px #08111d65)}
 body.selecting #guide,body:not(.selecting) header{display:none}
 #guide #mini{width:100%;height:auto;position:static;z-index:1;border-radius:50%;background:#08111ed9;border:2px solid #c9e6e878;box-shadow:inset 0 2px 20px #020610}
 #guide #callout{margin-top:clamp(4px,1.6vh,16px);font:600 clamp(13px,1.05vw,19px)/1.2 Road;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px #000c,0 0 9px #0008;white-space:nowrap}
 #guide #callout[hidden]{display:none}#guide #turnArrow{font:bold 1.25em Arial;color:var(--y);margin-right:.4em}
+#guide #callout[data-light=wait] #turnArrow{color:#ff4a34}#guide #callout[data-light=go],#guide #callout[data-light=go] #turnArrow{color:#5cf0ac}
 #guide #callout.alert,#guide .alert #turnArrow{color:#ff9270}
 
 
@@ -458,21 +485,27 @@ body:not(.selecting) aside button{background:#08121fbd;font-size:12px;padding:10
 <div id=curtain hidden><small>LOADING COURSE</small><b id=preparing></b><i><u></u></i></div>
 <div id=guide><canvas id=mini width=320 height=320 aria-label="Live course map"></canvas><div id=callout hidden><span id=turnArrow></span><span id=turnText></span></div></div>
 <style>/*@@RACECSS@@*/
-/*@@CAREERCSS@@*/</style><div id=finale hidden></div><div id=boostVeil></div><div id=toast hidden></div><ol id=standings hidden aria-label="Race standings"></ol><div id=topMid><div id=speedo aria-label=Speed><small id=gear></small><b id=speed>000</b><em>KM/H</em><div id=revBand><div id=revs></div></div><div id=clock><b id=time>00:00.00</b><span><small id=best></small><small id=pace></small></span></div></div><div id=raceHUD hidden></div><div id=zoomTag hidden></div><div id=slideHUD hidden><b>DRIFT</b><i><u></u></i></div><div id=goalHUD hidden></div><div id=nos hidden aria-label=Nitro><span id=nosFill></span></div><div id=zoneCard hidden></div><div id=count hidden><div class=lamps><i></i><i></i><i></i></div><b></b></div></div><div id=swipeUp hidden><svg viewBox="0 0 48 60" fill=none stroke=currentColor stroke-width=7 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 24 24 7l18 17"/><path d="M6 40 24 23l18 17"/><path d="M6 56 24 39l18 17"/></svg><b>SWIPE UP</b><span>NITRO</span></div><div id=dip></div><div id=round role=group aria-label="360° view of the car" hidden><b id=roundCar></b><p><span class=deskOnly>DRAG TO TURN · SCROLL TO ZOOM</span><span class=touchOnly>DRAG TO TURN · PINCH TO ZOOM</span></p><button id=roundShut type=button>✕ CLOSE</button></div><header><b><em>///</em> DRIVE X</b><small id=region>CEDAR PASS</small></header>
+/*@@CAREERCSS@@*/
+/*@@HOMECSS@@*/</style><div id=finale hidden></div><div id=boostVeil></div><div id=alarm aria-hidden=true></div><div id=toast hidden></div><ol id=standings hidden aria-label="Race standings"></ol><div id=topMid><div id=speedo aria-label=Speed><small id=gear></small><b id=speed>000</b><em>KM/H</em><div id=revBand><div id=revs></div></div><div id=clock><b id=time>00:00.00</b><span><small id=best></small><small id=pace></small></span></div></div><div id=raceHUD hidden></div><div id=zoomTag hidden></div><div id=slideHUD hidden><b>DRIFT</b><i><u></u></i></div><div id=goalHUD hidden></div><div id=notes hidden aria-live=off></div><div id=tally hidden role=status></div><div id=pops aria-hidden=true></div><div id=nos hidden aria-label=Nitro><span id=nosFill></span></div><div id=zoneCard hidden></div><div id=count hidden><div class=lamps><i></i><i></i><i></i></div><b></b></div></div><div id=swipeUp hidden><svg viewBox="0 0 48 60" fill=none stroke=currentColor stroke-width=7 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 24 24 7l18 17"/><path d="M6 40 24 23l18 17"/><path d="M6 56 24 39l18 17"/></svg><b>SWIPE UP</b><span>NITRO</span></div><div id=dip></div><div id=sit role=group aria-label="Getting into the car" tabindex=-1 hidden><b id=sitCar></b><span id=sitSay class=ghostly role=status></span><button id=sitSkip type=button>SKIP<svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><p id=sitHint><span class=deskOnly>DRAG TO LOOK AROUND</span><span class=touchOnly>SWIPE TO LOOK AROUND</span></p><button id=sitOut class=exit type=button><svg viewBox="0 0 24 24" aria-hidden=true><path d="M14.500 5 7.500 12l7 7"/></svg><span>GET OUT</span></button><div id=sitStart><button id=sitGo type=button aria-describedby=sitWhat><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3v8M6.500 6.500a8 8 0 1 0 11 0"/></svg><span>START ENGINE</span></button><p id=sitWhat></p></div></div><div id=round role=group aria-label="360° view of the car" hidden><b id=roundCar></b><p><span class=deskOnly>DRAG TO TURN · SCROLL TO ZOOM</span><span class=touchOnly>DRAG TO TURN · PINCH TO ZOOM</span></p><button id=roundShut type=button></button></div><header><b><em>///</em> DRIVE X</b><small id=region>CEDAR PASS</small></header>
 <aside><button id=song hidden></button><button id=mute aria-label="Sound effects">SFX</button><button id=cam title="Switch camera (C)">C · Cockpit 360°</button> <button id=pause aria-label=Pause>Ⅱ</button></aside>
 <main id=intro style="text-align:center"><button id=go>START RUN &nbsp; ▶</button><small id=keys>WASD / ARROWS · SPACE HANDBRAKE · C VIEW · ESC PAUSE</small></main>
 <style>
-#shop .top #padsOpen{padding:5px 10px;display:flex;align-items:center;color:white;gap:6px}
-#padsOpen svg{width:21px;height:21px}
 #padPause{margin:10px 5px 0 0}
-@media(max-width:1080px){#padsOpen span{display:none}#shop .top #padsOpen{padding:5px 7px}}
-@media(max-width:620px){#shop #driverBtn{max-width:60px}#shop .top{left:2%;right:2%}#shop .top button{padding:4px;font-size:9px}#shop #padsOpen svg{width:17px}}
+@media(max-width:620px){#shop .top{left:2%;right:2%}#shop .top button{padding:4px;font-size:9px}}
 #drivePad{position:fixed;inset:0;transform:none;pointer-events:none;margin:0;width:100%;height:100%;z-index:7;display:none!important}
 body.withPads:not(.selecting) #drivePad,body.padEdit #drivePad{display:block!important}
 #drivePad>div{display:contents}
 #drivePad button[data-k]{position:absolute!important;pointer-events:auto;width:var(--pw)!important;height:var(--ph)!important;left:var(--px);top:var(--py);opacity:var(--po);touch-action:none;user-select:none;padding:0;-webkit-user-select:none;transform:scale(var(--pz));transform-origin:0 0;}
-#drivePad .steer{display:grid;place-items:center;background:linear-gradient(160deg,#122339db,#08101ce6);border-radius:24%;border:1px solid #d5edff75;box-shadow:inset 0 1px 1px #fff4,0 3px 4px #03081277}
-#drivePad .steer.held{background:linear-gradient(150deg,#e8ff74,#b7ed29);box-shadow:0 0 21px #caff464f;color:#09121b}
+#drivePad .steer{display:grid;place-items:center;color:#fff;background:#0a16266b;border-radius:26%;border:1.5px solid #e6f3ff8c;transition:background .1s}
+#drivePad .steer svg,#drivePad .thumb svg{filter:drop-shadow(0 1px 3px #000a)}
+#drivePad .steer.held{background:var(--y);border-color:var(--y);color:#09121b}
+#drivePad .thumb{background:none;border:0;border-radius:50%;cursor:grab}#drivePad .thumb svg{display:block;width:100%;height:100%;pointer-events:none}
+#drivePad .thumb.held .mark{fill:#fff}#drivePad .slider{border-radius:999px;background:#0a16266b;border:1.5px solid #e6f3ff8c;overflow:hidden;color:#ffffffb8}
+#drivePad .slider *{position:absolute;pointer-events:none}#drivePad .slider svg{inset:0;width:100%;height:100%}#drivePad .slider i{left:50%;top:50%;width:50%;height:5px;margin-top:-2.500px;border-radius:3px;background:var(--y);transform-origin:left;transform:scaleX(calc(var(--at,0)*.72))}
+#drivePad .slider u{--d:calc(var(--ph) - 15px);left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;background:linear-gradient(#fff,#cfdae4);box-shadow:0 2px 6px #0009;transform:translateX(calc(var(--at,0)*(var(--pw) - var(--ph))/2))}#drivePad .slider.held u{background:var(--y)}
+.ways{display:flex;gap:5px}.ways[hidden]{display:none}.ways button{display:grid;place-items:center}.ways svg{display:block;width:26px;height:26px}
+#padDock .ways button{padding:3px 0 4px;width:56px;min-height:46px;align-content:center;font-size:11px;line-height:1;letter-spacing:.2px;gap:1px}#padDock .ways [aria-pressed=true]{border-color:var(--y);color:var(--y);background:#1d2b12}#padDock .ways svg{height:22px}
+@media(max-width:700px){#padDock .ways button{width:46px;font-size:10px}#padDock .padRow b{display:none}}
 #drivePad .steer svg{width:51%;height:58%;fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
 #drivePad .steer:nth-of-type(2) svg{transform:scaleX(-1)}
 #drivePad .steer.held svg{width:45%}
@@ -511,7 +544,7 @@ body.padEdit #drivePad .moving{cursor:grabbing;z-index:3}
 <div id=padDock role=dialog aria-label="Driving controls" hidden>
 <div class=padRow><b>CONTROLS</b>
 <select id=padLayout aria-label="Control layout"><option value=pair>Arrows on left</option><option value=split>Split steering</option><option value=swap>Arrows on right</option><option value=custom disabled>Custom</option></select>
-<select id=padSteer class=touchOnly aria-label="Steering"><option value=tilt>Tilt</option><option value=arrows>Arrows</option></select><select id=padGas class=touchOnly aria-label="Gas"><option value=auto>Auto gas</option><option value=pedal>Gas pedal</option></select>
+<div id=padSteer class="touchOnly ways" role=group aria-label="Steering"></div><select id=padGas class=touchOnly aria-label="Gas"><option value=auto>Auto gas</option><option value=pedal>Gas pedal</option></select>
 <button id=padMove title="Move settings panel" aria-label="Move settings panel">⇅</button>
 <button id=padReset>Reset</button><button id=padCancel>Cancel</button><button id=padSave>Save</button></div>
 <div class=ranges>
@@ -521,11 +554,11 @@ body.padEdit #drivePad .moving{cursor:grabbing;z-index:3}
 <label id=tiltRow>Tilt <output id=tiltRead></output><input id=tiltPad type=range min=50 max=180 step=5><i id=tiltMeter><u></u></i></label>
 <label>Chase zoom <output id=zoomRead></output><input id=zoomPad type=range min=60 max=160 step=5></label>
 </div>
-<div class=padHint><select id=padTarget aria-label="Adjust opacity and size for"><option value=all>All buttons</option><option value=ArrowLeft>Left</option><option value=ArrowRight>Right</option><option value=Space>Slide</option><option value=ArrowDown>Brake</option><option value=ArrowUp>Gas</option></select>
+<div class=padHint><select id=padTarget aria-label="Adjust opacity and size for"><option value=all>All buttons</option><option value=ArrowLeft>Left</option><option value=ArrowRight>Right</option><option value=Wheel>Wheel</option><option value=Slider>Slider</option><option value=Space>Drift</option><option value=ArrowDown>Brake</option><option value=ArrowUp>Gas</option></select>
 <span id=padHelp>Drag buttons to move</span>
-<label class=touchOnly><input id=padSlide type=checkbox> Slide</label></div>
+<label class=touchOnly><input id=padSlide type=checkbox> Drift button</label></div>
 </div>
-<nav id=drivePad aria-label="Driving controls"><div><button data-k=ArrowLeft class=steer aria-label="Steer left"><svg viewBox="0 0 36 32"><path d="M17 4L5 16l12 12M6 16h25"/></svg></button> <button data-k=ArrowRight class=steer aria-label="Steer right"><svg viewBox="0 0 36 32"><path d="M17 4L5 16l12 12M6 16h25"/></svg></button></div><style>
+<nav id=drivePad aria-label="Driving controls"><div><button data-k=ArrowLeft class=steer aria-label="Steer left"><svg viewBox="0 0 36 32"><path d="M22 4L10 16l12 12"/></svg></button> <button data-k=ArrowRight class=steer aria-label="Steer right"><svg viewBox="0 0 36 32"><path d="M22 4L10 16l12 12"/></svg></button></div><style>
 #feet{align-items:flex-end;gap:clamp(5px,1.15vw,12px);--size:clamp(94px,25vh,138px)}
 #feet button{position:relative;border:none;background:none;padding:0;display:grid;place-items:end stretch;color:#fff;width:clamp(74px,12vw,124px);height:var(--size);font:italic 900 clamp(13px,2vw,19px) Race,Arial;letter-spacing:.4px;touch-action:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
 #feet button *{pointer-events:none;box-sizing:border-box}
@@ -551,11 +584,11 @@ body.padEdit #drivePad .moving{cursor:grabbing;z-index:3}
 @media(prefers-reduced-motion:reduce){#feet .shoe{transition:none}}
 </style>
 <div id=feet>
-<button id=hand data-k=Space aria-label="Handbrake to slide"><span class=shoe><svg viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3Q1 13 10 23M34 3Q43 13 34 23"/><circle cx="22" cy="13" r="10"/><path d="M22 8v6m0 4v.2" stroke-width="3"/></svg><span class=pedalText>SLIDE</span></span></button>
+<button id=hand data-k=Space aria-label="Handbrake to drift"><span class=shoe><svg viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3Q1 13 10 23M34 3Q43 13 34 23"/><circle cx="22" cy="13" r="10"/><path d="M22 8v6m0 4v.2" stroke-width="3"/></svg><span class=pedalText>DRIFT</span></span></button>
 <button id=pedal data-k=ArrowDown aria-label="Brake, hold at a stop to reverse"><span class=shoe><span class=grip><span></span><span></span><span></span></span><span class=pedalText id=brakeText>BRAKE</span></span></button>
 <button id=throttle data-k=ArrowUp aria-label="Accelerator"><span class=shoe><span class=grip><span></span><span></span><span></span><span></span></span><span class=pedalText id=gasText>GAS</span></span></button>
 </div>
-</nav>
+<div><button data-k=Wheel class="thumb wheel" aria-label="Steering wheel"><svg viewBox="0 0 200 200" aria-hidden=true><path d="M46 167A86 86 0 1 1 154 167Z" fill="none" stroke="#04080ecc" stroke-width="27" stroke-linejoin="round"/><path d="M46 167A86 86 0 1 1 154 167Z" fill="none" stroke="#1d2835" stroke-width="20" stroke-linejoin="round"/><path d="M19 72A86 86 0 0 0 23 138M181 72A86 86 0 0 1 177 138" fill="none" stroke="#3a4a5b" stroke-width="20" stroke-linecap="round"/><path d="M42 172A92.500 92.500 0 1 1 158 172" fill="none" stroke="#ffffff52" stroke-width="1.800"/><path d="M27 91l46-5v29l-43 1zM173 91l-46-5v29l43 1zM85 124h30l-6 35H91z" fill="#121b26" stroke="#ffffff2e" stroke-width="1.500" stroke-linejoin="round"/><path class=mark d="M92 4h16v21H92z" fill="#daff39"/><circle cx="100" cy="101" r="31" fill="#0b121b" stroke="#ffffff42" stroke-width="1.500"/><path d="M90 88h7l4 9 7-9h7l-11 13 9 14h-7l-5-10-8 10h-7l12-14z" fill="#daff39"/></svg></button><button data-k=Slider class="thumb slider" aria-label="Steering slider"><svg viewBox="0 0 230 74" fill=none stroke=currentColor stroke-width=5 stroke-linecap=round stroke-linejoin=round preserveAspectRatio="xMidYMid meet" aria-hidden=true><path d="M27 25L15 37l12 12M203 25l12 12-12 12"/></svg><i></i><u></u></button></div></nav>
 <style>
 input,textarea{-webkit-user-select:text;user-select:text}
 #support{box-sizing:border-box;width:min(490px,94vw);max-height:88dvh;padding:24px;text-align:left;letter-spacing:.25px;font:600 16px/1.38 Road,Arial;user-select:text;overscroll-behavior:contain;touch-action:pan-y}
@@ -564,35 +597,44 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #support #report{background:var(--y);color:#09131c}#support #dismiss{float:right;padding:7px 12px}
 #pauseHelp{margin-top:10px}#support button{font:600 14px Road}#support h3{font:600 15px Road;letter-spacing:.06em;color:var(--y);margin:16px 0 2px}#support h3+p,#support p{margin:5px 0;line-height:1.45}.helpDo{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}#support .helpDo button{background:#17283a;border:1px solid #4d6479;color:#fff;padding:9px 12px;clip-path:none}
 @media(max-width:480px){#shop .top button{padding:8px 4px;letter-spacing:1px;font-size:10px}#support{padding:16px}#support b{font-size:24px}}
-</style><dialog id=support aria-labelledby=supportTitle><button id=dismiss autofocus>Close</button><b id=supportTitle>HELP <em>DRIVE X</em></b>
+</style><dialog id=settings aria-labelledby=setTitle><button id=setShut type=button></button><b id=setTitle>SETTINGS</b><div class=setDo><button id=setPads type=button>CONTROLS</button><button id=setPlate type=button>NUMBER PLATE</button><button id=setName type=button>DRIVER NAME</button><button id=setHelp type=button>HELP &amp; CREDITS</button></div><div id=setRows></div></dialog><dialog id=support aria-labelledby=supportTitle><button id=dismiss type=button autofocus></button><b id=supportTitle>HELP <em>DRIVE X</em></b>
 <div class=helpDo><button id=tryAgain type=button><span class=deskOnly>SHOW THE </span>CONTROLS</button><button id=filmAgain type=button><span class=deskOnly>WATCH THE </span>INTRO</button><button id=homeAgain type=button hidden>ADD TO HOME SCREEN</button></div>
-<dl class=touchOnly id=quick><dt>Steer</dt><dd>Tilt the phone</dd><dt>Gas</dt><dd>Automatic</dd><dt>Brake</dt><dd>Hold BRAKE</dd><dt>Look round</dt><dd>Swipe in the cockpit</dd><dt>Zoom</dt><dd>Pinch in the chase view</dd><dt>Drift</dt><dd>Hold the road in a bend, let go to boost</dd><dt>Nitro</dt><dd>Swipe up when SWIPE UP shows, from level 2</dd><dt>360° view</dt><dd>Tap the car in the garage, or Pause</dd><dt>Music</dt><dd>♪ button in Free drive</dd><dt>Stars</dt><dd>3 per level</dd><dt>Perks</dt><dd>Fit 2 under Levels</dd><dt>Buttons</dt><dd>Pause, then Controls</dd><dt>Sound</dt><dd>Pause, then Sound</dd><dt>Full screen</dt><dd id=fullHelp>Tap DRIVE or RESUME</dd></dl>
+<dl class=touchOnly id=quick><dt>Steer</dt><dd>Tilt, wheel, slider or arrows, under Settings, Controls</dd><dt>Gas</dt><dd>Automatic</dd><dt>Brake</dt><dd>Hold BRAKE</dd><dt>Look round</dt><dd>Swipe in the cockpit</dd><dt>Zoom</dt><dd>Pinch in the chase view</dd><dt>Drift</dt><dd>Hold the road in a bend, let go to boost</dd><dt>Nitro</dt><dd>Swipe up when SWIPE UP shows, from level 2</dd><dt>360° view</dt><dd>Swipe sideways while driving, or tap the car in the garage</dd><dt>Music</dt><dd>♪ button in Free drive</dd><dt>Stars</dt><dd>3 per level</dd><dt>Perks</dt><dd>Fit 2 under Levels</dd><dt>Buttons</dt><dd>Pause, then Controls</dd><dt>Sound</dt><dd>Pause, then Sound</dd><dt>Full screen</dt><dd id=fullHelp>Tap START or RESUME</dd></dl>
 <div class=deskOnly><h3>Driving</h3>
 <p>Accelerate with W, brake with S, steer with A and D, or use the arrow keys. Hold S at a stop to reverse. Tap Space to slide the tail round a sharp bend. Press C to change the view and Esc to pause. In the cockpit, drag with the mouse to look all the way round.</p>
-<p>On a phone the car accelerates by itself and you steer by tilting it. Arrow buttons and a gas pedal are under Controls.</p>
+<p>On a phone the car accelerates by itself. Steer by tilting it, with a wheel, with a slider or with arrows: choose under Settings, Controls, where you can also add a gas pedal.</p>
 <p>The green line on the map is the road ahead, and orange dots are rivals. The small text beside it shows the next bend. Brake when it turns orange.</p>
 <h3>Levels, stars and perks</h3>
-<p>Finish a level to open the next one. Each level gives up to three stars, and stars raise your driver rank. Some levels unlock a perk, such as nitro or bigger brakes. You can fit two perks at a time on the Levels page.</p>
-<h3>Race</h3>
-<p>On the Race page every road is open. Pick one, then choose a time trial, a race against three rivals or a duel against one. Beginner, Easy, Medium and Hard set how fast the rivals are. Pine Ring and Sunset Bay are circuits with one to five laps.</p>
+<p>Finish a level to open the next one. Each level gives up to three stars, and stars raise your driver rank. Some levels unlock a perk, such as nitro or bigger brakes. You can fit two perks at a time under Levels.</p>
+<h3>Three ways to play</h3>
+<p>Choose one on the first page. Press it again to change the road, the time of day, the kind of race and the traffic or the rivals. Every road is open from the start. START begins beside your car: you get in and the engine starts. SKIP jumps over that, and Settings can turn it off.</p>
+<p>Road Rush is the open highway: Midnight Bridge, fast traffic and lit nights. Village Mode is for the drive itself, along the lake, through forest and past small villages. Rally leaves the asphalt: Monsoon Trail has red mud, stones and streams, Frostline has snow and a frozen lake.</p>
+<h3>Rally</h3>
+<p>Every car runs alone against the clock, and the best time wins. Your co-driver shows the next bend, jump, stream or ice before you see it. Brake earlier than on asphalt, and let the tail slide a little.</p>
+<h3>Kinds of race</h3>
+<p>Beginner, Easy, Medium and Hard set how fast the rivals are. Pine Ring and Sunset Bay are circuits with one to five laps.</p>
+<p>Clean weave gives points for every car you pass, more for a close one. In Crystal one touch ends the run. In Bomb you have to stay above a speed. In One streak only your longest streak counts. Sprint is one kilometre from a standstill. In Breakaway you win by getting 150 metres ahead of three rivals.</p>
 <h3>Free drive</h3>
-<p>The fourth choice on the Race page has no clock, no rivals and no finish. The road goes on for as long as you like, nitro is always fitted, and music plays. Press M for the next song or to turn it off.</p>
+<p>Free drive has no clock, no rivals and no finish. The road goes on for as long as you like, nitro is always fitted, and music plays. Press M for the next song or to turn it off.</p>
+<p>Set the time to Day to night, and the sun goes down while you drive. With traffic on, a light on the village roads turns red now and then. Wait in the queue with the others.</p>
 <h3>360° view</h3>
-<p>Click the car in the garage, or press 360° view in the pause menu, to look at it from every side.</p>
+<p>Click the car in the garage, or press 360° view in the pause menu, to look at it from every side. While driving, drag the road sideways to swing the camera round the car.</p>
 <h3>Saved on this device</h3>
 <p>Your name, plate, car colors, controls, best times, levels and perks are kept in this browser. Each driver name has its own levels.</p>
 <h3>If something is slow or silent</h3>
-<p>Close other heavy tabs and try the bumper view. If the engine is silent, check the sound button (SFX on a computer, the pause menu on a phone) and your device volume.</p></div>
+<p>Under Settings, set Detail to Light or Off. Close other heavy tabs. If the engine is silent, check the sound button (SFX on a computer, the pause menu on a phone) and your device volume.</p></div>
 <p><button id=report>Create a problem report ↓</button><span class=deskOnly> It saves a text file on your device. Nothing is sent.</span></p>
-<details><summary>Credits & licenses</summary><p>911 GT3 and M5 engine sounds are cut from recordings supplied by the owner of this build. </p>
+<details><summary>Credits & licenses</summary><p>911 GT3 and M5 engine sounds are cut from recordings supplied by the owner of this build. The other cars use the same two sounds at their own revs.</p>
 <p>The supplied GT3 RS graphic is adapted for this personal build. The RS presets are visual changes to the 911 GT3. Drive X is an independent game.</p>
 <p>Rock Face 03, Asphalt 01, Pine Tree 01, Tree Small 02 and Forest Leaves 02 · Poly Haven · CC0. Tree materials by Rico Cilliers and Rob Tuytel.</p>
-<p>Models by <a href="https://sketchfab.com/ddiaz-design" target="_blank" rel="noopener">Ddiaz Design</a></p>
+<p>911 GT3 and M5 by <a href="https://sketchfab.com/ddiaz-design" target="_blank" rel="noopener">Ddiaz Design</a></p>
 <p><a href="https://sketchfab.com/3d-models/2022-porsche-911-gt3-992-ba01afbaf32846e598db315be3507db3" target="_blank" rel="noopener">2022 Porsche 911 GT3 (992)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
 <p><a href="https://sketchfab.com/3d-models/2018-bmw-m5-785e6ad50fae4df5a4abb6a39fcc6fcc" target="_blank" rel="noopener">2018 BMW M5</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Noncommercial use only. Share adaptations alike.</p>
+<p><a href="https://sketchfab.com/3d-models/porsche-911-with-interior-877b1bc1739f4a2bb65d62fd7ffd9f75" target="_blank" rel="noopener">Porsche 911 with interior</a> by n.brizitskaya · <a href="https://sketchfab.com/3d-models/nissan-gtr-r35-51c912a8310c4e00a82ad7673d84228a" target="_blank" rel="noopener">Nissan GTR R35</a> by Ciasny · <a href="https://sketchfab.com/3d-models/mercedes-benz-g-class-g63-amg-fa70ea228e5749c2b4951a895385b055" target="_blank" rel="noopener">Mercedes-Benz G-Class G63 AMG</a> by pranav27 · <a href="https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f" target="_blank" rel="noopener">Land Rover Defender 110</a> by meeww · all <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changed: fewer triangles, new materials; the G 63 also has new wheels, lamps, grille and mirrors.</p>
+<p>Rally 31, and the snow, ice, sky, mountains and trees of Frostline, come from the snow rally pack supplied for this game. They were made with code and may be used and changed freely. Rally 31 is not a model of a real car.</p>
 <p>Changes include scale, alignment, materials, wheel animation and plates. Adaptations retain each model’s license.</p>
 <p>Music in Free drive, from ccMixter, all <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>: <a href="https://ccmixter.org/files/airtone/56520" target="_blank" rel="noopener">nightWalk</a> by airtone · <a href="https://ccmixter.org/files/Kirkoid/43005" target="_blank" rel="noopener">Space Bazooka</a> by Kirkoid · <a href="https://ccmixter.org/files/cdk/17432" target="_blank" rel="noopener">Silence Await</a> by cdk, ft. oldDog. Changed: loudness evened out, files made smaller.</p>
-<p>Three.js · MIT<br>Barlow typefaces · The Barlow Project Authors · SIL OFL 1.1<br>Asphalt 01 · Poly Haven · CC0</p></details></dialog><dialog id=menu aria-labelledby=heading><div id=menuInfo><b id=heading></b><p id=result></p><p id=playing hidden></p><div id=award hidden></div><div id=board></div></div><div id=menuButtons><button id=nextLevel hidden>NEXT LEVEL ❯</button><button id=resume>RESUME</button><button id=restart>RESTART</button><button id=change>CHANGE CAR</button><button id=roundPause>360° VIEW</button><button id=padPause>CONTROLS</button><button id=sound></button><button id=pauseHelp>HELP &amp; CREDITS</button><button id=dashBack>BACK TO DASHBOARD</button></div></dialog>
+<p>Three.js · MIT<br>Barlow typefaces · The Barlow Project Authors · SIL OFL 1.1<br>Asphalt 01 · Poly Haven · CC0</p></details></dialog><dialog id=menu aria-labelledby=heading><div id=menuInfo><b id=heading></b><p id=result></p><p id=playing hidden></p><div id=award hidden></div><div id=board></div></div><div id=menuButtons><button id=nextLevel hidden>NEXT LEVEL ❯</button><button id=resume>RESUME</button><button id=restart>RESTART</button><button id=change>CHANGE CAR</button><button id=roundPause>360° VIEW</button><button id=padPause>CONTROLS</button><button id=sound></button><button id=setPause>SETTINGS</button><button id=pauseHelp>HELP &amp; CREDITS</button><button id=dashBack>BACK TO DASHBOARD</button></div></dialog>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -5405,18 +5447,20 @@ const Sharp=(()=>{
    if(rest>0){rest--;return}
    times.push(ms);if(times.length<40)return
    const typical=times.sort((a,b)=>a-b)[24];times=[]
-   if(typical>25){calm=0;if(level>LOW){top=Math.min(top,level*.98);set(level*(typical>40?.76:.87))}}
+   if(typical>25){calm=0;if(level<.88&&Lens.ease()){rest=50;return}if(level>LOW){top=Math.min(top,level*.98);set(level*(typical>40?.76:.87))}}
    else if(typical<17.6&&level<1&&++calm>=(level<top?6:16)){calm=0;top=Math.max(top,Math.min(1,level/.93));set(level/.93)}}} // a level that was too slow before gets another try only after a long smooth stretch
 })()
 onresize=()=>{R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<850?1.35:1.65)*Sharp.now);if(R.domElement.width!==Math.floor(innerWidth*R.getPixelRatio())||R.domElement.height!==Math.floor(innerHeight*R.getPixelRatio()))R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};onresize()
 S.fog=new T.FogExp2(0xc4d3da,.00115)
-S.add(new T.HemisphereLight(0xd2e5ff,0x8c8280,1.62))
+const heaven=new T.HemisphereLight(0xd2e5ff,0x8c8280,1.62);S.add(heaven)
 R.toneMapping=T.LinearToneMapping // exposure 1 looks exactly as before; tunnels raise it while the eye is used to the dark
 // Mirrors, reflections and the wet road need plain light, the screen needs finished colors. The library made a separate shader for each,
 // which doubled the time a phone needs to get them ready. Here one shader does both (four lines of the library above are changed for it): an exposure below 0 means "plain light".
-{let exposure=1;Object.defineProperty(R,'toneMappingExposure',{get:()=>R.getRenderTarget()?-1:exposure,set(v){exposure=v}})
+// Below -2 it means "plain light for the lens" (src/lens.js): the exposure counts, the finishing comes later.
+let filmNow=()=>0
+{let exposure=1;Object.defineProperty(R,'toneMappingExposure',{get:()=>{const to=R.getRenderTarget();return to?to===filmNow()?-2-exposure:-1:exposure},set(v){exposure=v}})
 const q=T.ShaderChunk;q.colorspace_pars_fragment='#ifndef TONE_MAPPING\nuniform float toneMappingExposure;\n#endif\n'+q.colorspace_pars_fragment
-q.tonemapping_fragment='#ifdef TONE_MAPPING\nif(toneMappingExposure>0.)gl_FragColor.rgb=toneMapping(gl_FragColor.rgb);\n#endif'
+q.tonemapping_fragment='#ifdef TONE_MAPPING\nif(toneMappingExposure>0.)gl_FragColor.rgb=toneMapping(gl_FragColor.rgb);else if(toneMappingExposure<-1.5)gl_FragColor.rgb=min(gl_FragColor.rgb*(-2.-toneMappingExposure),vec3(12.));\n#endif'
 q.colorspace_fragment='if(toneMappingExposure>0.)gl_FragColor=linearToOutputTexel(gl_FragColor);'}
 // Every car material can be shaded by the tunnel it is in: `cave` multiplies its light.
 T.ShaderLib.physical.uniforms.cave={value:new V(1,1,1)}
@@ -5448,8 +5492,9 @@ let L=3200,courseId=0,circuit=false,points=[],angle,height,sceneParts=[],roads=[
 function layout(id){
 courseId=id;circuit=Roads.LOOP[id];L=Roads.LENGTHS[id];points=[];angle=Roads.HEADING[id];height=Roads.HEIGHT[id]
 let x=0,z=0
-for(let s=-60;s<L+900;s++){let a=angle(s);points[s]=new V(x,height(s),z);x+=sin(a);z-=cos(a)}
+for(let s=id===4?-760:-60;s<L+900;s++){let a=angle(s);points[s]=new V(x,height(s),z);x+=sin(a);z-=cos(a)}
 }
+const room=()=>Roads.HALF[courseId],endless=()=>circuit||courseId===4 // how far from the middle a car can go · a road that joins up with its own beginning
 function p(s,w=0,h=0){if(circuit)s=((s%L)+L)%L;let n=Math.floor(s),a=angle(s);return points[n].clone().lerp(points[n+1],s-n).add(new V(w*cos(a),h,w*sin(a)))}
 layout(0)
 function mesh(g,m,parent=S){let o=new T.Mesh(g,m.isMaterial?m:new T.MeshStandardMaterial({color:m,flatShading:true}));parent.add(o);return o}
@@ -5607,6 +5652,13 @@ function forestDetail(crowns,conifers){
 /*@@UNPACK@@*/
 /*@@SCENERY@@*/
 /*@@STRUCTURES@@*/
+/*@@NIGHT@@*/
+/*@@DUSK@@*/
+/*@@LENS@@*/
+/*@@STRAIT@@*/
+/*@@FROST@@*/
+/*@@VERDURE@@*/
+/*@@TRAIL@@*/
 const sky=Scenery.sky;S.add(sky,Scenery.flakes)
 Scenery.onReady=()=>{dirty=true;lastGarage=-99}
 
@@ -5628,11 +5680,13 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.60,.66,.74),smoothstep(166.,188.,vTo
 #endif`)}
 // One course, built in steps: at once for a race, or bit by bit while the driver is still in the garage
 let built=-1
-function world(id){Later.finish();if(built!==id)for(const _ of roadwork(id));}
+// by day and by night it is another road: the lamps stand there only at night, and when the evening is on its way
+const atNight=()=>$('daytime').value==='1',evening=()=>$('daytime').value==='2'&&$('mode').value==='3',lampsHere=()=>atNight()||evening(),plan=id=>id+(lampsHere()?10:0)
+function world(id){Later.finish();if(built!==plan(id))for(const _ of roadwork(id));}
 function worldLater(id){const work=roadwork(id),step=()=>Later.add(work.next().done?prepareTrack:step);Later.add(step)}
 function*roadwork(id){
-built=id
-for(let o of sceneParts){S.remove(o);o.material.dispose();if(o.isInstancedMesh)o.dispose();if(o.geometry!==box)o.geometry.dispose();o.userData.high?.dispose();o.userData.low?.dispose();if(o.customDepthMaterial)o.customDepthMaterial.dispose();if(o.material.map&&![cliff,granite,asphalt,woodMap,soil,...Cave.keep].includes(o.material.map))o.material.map.dispose()}
+const night=lampsHere(),moonlit=atNight(),showing=[Scenery.active,Scenery.dark];built=plan(id);Night.forget()
+for(let o of sceneParts){S.remove(o);o.material.dispose();if(o.isInstancedMesh)o.dispose();if(o.geometry!==box)o.geometry.dispose();if(o.userData.shared!==true){o.userData.high?.dispose();o.userData.low?.dispose()}if(o.customDepthMaterial)o.customDepthMaterial.dispose();if(o.material.map&&![cliff,granite,asphalt,woodMap,soil,...Cave.keep,...Frost.keep,Verdure.atlas].includes(o.material.map))o.material.map.dispose()}
 sceneParts=[];roads=[];batches={};seed=47+id;layout(id)
 const before=new Set(S.children),rest=function*(){const keep=seed;yield;seed=keep}
 function strip(start,end,step,f,color,skip,across){if(circuit&&start===-50){start=0;end=L}let v=[],idx=[],colors=[],at=[],where=[],frost=[]
@@ -5641,8 +5695,8 @@ if(skip){for(let q of Roads.SPANS[id])for(let m of [q.from-16,q.from,q.to,q.to+1
 at.forEach((s,n)=>{let i=n*2;for(let j=0;j<2;j++){let o=f(s,j);v.push(...o.toArray());colors.push(...new T.Color(color).multiplyScalar(.94+.11*rand()).toArray());if(id===3&&skip)frost.push(Roads.step(-15,12,o.y-(j?0:1)-180+6*sin(s*.21+j*2)+5*sin(s*.057)));if(across)where.push(across(j),s,Roads.shade(id,s))}if(i&&!(skip&&skip((s+at[n-1])/2)))idx.push(i-2,i-1,i,i,i-1,i+1)})
 let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(idx);if(across)g.setAttribute('road',new T.Float32BufferAttribute(where,3));if(start===-900){for(let j=0;j<v.length;j+=3){let snow=Math.min(1,Math.max(0,(v[j+1]-152+14*sin(v[j+2]*.21))/36));for(let k=0;k<3;k++)colors[j+k]+=snow*1.12}g.setAttribute('color',new T.Float32BufferAttribute(colors,3))}g.computeVertexNormals();let road=color===0x42414a
 let verge=color===0x747e45||color===0x616443;if(road||verge||start===-900){let uv=[];for(let i=0;i<v.length/3;i++)uv.push((i%2)*(start===-900?4:1),(at[i>>1]-start)/step/(road?12:start===-900?29:4));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))}
-let o=mesh(g,new T.MeshStandardMaterial({map:road?asphalt:verge?soil:start===-900?granite:null,vertexColors:!road,roughness:road?.79:1,flatShading:false,side:T.DoubleSide}));if(verge){o.material.color.setRGB(1.82,2.12,1.99);o.material.bumpMap=soil;o.material.bumpScale=.041}o.receiveShadow=true;if(start===-50||start===0)roads.push(o)
-if(road){o.material.normalMap=roadNormal;o.material.normalScale.set(.23,.23);o.material.roughness=.61}if(road)o.material.onBeforeCompile=shader=>{
+let o=mesh(g,new T.MeshStandardMaterial({map:road?asphalt:verge?soil:start===-900?granite:null,vertexColors:!road,roughness:road?.79:1,flatShading:false,side:T.DoubleSide}));if(verge){o.material.color.setRGB(1.82,2.12,1.99);o.material.bumpMap=soil;o.material.bumpScale=.041}o.receiveShadow=true;if(start!==-900)roads.push(o)
+if(road){o.material.normalMap=roadNormal;o.material.normalScale.set(.23,.23);o.material.roughness=.61}if(road){o.material.defines={STANDARD:'',ROADBED:''};if(id===4)g.attributes.uv.array.forEach((x,i,a)=>{if(i%2===0)a[i]=x*1.57})}if(road)o.material.onBeforeCompile=shader=>{
 Cave.lit(shader);shader.uniforms.aggregate={value:paving};shader.uniforms.reflected={value:wet.texture}
 shader.vertexShader='varying vec4 clipPt;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nclipPt=gl_Position;')
 shader.fragmentShader='uniform sampler2D aggregate; uniform sampler2D reflected; varying vec4 clipPt;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
@@ -5654,14 +5708,19 @@ float ripple=texture2D(map,vMapUv*3.).r-.08;
 float tracks=pow(abs(sin(vMapUv.x*4.*3.14159)),6.);
 float zones=sin(vMapUv.y*3.6+sin(vMapUv.x*11.))+.65*cos(vMapUv.x*18.+vMapUv.y*3.)+.4*sin(vMapUv.x*51.+vMapUv.y*14.);
 float water=smoothstep(.55,1.34,zones+blemish*1.9+ripple*4.-tracks*.5);
-vec3 refl=texture2D(reflected,vec2(screen.x,1.-screen.y)+ripple*.051+(gravel.rg-.12)*.017).rgb/mix(1.,eye,vRoad.z);
+vec3 refl=min(texture2D(reflected,vec2(screen.x,1.-screen.y)+ripple*.051+(gravel.rg-.12)*.017).rgb,vec3(1.))/mix(1.,eye,vRoad.z);
 outgoingLight*=mix(vec3(.63),gravel*4.,.57)*(1.-tracks*.12);
-outgoingLight=mix(outgoingLight,refl,(.062+.52*water)*(1.-smoothstep(23.,65.,clipPt.w)));
+${Night.ROAD}outgoingLight=mix(outgoingLight,refl,(.062+.52*water)*(1.-smoothstep(23.,65.,clipPt.w)));
 
 #include <opaque_fragment>`)}
-else if(across)o.material.onBeforeCompile=Cave.lit
+else if(across){o.material.onBeforeCompile=Cave.lit;o.material.defines={STANDARD:'',LANE:''}}
 if(frost.length){g.setAttribute('frost',new T.Float32BufferAttribute(frost,1));o.material.onBeforeCompile=snowy}
 }
+if(id===4){
+yield*Strait.build(strip,night);yield*rest();Scenery.night(moonlit);const water=Scenery.enter(id);Strait.boats(water.position.y,night);Cave.build(id,moonlit);if(night){Night.lampPosts(id);Night.points()}
+if(garage){Scenery.night(showing[1]);Scenery.use(showing[0])}sceneParts=S.children.filter(o=>!before.has(o));batches={};return}
+if(id>4){Scenery.night(moonlit);Scenery.enter(id);yield*rest();yield*(id===5?Frost:Trail).build(strip,night);Cave.build(id,moonlit);if(night){Night.lampPosts(id);Night.points()}
+if(garage){Scenery.night(showing[1]);Scenery.use(showing[0])}sceneParts=S.children.filter(o=>!before.has(o));batches={};return}
 strip(-50,L+100,1,(s,j)=>p(s,j?5.3:-5.3),0x42414a,null,j=>j?5.3:-5.3)
 for(let r of [-1,1]){
 const bare=m=>{let q=Roads.at(id,m);return q&&!(q.open&&r>0)},fall=m=>{let q=Roads.at(id,m,r>0?16:0);return bare(m)||q&&!q.tunnel}
@@ -5696,7 +5755,7 @@ rock=boulder(5);const rockFar=boulder(2)
 for(let s=circuit?0:-40;s<(circuit?L:L+80);s++){
 let a=angle(s),pitch=Math.atan(height(s+1)-height(s)),span=Roads.at(id,s),high=id===3&&s>2150&&s<3750
 if(circuit&&!span?.tunnel&&s%2===0){let side=angle(s+8)>angle(s-8)?1:-1;put(box,s%4?0xd84332:0xf2f2e4,p(s,side*4.98,.045),.52,.083,2.04,a,pitch)}
-if(id===2&&!span&&s%38===0){put(box,0x354355,p(s,-5.58,3),.15,6,.15,a);put(box,0xffdb80,p(s,-5.58,6),.52,.21,.72,a)}
+if(id===2&&!span&&s%38===0){put(box,0x354355,p(s,-5.58,3),.15,6,.15,a);put(box,0xffdb80,p(s,-5.58,6),.52,.21,.72,a);if(night)Night.pane(p(s,-5.58,5.98),.54,.2,.74,a,0xffd590)}
 if(s%9===0&&!span?.tunnel)put(box,0xe0dac9,p(s,0,.017),.124,.014,3.25,a,pitch)
 if(!span){put(box,0x77736b,p(s,5.18,.72),.14,.22,1.09,a,pitch)
 for(let dy of [.625,.82])put(box,0xb1aaa2,p(s,5.144,dy),.171,.042,1.1,a,pitch);if(s%4===0)put(box,0x585563,p(s,5.19,.36),.13,.76,.15,a)
@@ -5712,11 +5771,9 @@ for(let j of [-1,1]){let o=p(s,r*5.3,1.7+j*.18);o.x-=.07*sin(a);o.z+=.07*cos(a);
 }}
 for(let i=circuit?0:-45;i<(circuit?L:L+40);i+=.32){
 if(Roads.at(id,i,.6)||id===3&&height(i)>178&&rand()<.8)continue
-let r=rand()>.6?1:-1
-put(grass,0xffffff,p(i,r*(5.45+rand()*1.7),.05),1.54,.32+rand()*.57,1,aGrass(i))}
-function aGrass(i){return angle(i)+sin(i*54)*.87}
+rand();rand();rand()} // flat cards of grass stood here; the draws keep everything else in its place. The grass now grows in Verdure.verge
 yield*rest()
-const shown=Scenery.active;let water=Scenery.enter(id);if(garage)Scenery.use(shown);yield*rest();Cave.build(id);yield*rest()
+Scenery.night(moonlit);let water=Scenery.enter(id);if(garage){Scenery.night(showing[1]);Scenery.use(showing[0])}yield*rest();Cave.build(id,moonlit);yield*rest()
 for(let r of [-1,1])put(box,0x222534,p(L,r*5,3),.4,6,.4,angle(L))
 for(let i=0;i<20;i++)for(let j=0;j<2;j++)put(box,(i+j)%2?0xffffff:0x191928,p(L,i*.5-4.75,5.5+j*.5),.51,.51,.2,angle(L))
 const crown=new T.PlaneGeometry(1,1,4,4),limb=new T.CylinderGeometry(.58,1,1,7)
@@ -5770,18 +5827,18 @@ for(let k of [-1,1])put(box,0x933f2c,P(10.9,H+.772,k*2.65),8.2,.31,6.108,a,k*.34
 put(box,0xb7714e,P(10.9,H+.45),7.54,1.15,6.45,a);put(box,0xad694c,P(12.4,H+1.95,1),.74,2.71,.82,a)
 for(let y=1.48;y<H-.44;y+=2.73)for(let z of [-3,0,3]){
 put(box,0xeee2c6,P(7.12,y,z),.18,1.84,1.48,a)
-put(box,0x293f45,P(7,y,z),.12,1.6,1.19,a)
+put(box,0x293f45,P(7,y,z),.12,1.6,1.19,a);if(night&&(i*7+z*5+Math.floor(y)*3)%5<3)Night.pane(P(6.93,y,z),.02,1.5,1.1,a,(i+z)%4?0xffc070:0xffe0b0)
 for(let k of [-1,1])put(box,0x335949,P(6.95,y,z+k*.937),.12,1.63,.52,a)
 put(box,0xf2dca9,P(6.935,y-.83,z),.32,.121,1.67,a)}
 put(box,0x625042,P(6.89,1.161,0),.17,2.34,1.5,a)
 put(box,0xd6c6ac,P(6,-.15),1.63,.54,15.94,a)
 put(box,0x292e35,P(5.85,2.33,5),.092,4.68,.1,a)
-put(box,0xffe5a1,P(5.85,4.7,5),.321,.48,.32,a)
+put(box,0xffe5a1,P(5.85,4.7,5),.321,.48,.32,a);if(night){Night.pane(P(5.85,4.7,5),.34,.5,.34,a,0xffcf88);Night.spark(P(5.85,4.7,5),0xffb35c,1.25)}
 put(box,0x282d33,P(5.85,5,5),.48,.11,.48,a)}
 }
-if(id!==1)for(let i=[2170,0,50,4600][id];i<L;i+=57){if(Roads.at(id,i,30))continue
+if(id!==1)for(let i=[2170,0,50,4600,0][id];i<L;i+=57){if(Roads.at(id,i,30))continue
 let b=p(i,68+rand()*94);b.y=water.position.y+.32
-put(box,0xfff4dc,b,3.2,1.24,8.34)
+put(box,0xfff4dc,b,3.2,1.24,8.34);if(night)Night.spark(b.clone().add(new V(0,3,0)),0xffd9a0,1.5)
 put(box,0x614b36,b.clone().add(new V(0,6,0)),.16,13,.16)
 for(let j=0;j<18;j++)put(box,0xffecd9,b.clone().add(new V(0,1+j*.625,2-j*.105)),.14,.642,4-j*.21)
 }
@@ -5798,13 +5855,15 @@ for(let i=circuit?0:-36;i<(circuit?L:L+25);i+=.71+rand()*1.52){
 let side=rand()>.55?1:-1
 if(!id&&i>992&&i<2100||Roads.at(id,i,1)||id===3&&height(i)>176&&rand()<.75)continue
 let scale=.43+rand()*.83
-for(let a of [0,1.52])put(bush,0xffffff,p(i,side*(5.78+rand()*.58),scale*.36+(side<0?.33:-.25)),scale*1.7,scale,1,angle(i)+a)
+rand();rand() // a flowering bush of two flat cards stood here, see Verdure.verge
 if(side<0)put(rock,0x756d5e,p(i,-6.56,.46),.42+rand()*.68,.33+rand()*.72,1.16,angle(i),rand())
 }
 yield*rest()
 for(let {g,list,colors} of buildBatches(batches,crown,bush,grass,pine)){let c=0xffffff;let o=new T.InstancedMesh(g,new T.MeshStandardMaterial({color:c,flatShading:true}),list.length);list.forEach((m,i)=>{o.setMatrixAt(i,m);o.setColorAt(i,new T.Color(colors[i]))});o.computeBoundingSphere();o.matrixAutoUpdate=false;if(g===limb){o.material.map=woodMap;o.material.flatShading=false;o.material.color.setScalar(9);o.material.bumpMap=woodMap;o.material.bumpScale=.07}
 if(g===rock){o.material.map=cliff;o.material.bumpMap=cliff;o.material.bumpScale=.85;o.material.color.setRGB(3.75,4.14,4.36);o.material.flatShading=false;if(id===3)o.material.onBeforeCompile=capped}
-if(g===bush||g===crown||g===pine||g===grass){o.material=new T.MeshBasicMaterial({map:g===bush?flower:g===crown?foliage:g===pine?needles:blades,alphaTest:.42,side:T.DoubleSide,color:g===pine?0xadd3bf:c});if(id===3&&(g===pine||g===grass))o.material.onBeforeCompile=capped;if(g===crown){o.material=new T.MeshLambertMaterial({map:foliage,side:T.DoubleSide,alphaTest:.36,color:new T.Color(c).multiplyScalar(1.65),emissive:0x141f08});o.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\ntransformedNormal=normalize(mix(transformedNormal,(viewMatrix*vec4(.25,1.,-.25,0.)).xyz,.72));')}}o.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:o.material.map,alphaTest:.42,side:T.DoubleSide})}o.castShadow=g!==grass;o.receiveShadow=true;[o.userData.reach,o.userData.mirror]=g===grass?[230,25]:g===bush?[330,55]:g===box?[1300,210]:g===rock?[1100,240]:[1300,300];if(g===rock){o.userData.high=rock;o.userData.low=rockFar}S.add(o)}
+if(g===bush||g===crown||g===pine||g===grass){o.material=new T.MeshBasicMaterial({map:g===bush?flower:g===crown?foliage:g===pine?needles:blades,alphaTest:.42,side:T.DoubleSide,color:g===pine?0xadd3bf:c});if(id===3&&(g===pine||g===grass))o.material.onBeforeCompile=capped;if(g===crown){o.material=new T.MeshLambertMaterial({map:foliage,side:T.DoubleSide,alphaTest:.36,color:new T.Color(c).multiplyScalar(1.65),emissive:0x141f08});o.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\ntransformedNormal=normalize(mix(transformedNormal,(viewMatrix*vec4(.25,1.,-.25,0.)).xyz,.72));')}}if(night)o.material.defines={FOLIAGE:''};Verdure.stir(o.material,g===crown?1:g===pine?.72:.35);o.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:o.material.map,alphaTest:.42,side:T.DoubleSide})}o.castShadow=g!==grass;o.receiveShadow=true;[o.userData.reach,o.userData.mirror]=g===grass?[230,25]:g===bush?[330,55]:g===box?[1300,210]:g===rock?[1100,240]:[1300,300];if(g===rock){o.userData.high=rock;o.userData.low=rockFar}S.add(o)}
+yield*Verdure.verge(id)
+if(night){Night.lampPosts(id);Night.points()}
 sceneParts=S.children.filter(o=>!before.has(o));batches={}
 }
 Scenery.use(0)
@@ -5815,32 +5874,47 @@ const red=new T.MeshBasicMaterial({color:0xff2310})
 let orbit=-2.43,elev=.22,drag=null,roll=0
 R.domElement.style.touchAction='none'
 // In the cockpit the head turns the full circle, without an end stop; one sweep across the picture is a little less than one turn
-R.domElement.onpointerdown=e=>{if(Drift.stray(e))return;Round.down(e);Drift.down(e);Zoom.down(e);Swipe.down(e);if((!drag||e.isPrimary)&&(view===1||view===4)){drag=[e.clientX,e.clientY,e.pointerId];R.domElement.setPointerCapture(e.pointerId)}}
+R.domElement.onpointerdown=e=>{if(Drift.stray(e))return;Round.down(e);Drift.down(e);Zoom.down(e);Swipe.down(e);if((!drag||e.isPrimary)&&(view===1||view===4||!garage&&state===1&&Swing.can())){drag=[e.clientX,e.clientY,e.pointerId,Swing.can()];R.domElement.setPointerCapture(e.pointerId)}}
 R.domElement.onpointermove=e=>{Zoom.move(e);if(Swipe.move(e)||Round.move(e))return;const slides=Drift.move(e);if(!drag||e.pointerId!==drag[2])return
  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag[0]=e.clientX;drag[1]=e.clientY;if(slides)return
- if(garage?cabinPreview:view===1){lookX=turnBy(lookX,dx*Math.max(.0035,5.4/innerWidth));lookY=Math.max(-1.05,Math.min(.95,lookY+dy*.005));lookRest=0}
+ if(Door.on&&!Door.seated)return
+ if(garage?cabinPreview||Door.on:view===1){lookX=turnBy(lookX,dx*Math.max(.0035,5.4/innerWidth));lookY=Math.max(-1.05,Math.min(.95,lookY+dy*.005));lookRest=0}
+ else if(drag[3]&&!garage)Swing.by(dx,dy)
  else if(view===4){orbit-=dx*.009;elev=Math.max(.03,Math.min(1.12,elev+dy*.006))}}
 R.domElement.onpointerup=e=>{Drift.up(e);Zoom.up(e);Swipe.up(e);Round.up(e)};R.domElement.onpointercancel=e=>{Drift.up(e,true);Zoom.up(e);Swipe.up(e);Round.up(e,true)}
 R.domElement.onlostpointercapture=e=>{if(drag&&e.pointerId===drag[2]){drag=null;dirty=true}}
 
 
 let lamp=texture(96,(ctx,n)=>{let grad=ctx.createRadialGradient(48,48,0,48,48,48);grad.addColorStop(0,'#ff3510');grad.addColorStop(1,'rgba(255,15,0,0)');ctx.fillStyle=grad;ctx.fillRect(0,0,n,n)})
-let contact=texture(128,(ctx,n)=>{let g=ctx.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"#000");g.addColorStop(.55,"#000d");g.addColorStop(1,"#0000");ctx.fillStyle=g;ctx.fillRect(0,0,n,n)});let shadow=mesh(new T.CircleGeometry(1,32),new T.MeshBasicMaterial({color:0x110d21,transparent:true,map:contact,opacity:.8}),car);shadow.rotation.x=-PI/2;shadow.scale.set(1.64,3.06,1);shadow.position.y=.045
+let contact=texture(128,(ctx,n)=>{let g=ctx.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"#000");g.addColorStop(.55,"#000d");g.addColorStop(1,"#0000");ctx.fillStyle=g;ctx.fillRect(0,0,n,n)});let shadow=mesh(new T.CircleGeometry(1,32),new T.MeshBasicMaterial({color:0x110d21,transparent:true,depthWrite:false,map:contact,opacity:.8}),car);shadow.rotation.x=-PI/2;shadow.scale.set(1.64,3.06,1);shadow.position.y=.045
 let lateral=0,spin=0,acc=0,corner=0,camAngle=angle(0),rpm=1100,gear=1
 let raceMode=false,lapCount=1,countdown=0,lapStart=0,lapTimes=[],lastSplit=0
-const courseNames=Roads.NAMES,lengths=Roads.LENGTHS,rivals=[],grid=[]
+const courseNames=Roads.NAMES,lengths=Roads.LENGTHS,rivals=[]
 let duel=false
 let roam=false,roamed=0,dipped=0 // free drive: no clock, no rivals, no finish · metres of the rounds already driven · how dark the picture is while the road starts again
-const finishAt=()=>roam?Infinity:L*lapCount
+const loops=()=>roam||Rules.endless,finishAt=()=>loops()?Infinity:Rules.length||L*lapCount // a run without end · where the run ends
 function recordKey(){return 'dx4_'+[courseId,lapCount,+raceMode+(duel?'d':''),choice].join('_')+(raceMode?'_'+['b',0,1,2][tier]:'')}
 function courseLabel(){return Roads.zone(courseId,s)}
 function settings(){const id=+$('course').value
-$('aiLabel').classList.toggle('idle',![1,2].includes(+$('mode').value));$('laps').disabled=!Roads.LOOP[id];if(!Roads.LOOP[id])$('laps').value=1
+$('aiLabel').classList.toggle('idle',![1,2,9].includes(+$('mode').value));$('laps').disabled=!Roads.LOOP[id];if(!Roads.LOOP[id])$('laps').value=1
 Career.draw()}
-$('course').onchange=()=>{$('laps').value=Roads.LOOP[+$('course').value]?2:1;settings()};$('mode').onchange=settings;$('difficulty').onchange=()=>{if(['0','3'].includes($('mode').value))$('mode').value='1';settings()}
+$('course').onchange=()=>{$('laps').value=Roads.LOOP[+$('course').value]?2:1;settings()};$('mode').onchange=settings;$('difficulty').onchange=()=>{if(!['1','2','9','10'].includes($('mode').value))$('mode').value='1';settings()}
 /*@@RACE@@*/
 /*@@CAREER@@*/
+/*@@HOME@@*/
+/*@@SIGNAL@@*/
+/*@@JAM@@*/
+/*@@RULES@@*/
+/*@@RALLY@@*/
 let tier=1,planTimer=0
+// A sprint ends in the middle of the road, so it brings its own finish
+const Sprint=(()=>{let arch=null
+function place(){if(arch)arch.visible=false;const m=Rules.length;if(!m)return
+ if(!arch){arch=new T.Group();const dark=new T.MeshStandardMaterial({color:0x222534,roughness:.7}),a=new T.MeshStandardMaterial({color:0xffffff,roughness:.7}),b=new T.MeshStandardMaterial({color:0x191928,roughness:.7});arch.userData={dark,a,b};S.add(arch)}
+ arch.clear();const wide=room()+1.25,{dark,a,b}=arch.userData,n=Math.round(wide*2/.52);for(const r of [-1,1]){const o=new T.Mesh(box,dark);o.scale.set(.3,6.7,.3);o.position.set(r*wide,3.3,0);arch.add(o)}
+ for(let i=0;i<n;i++)for(let j=0;j<2;j++){const o=new T.Mesh(box,(i+j)%2?a:b);o.scale.set(wide*2/n,.52,.2);o.position.set((i+.5)*wide*2/n-wide,6.1+j*.52,0);arch.add(o)}
+ arch.position.copy(p(m));arch.rotation.y=-angle(m);arch.visible=true}
+return {place,hide(){if(arch)arch.visible=false}}})()
 const clamp=T.MathUtils.clamp
 /*@@MUSIC@@*/
 /*@@ROUND@@*/
@@ -5849,10 +5923,14 @@ const driverProfiles=[
  {name:'NOVA',color:0xf7ba18,power:239,drive:8.6,lat:12.1,stop:11.8,reaction:.22,style:1.1,model:1},
  {name:'FLUX',color:0x00aea5,power:211,drive:8.05,lat:13.25,stop:12.55,reaction:.17,style:1.02,model:1}]
 // The further a run goes, the faster every car gets: a quarter more speed after 3 km. Grip and brakes grow with it, but less.
-const swell=d=>roam?0:.25*clamp(d/3000,0,1)
+const swell=d=>roam||Rules.on?0:.25*clamp(d/3000,0,1)
 const human={i:-1,finished:false},field=[human]
-function rivalModel(i){
- const cfg=driverProfiles[i],m=cfg.model,root=new T.Group(),pivots=[],clone=imports[m].clone(),colors=new Map()
+// the right headlight of each car: across, up, along (forward is -)
+let ownLights
+// On snow all three drive the rally car, each with its own start number.
+const RIVAL={0:{plaque:[.516,2.265],lamps:[.672,.73,2.21]},1:{plaque:[.855,2.367],lamps:[.695,.839,2.39]},5:{plaque:[.505,2.012],lamps:[.62,.81,1.95]}}
+function rivalModel(i,m){
+ const cfg={...driverProfiles[i],model:m},look=RIVAL[m],root=new T.Group(),pivots=[],clone=imports[m].clone(),colors=new Map()
  clone.visible=true;root.add(clone)
  for(let axle of axles)if(axle.index===m){
   let hub=clone.children[imports[m].children.indexOf(axle.pivot)]
@@ -5860,8 +5938,9 @@ function rivalModel(i){
  }
  clone.traverse(o=>{
   if(!o.isMesh)return
+  if(/^Num_/.test(o.material.name))o.visible=o.material.name==='Num_'+['08','17','56'][i]
   if(o.name==='brakeColor')o.visible=false;
-  if(o.material===plateMaterial||o.userData.live){o.visible=false;return}
+  if(o.material===plateMaterial||o.material===plateFront||o.userData.live){o.visible=false;return}
   let stockMaterial=kits[m].find(k=>k.m===o.material);if(stockMaterial)o.material=stockMaterial.original
   if(/CarPaint_Max|2022Paint_Material/.test(o.material.name)){
    if(!colors.has(o.material)){let q=o.material.clone();q.color.setHex(cfg.color);colors.set(o.material,q)}
@@ -5871,22 +5950,26 @@ function rivalModel(i){
  root.add(shadow.clone())
  let plateTex=texture(192,(c,n)=>{c.fillStyle='#171d24';c.fillRect(0,0,n,n);c.fillStyle='#ffffff';c.font='bold 49px Arial';c.textAlign='center';c.scale(1,3);c.fillText(cfg.name,96,49)})
  let plaque=mesh(new T.PlaneGeometry(.45,.111),new T.MeshBasicMaterial({map:plateTex}),root)
- plaque.position.set(0,[.516,.855][m],[2.265,2.367][m])
+ plaque.position.set(0,...look.plaque)
  let lamps=new T.SpriteMaterial({map:lamp,transparent:true,blending:T.AdditiveBlending,depthWrite:false})
  for(let r of [-1,1]){
-  let light=new T.Sprite(lamps);light.position.set(r*[.672,.695][m],[.73,.839][m],[2.21,2.39][m])
+  let light=new T.Sprite(lamps);light.position.set(r*look.lamps[0],look.lamps[1],look.lamps[2])
   light.scale.set(.92,.38,1);root.add(light)
  }
+ Night.carLights(root,cars[m].lamp)
  root.visible=false;S.add(root)
  return {car:root,lamps,pivots,i,...cfg}
 }
-function createGrid(){for(let i=0;i<3;i++){let a=rivalModel(i);Cars.outside(a.car);grid.push(a);Cave.follow(a.car,()=>a.d,true);a.tails=Cars.tails(a.car)}}
+const grids={};let grid=[]
+function createGrid(){const kind=courseId>4?'snow':'road';for(const k in grids)if(k!==kind)for(const a of grids[k])a.car.visible=false
+ if(!grids[kind])grids[kind]=driverProfiles.map((cfg,i)=>{const a=rivalModel(i,kind==='snow'?5:cfg.model);Cars.outside(a.car);Cave.follow(a.car,()=>a.d,true);a.tails=Cars.tails(a.car);return a})
+ grid=grids[kind]}
 // A smooth apex line, with outside entry and exit. Integrate permissible speeds
 // backwards so each driver brakes early enough for a bend beyond the current one.
 function planCourse(a){
  let n=L/4,line=new Float32Array(n+1),speeds=new Float32Array(n+1),curves=new Float32Array(n+1)
  let scale=[.57,.70,.83,.97][tier]
- a.latGrip=a.lat*scale*scale;a.brakes=a.stop*scale;a.peak=[29,38,49,56][tier]+[0,1.8,-.6][a.i]
+ const hold=Ride.on()?[.80,.80,.80,.70][tier]:1;a.latGrip=a.lat*scale*scale*hold;a.brakes=a.stop*scale*hold;a.peak=(Ride.on()?[29,38,48,51]:[29,38,49,56])[tier]+[0,1.8,-.6][a.i]
  function k(x,r){return (angle(x+r)-angle(x-r))/(2*r)}
  function racingLine(x){return 2.67*Math.tanh((k(x,17)-k(x,89)*1.08)*131*a.style)}
  for(let j=0;j<=n;j++){
@@ -5912,30 +5995,32 @@ function planCourse(a){
  a.line=line;a.speeds=speeds;a.curves=curves
 }
 function sampleLine(buf,x){
- let f=(circuit?(x%L+L)%L:clamp(x,0,L-.001))*.25,i=Math.floor(f)
+ let f=(circuit||loops()?(x%L+L)%L:clamp(x,0,L-.001))*.25,i=Math.floor(f)
  return buf[i]+(f-i)*(buf[i+1]-buf[i])
 }
 function resetRace(){K={};tier=+$('difficulty').value;planTimer=0
- countdown=roam?0:3;goUntil=0;roamed=dipped=0;lapStart=lastSplit=0;lapTimes=[];myMarks=[];human.finished=false;w=raceMode?-1.98:0;Finale.clear();Drift.reset();Swipe.reset();scrape=0;sway=[0,0,0,0];jolt=0
- if(!grid.length&&raceMode)createGrid();lastGuide=-1000
+ if(Dusk.on)Dusk.set(0);countdown=roam?0:3;goUntil=0;roamed=dipped=0;lapStart=lastSplit=0;lapTimes=[];myMarks=[];human.finished=false;w=raceMode?-1.98:0;Finale.clear();Drift.reset();Ride.reset();Impact.clear();Swipe.reset();Swing.reset();scrape=0;sway=[0,0,0,0];jolt=0
+ if(raceMode)createGrid();lastGuide=-1000
  for(const a of grid)a.car.visible=false
  rivals.length=0;field.length=1;if(raceMode)for(const a of duel?[grid[courseId%3]]:grid){rivals.push(a);field.push(a)}
  for(let a of rivals){
   let x=a.i===1?-2:2
-  Object.assign(a,{d:[1,8,9][a.i],x,aim:x,v:0,vx:0,accel:0,sideAccel:0,finished:false,finish:0,hold:0,pass:0,slipstream:0,limit:60,rotation:0,laps:[],lapAt:0,marks:[]})
+  Object.assign(a,{d:[1,8,9][a.i],x,aim:x,v:0,vx:0,accel:0,sideAccel:0,finished:false,finish:0,hold:0,pass:0,slipstream:0,limit:60,rotation:0,laps:[],lapAt:0,marks:[],starts:undefined})
   a.car.visible=raceMode
   if(raceMode)planCourse(a)
  }
- record=0;if(!roam)try{record=+localStorage[recordKey()]||0}catch{}
+ Rules.begin();if(Rally.on)w=0
+ record=0;if(!roam&&!Rules.on)try{record=+localStorage[recordKey()]||0}catch{}
  Career.begin()
 }
 function gap(d){return circuit?d-L*Math.round(d/L):d}
-function ranking(){let rank=1;for(let a of rivals)if(a.finished||a.d>s)rank++;return rank}
+function ranking(){if(Rally.on)return Rally.place();let rank=1;for(let a of rivals)if(a.finished||a.d>s)rank++;return rank}
 function setHuman(){human.d=s;human.x=w;human.v=reverse?-v:v;human.vx=clamp(human.v*sin(yaw)+lateral*cos(yaw),-4,4)}
 function traffic(a){
  let lead=null,range=Infinity,ideal=sampleLine(a.line,a.d+6+a.v*.34)
+ const all=Jam.on?[...field,...Jam.list]:field // ordinary traffic counts as well
  a.slipstream=0
- for(let b of field){
+ for(let b of all){
   if(a===b||b.finished)continue
   let d=gap(b.d-a.d)
   if(d>5&&d<26&&abs(b.x-a.x)<1.4)a.slipstream=Math.max(a.slipstream,(26-d)/21)
@@ -5949,10 +6034,10 @@ function traffic(a){
  if(lead&&range<Math.max(18,a.v*.94)&&a.v>lead.v-.6&&!a.pass){
   // Reserve space on the passing side, including a car arriving from behind.
   let best=-100
-  for(let side of [1,-1]){
-   let lane=side*2.67,score=-abs(lane-ideal)*.42-abs(lane-a.x)*.5
+  for(let side of room()>5?[.95,.316,-.316,-.95]:[1,-1]){
+   let lane=side*(room()-1.36),score=-abs(lane-ideal)*.42-abs(lane-a.x)*.5
    if(abs(lane-lead.x)<2.31)continue
-   for(let b of field){
+   for(let b of all){
     if(a===b||b===lead||b.finished)continue
     let d=gap(b.d-a.d)
     if(d<-17||d>range+11)continue
@@ -5962,9 +6047,9 @@ function traffic(a){
    if(score>best&&score>-10){best=score;a.pass=side;a.hold=t+1.6}
   }
  }
- if(a.pass)aim=a.pass*2.73
- let limit=a.peak*(1+swell(a.d)),lo=-3.32,hi=3.32
- for(let b of field){
+ if(a.pass)aim=a.pass*(room()-1.3)
+ let limit=a.peak*(1+swell(a.d)),side=room()-.71,lo=-side,hi=side
+ for(let b of all){
   if(b===a||b.finished)continue
   let d=gap(b.d-a.d),offset=b.x-a.x
   if(d<-8||d>48)continue
@@ -5980,7 +6065,7 @@ function traffic(a){
   }
  }
  a.limit=Math.max(0,limit)
- a.aim=lo>hi?clamp(a.x,-3.32,3.32):clamp(aim,Math.max(-3.32,lo),Math.min(3.32,hi))
+ a.aim=lo>hi?clamp(a.x,-side,side):clamp(aim,Math.max(-side,lo),Math.min(side,hi))
 }
 function opponents(dt){
  setHuman();planTimer-=dt
@@ -5989,12 +6074,12 @@ function opponents(dt){
   for(let a of rivals)if(!a.finished)traffic(a)
  }
  for(let a of rivals){
-  if(a.finished||t<a.reaction)continue
+  if(a.finished||t<(a.starts??a.reaction))continue
   let curvature=sampleLine(a.curves,a.d),line=sampleLine(a.line,a.d)
   let more=swell(a.d),target=Math.min(a.limit,a.peak*(1+more),sampleLine(a.speeds,a.d+a.v*.092)*(1+.1*more))
   target*=1-Math.min(.071,abs(a.x-line)*abs(curvature)*.76)
   // Below Hard, a rival far in front eases off a little, so the race stays in sight.
-  if(!human.finished)target*=1-[.3,.24,.13,0][tier]*clamp((a.d-s-30)/190,0,1)
+  if(!human.finished&&!Rally.on)target*=1-[.3,.24,.13,0][tier]*clamp((a.d-s-30)/190,0,1)
   if(autoGas())target*=PACE[tier]
   let grade=(height(a.d+2)-height(a.d-2))*.25
   let motor=Math.min(a.drive*(1+more),a.power*(1+more)**2/Math.max(1,a.v))*[.62,.77,.92,1.03][tier]+a.slipstream*.45-.0009*a.v*a.v/(1+more)-9.81*grade
@@ -6007,12 +6092,12 @@ function opponents(dt){
   a.sideAccel=clamp(sideDemand,-lateralBudget,lateralBudget)
   let rate=Math.min(3.9,Math.max(a.pass?1.35:0,a.v*.23))
   a.vx=clamp(a.vx+dt*a.sideAccel,-rate,rate)
-  a.x=clamp(a.x+a.vx*dt,-3.42,3.42)
+  a.x=clamp(a.x+a.vx*dt,.61-room(),room()-.61)
   let traveled=Math.sqrt(Math.max(0,a.v*a.v-a.vx*a.vx))*dt
   a.d+=traveled/(1-curvature*a.x)
   a.rotation-=traveled/.36
-  noteProgress(a.marks,a.d,t+dt);if(a.d>=(a.laps.length+1)*L){a.laps.push(t+dt-a.lapAt);a.lapAt=t+dt}
-  if(a.d>=L*lapCount){a.finish=t+dt;a.finished=true;a.car.visible=false}
+  noteProgress(a.marks,a.d,t+dt-(a.starts||0));if(a.d>=(a.laps.length+1)*L){a.laps.push(t+dt-a.lapAt);a.lapAt=t+dt}
+  if(a.d>=finishAt()){a.finish=t+dt-(a.starts||0);a.finished=true;a.car.visible=false}
  }
 }
 // Resolve contact after both player and rivals have stepped. Bumper taps lose
@@ -6027,15 +6112,15 @@ function separate(){
    if(side<=0||depth<=0)continue
    if(side<depth&&abs(x)>.35){
     let sign=x>0?1:-1
-    a.x=clamp(a.x+sign*side*.62,-3.76,3.76)
-    b.x=clamp(b.x-sign*Math.max(0,2.04-abs(a.x-b.x)),-3.9,3.9)
+    a.x=clamp(a.x+sign*side*.62,.27-room(),room()-.27)
+    b.x=clamp(b.x-sign*Math.max(0,2.04-abs(a.x-b.x)),.13-room(),room()-.13)
     if(a.vx*sign<0)a.vx*=.12
-    if(b===human){w=b.x;lateral*=.76;v=Math.max(0,v-side*1.3)}
+    if(b===human){w=b.x;lateral*=.76;v=Math.max(0,v-side*1.3);if(side>.02)Impact.bump(sign,2+abs(a.vx)+side*9)}
     else if(b.vx*sign>0)b.vx*=.12
    }else{
     let rear=d<0?a:b,front=d<0?b:a
     let impact=Math.max(0,rear.v-front.v)
-    if(rear===human){s=Math.max(-25,s-depth);v=Math.max(0,Math.min(v,front.v-.12*impact));human.d=s;human.v=v}
+    if(rear===human){if(impact>1)Impact.bump(0,impact);s=Math.max(-25,s-depth);v=Math.max(0,Math.min(v,front.v-.12*impact));human.d=s;human.v=v}
     else if(front===human&&reverse){s+=depth;v=0;human.d=s;human.v=0}
     else{rear.d-=depth;rear.v=Math.max(0,Math.min(rear.v,front.v-.14*impact));rear.accel=Math.min(0,rear.accel)}
    }
@@ -6056,24 +6141,24 @@ function countTone(go){
  const o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime,long=go?.62:.17
  o.type='triangle';o.frequency.value=go?988:494;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.3,n+.008);g.gain.setValueAtTime(.3,n+long*.6);g.gain.exponentialRampToValueAtTime(.001,n+long)
  o.connect(g).connect(masterMix);o.start(n);o.stop(n+long+.02)}
-function showRace(){routeGuide();liveStandings();$('boostVeil').style.opacity=+nitroOn
-$('raceHUD').hidden=!circuit&&!raceMode&&!roam;$('clock').hidden=roam;document.body.classList.toggle('starting',countdown>0)
-$('raceHUD').textContent=roam?'FREE DRIVE   '+((roamed+Math.max(0,s))/1000).toFixed(1)+' KM':(raceMode?PLACE[ranking()]+' / '+field.length+'    ':'')+(circuit?' LAP '+Math.max(1,Math.min(lapCount,1+Math.floor(s/L)))+' / '+lapCount:' '+courseNames[courseId].toUpperCase())+(lastSplit>t?'   '+fmt(lapTimes.at(-1)):'')
+function showRace(){Rules.show();Jam.draw();routeGuide();liveStandings();$('boostVeil').style.opacity=+nitroOn
+$('raceHUD').hidden=!circuit&&!raceMode&&!roam&&!Rules.on;$('clock').hidden=roam||!Rules.clock;document.body.classList.toggle('starting',countdown>0)
+$('raceHUD').textContent=Rules.on?Rules.on.title+'   '+(raceMode?PLACE[ranking()]+' / '+field.length+(Rally.on?'   '+(Math.max(0,finishAt()-s)/1000).toFixed(1)+' KM TO GO':''):((roamed+Math.max(0,s))/1000).toFixed(1)+(loops()?' KM':' / '+(finishAt()/1000).toFixed(1)+' KM')):roam?'FREE DRIVE   '+((roamed+Math.max(0,s))/1000).toFixed(1)+' KM':(raceMode?PLACE[ranking()]+' / '+field.length+'    ':'')+(circuit?' LAP '+Math.max(1,Math.min(lapCount,1+Math.floor(s/L)))+' / '+lapCount:' '+courseNames[courseId].toUpperCase())+(lastSplit>t?'   '+fmt(lapTimes.at(-1)):'')
 showCount()
 if(!raceMode)return
 for(let a of rivals){
  a.car.visible=!a.finished&&abs(gap(a.d-s))<285
  if(!a.car.visible)continue
  let k=sampleLine(a.curves,a.d),force=k*a.v*a.v+a.sideAccel
- a.car.position.copy(p(a.d,a.x,.025))
- a.car.rotation.set(Math.atan(height(a.d+1)-height(a.d))+.0025*a.accel,-angle(a.d)-Math.atan2(a.vx,Math.max(a.v,4)),-clamp(force,-13,13)*.0037,'YXZ')
+ const flown=Ride.fly(a.d,a.v);a.car.position.copy(p(a.d,a.x,.025+flown+(Ride.on()&&!flown?Turf().surf(a.x,a.d):0)))
+ a.car.rotation.set(Math.atan(height(a.d+1)-height(a.d))+.0025*a.accel,-angle(a.d)-Math.atan2(a.vx,Math.max(a.v,4))-(Ride.on()?clamp(k*a.v*a.v/8,-1,1)*.30:0),-clamp(force,-13,13)*.0037,'YXZ')
  Cars.glow(a.tails,a.accel< -2);a.lamps.opacity=a.accel< -2?.96:.13+.5*Roads.inTunnel(courseId,a.d)
  for(let unit of a.pivots){unit.spin.rotation.x=a.rotation;if(unit.front)unit.hub.rotation.y=-clamp(Math.atan(2.56*(k+a.sideAccel/Math.max(20,a.v*a.v))),-.36,.36)}
 }}
 let shownReverse=false,reverse=false,holdBrake=0;let s=0,v=0,w=0,yaw=0,steer=0,slip=0,t=0,state=0,view=1,K={},audio,osc,tire,gain,record=0
 try{record=+localStorage.solaraTimeV2||0}catch{}
 function fmt(t){return [Math.floor(t/60),Math.floor(t)%60,Math.floor(t*100)%100].map(n=>String(n).padStart(2,'0')).join(':').replace(/:(\d\d)$/,'.$1')}
-let enginesIn,low,whoosh,deck,echo,thump,jointAt=0,portalAt=0,gust=0,muted=false,shift=0,masterMix,passers=[],playerLoops=[],harmonics=[]
+let Foley={},enginesIn,low,whoosh,deck,echo,thump,jointAt=0,portalAt=0,gust=0,muted=false,shift=0,masterMix,passers=[],playerLoops=[],harmonics=[]
 // name: file. Each is fetched and unpacked once; the engines start to sound as soon as their loops are there.
 const recordings={p0:'eng_p0',p1:'eng_p7',p2:'eng_p1',p3:'eng_p2',p4:'eng_p3',p5:'eng_p4',p6:'eng_p5',p7:'eng_p6',b0:'eng_b0',b1:'eng_b1',b2:'eng_b2',b3:'eng_b3',b4:'eng_b4',b5:'eng_b5'}
 // Each engine is a ladder of loops cut from one recording, with the revs each was running at (src/engine.mjs). passer: the loop a rival plays.
@@ -6116,22 +6201,23 @@ function initSound(){
  let noise=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate),data=noise.getChannelData(0)
  for(let j=0;j<data.length;j++)data[j]=Math.random()*2-1
  function hiss(freq,q){let src=audio.createBufferSource(),f=audio.createBiquadFilter(),out=audio.createGain();src.buffer=noise;src.loop=true;f.type='bandpass';f.frequency.value=freq;f.Q.value=q;out.gain.value=0;src.connect(f).connect(out).connect(comp);src.start();return out}
+ Foley={into:comp,noise} // for the sounds of the door
  tire=hiss(1650,3);whoosh=hiss(445,.64);deck=hiss(118,1.5)
  // Wheels over a steel expansion joint
  thump=(when,level)=>{let src=audio.createBufferSource(),f=audio.createBiquadFilter(),out=audio.createGain();src.buffer=noise;f.type='lowpass';f.frequency.setValueAtTime(420,when);f.frequency.exponentialRampToValueAtTime(70,when+.09);out.gain.setValueAtTime(0,when);out.gain.linearRampToValueAtTime(level,when+.006);out.gain.exponentialRampToValueAtTime(.0008,when+.13);src.connect(f).connect(out).connect(comp);src.start(when,Math.random());src.stop(when+.16)}
 }
 function sound(){
  let now=audio.currentTime,gas=+!!pedals()[reverse?1:0]
- let cabView=view===1,cut=now<shift,n=rpm*(cut?.93:1),hz=n*(choice===0?3:4)/60
+ let cabView=view===1,cut=now<shift,n=rpm*(cut?.93:1),hz=n*cars[choice].beat/60
  function set(param,value,tc=.043){param.setTargetAtTime(value,now,tc)}
  set(masterMix.gain,muted?0:.92*Music.soft,.015)
- let {roots,synth}=engines[choice],weights=engineMix(choice,n),load=(.80+.34*clamp(n/(choice===0?9000:7200),0,1))*(.86+.18*gas)
+ let motor=cars[choice].sound,{roots,synth}=engines[motor],weights=engineMix(motor,n),load=(.80+.34*clamp(n/cars[choice].red,0,1))*(.86+.18*gas)
  for(let i=0;i<playerLoops.length;i++){
   let loops=playerLoops[i]
   for(let k=0;k<loops.length;k++){
    let node=loops[k]
-   set(node.level,i===choice?weights[k]*load:0,.05)
-   if(i===choice)set(node.rate,clamp(n/roots[k],.4,2.45),.03)
+   set(node.level,i===motor?weights[k]*load:0,.05)
+   if(i===motor)set(node.rate,clamp(n/roots[k],.4,2.45),.03)
   }
  }
  for(let i=0;i<3;i++){
@@ -6167,31 +6253,31 @@ function start(){holdBack();if(state===2&&autoGas()&&t>0)countdown=Math.max(coun
 dirty=true;last=performance.now();state=1;stayAwake(true);$('intro').hidden=true;$('menu').close();document.body.classList.remove('paused')
 if(!audio&&window.AudioContext)initSound();audio?.resume();Music.play();if(!$('orientation').hidden)stop()}
 function stop(done=false){document.body.classList.add('paused');Music.hush();showSound();Music.show();releaseTouches();Drift.drop();quietUntil=performance.now()+(done?700:250);stayAwake(false);dirty=true;document.querySelectorAll('nav .held').forEach(b=>b.classList.remove('held'));state=done?3:2;K={};let best=false,quiet=()=>{if(gain){gain.gain.cancelScheduledValues(audio.currentTime);gain.gain.value=0;tire.gain.cancelScheduledValues(audio.currentTime);tire.gain.value=0;audio.suspend()}}
-$('heading').textContent=(done?'FINISH':'PAUSED')+' · '+playerName;$('board').innerHTML=raceMode?boardHTML(done?finalOrder():racers(),done):'';$('result').textContent=(raceMode?(done?PLACE[ranking()].toUpperCase()+' PLACE':PLACE[ranking()].toUpperCase()+' OF '+field.length)+' · '+DIFFICULTY[tier].toUpperCase()+' · ':'')+(roam?'FREE DRIVE · '+courseNames[courseId].toUpperCase()+' · '+((roamed+Math.max(0,s))/1000).toFixed(1)+' KM':fmt(t))+(done&&circuit?' · BEST LAP '+fmt(Math.min(...lapTimes)):'');$('resume').hidden=done
-Career.finish(done);if(done&&(!record||t<record)){best=true;record=t;$('result').textContent+=' • PERSONAL BEST';try{localStorage[recordKey()]=t}catch{}}
-if(done&&Finale.start(best,()=>$('menu').showModal()))return
+$('heading').textContent=(done?'FINISH':'PAUSED')+' · '+playerName;if(done&&Rules.over)$('heading').textContent=Rules.over.head+' · '+playerName;const fresh=Rules.finish(done);$('board').innerHTML=raceMode&&(!Rules.on||Rally.on)?boardHTML(done?finalOrder():racers(),done):'';$('result').textContent=Rules.on?Rules.text(done):(raceMode?(done?PLACE[ranking()].toUpperCase()+' PLACE':PLACE[ranking()].toUpperCase()+' OF '+field.length)+' · '+DIFFICULTY[tier].toUpperCase()+' · ':'')+(roam?'FREE DRIVE · '+courseNames[courseId].toUpperCase()+' · '+((roamed+Math.max(0,s))/1000).toFixed(1)+' KM':fmt(t))+(done&&circuit?' · BEST LAP '+fmt(Math.min(...lapTimes)):'');$('resume').hidden=done
+Career.finish(done);if(Rules.on)best=fresh;else if(done&&(!record||t<record)){best=true;record=t;$('result').textContent+=' • PERSONAL BEST';try{localStorage[recordKey()]=t}catch{}}
+if(done&&!Rules.over&&Finale.start(best,()=>$('menu').showModal()))return
 quiet();$('menu').showModal()}
-$('restart').onclick=()=>{reverse=false;holdBrake=0;s=v=w=yaw=steer=slip=t=lateral=spin=acc=corner=0;camAngle=angle(0);gear=1;rpm=1100;resetRace();start()}
+$('restart').onclick=()=>{reverse=false;holdBrake=0;s=v=w=yaw=steer=slip=t=lateral=spin=acc=corner=0;camAngle=angle(0);gear=1;rpm=1100;resetRace();Sprint.place();start()}
 $('go').onclick=$('resume').onclick=start
 $('pause').onclick=()=>{if(state===1)stop()}
 $('menu').oncancel=e=>{e.preventDefault();if(state===2&&$('orientation').hidden)start()}
 function cycleCamera(){dirty=true;
-view=[2,0,3,4,1][view];frames=0;lookX=lookY=0
+view=[2,0,3,4,1][view];if(view===1&&!cars[choice].cabin)view=0;Swing.reset();frames=0;lookX=lookY=0
 Save.set('view',view);cameraName();Zoom.hint()
 }
 function cameraName(){$('cam').textContent=(TOUCH?'':'C · ')+['Chase','Cockpit 360°','Hood','Bumper','Orbit · drag'][view]}
 $('cam').onclick=cycleCamera
 function press(k){if(garage)return;if(!state&&['KeyW','ArrowUp'].includes(k))start();K[k]=1}
-$('helpTab').onclick=$('pauseHelp').onclick=()=>{$('support').showModal();$('support').scrollTop=0}
+const openHelp=()=>{$('support').showModal();$('support').scrollTop=0};$('pauseHelp').onclick=openHelp
 $('dismiss').onclick=()=>$('support').close()
 $('report').onclick=()=>{
 const report=['Drive X • '+courseNames[courseId],'Car — '+cars[choice].name,'Location — '+(garage?'Garage':Math.round(s)+' m / '+(roam?'free drive':L*lapCount+' m')),'Camera — '+['Chase','Cockpit','Hood','Bumper','Orbit'][view],'','What happened?','','How can we reproduce it?','','What would you like to change?',''].join('\r\n')
 const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));link.download='Drive X feedback.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
-onkeydown=e=>{if(Round.on){Round.key(e);return}if(draft){if(e.code==='Escape'){e.preventDefault();closePads(false)}return}if(!$('orientation').hidden)return;if(!$('entry').hidden){if(!$('skipFilm').hidden&&['Escape','Space','Enter'].includes(e.code)){e.preventDefault();$('skipFilm').click()}else if(!$('filmSound').hidden&&e.code==='KeyM'&&!e.repeat)$('filmSound').click();else if(!$('tips').hidden&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();$('tipsGo').click()}else if(!$('pilotForm').hidden&&formStep===1&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();if(editing)arrive();else showStep(2)}return}if($('specs').open||$('support').open||$('menu').open)return;if(garage&&e.target.tagName==='BUTTON'&&['Enter','Space'].includes(e.code))return;if(garage){if(/SELECT|INPUT/.test(e.target.tagName))return;if(e.target===$('tag'))return;if(e.code==='Escape')Career.back();if(!Career.choosing){if(e.code==='ArrowLeft')choose(choice-1);if(e.code==='ArrowRight')choose(choice+1)}if(e.code==='Enter'){e.preventDefault();$('race').click()}return}if(e.repeat){e.preventDefault();return;}if(e.code==='Escape'&&state===1){e.preventDefault();stop();return}if(e.code==='KeyC'&&state===1)cycleCamera();if(e.code==='KeyM'&&state===1&&roam)Music.next();if(e.code==='Space')e.preventDefault();press(e.code)}
+onkeydown=e=>{if(Round.on){Round.key(e);return}if(Door.on){Door.key(e);return}if(draft){if(e.code==='Escape'){e.preventDefault();closePads(false)}return}if(!$('orientation').hidden)return;if(!$('entry').hidden){if(!$('skipFilm').hidden&&['Escape','Space','Enter'].includes(e.code)){e.preventDefault();$('skipFilm').click()}else if(!$('filmSound').hidden&&e.code==='KeyM'&&!e.repeat)$('filmSound').click();else if(!$('tips').hidden&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();$('tipsGo').click()}else if(!$('pilotForm').hidden&&formStep===1&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();if(editing)arrive();else showStep(2)}return}if($('specs').open||$('support').open||$('menu').open)return;if(garage&&e.target.tagName==='BUTTON'&&['Enter','Space'].includes(e.code))return;if(garage){if(/SELECT|INPUT/.test(e.target.tagName))return;if(e.target===$('tag'))return;if(e.code==='Escape')Career.back();if(!Career.choosing){if(e.code==='ArrowLeft')choose(choice-1);if(e.code==='ArrowRight')choose(choice+1)}if(e.code==='Enter'){e.preventDefault();$('race').click()}return}if(e.repeat){e.preventDefault();return;}if(e.code==='Escape'&&state===1){e.preventDefault();stop();return}if(e.code==='KeyC'&&state===1)cycleCamera();if(e.code==='KeyM'&&state===1&&roam)Music.next();if(e.code==='Space')e.preventDefault();press(e.code)}
 onkeyup=e=>{K[e.code]=0};onblur=()=>{K={};if(state===1)stop()}
 const padNodes=[...document.querySelectorAll('#drivePad [data-k]')]
 const touchKeys=new Map(),modeTouch=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:740px)')
-const makePad=()=>({layout:'split',alpha:90,size:100,steer:100,steering:'tilt',auto:true,slide:false,tilt:100,zoom:100,buttons:Object.fromEntries(padNodes.map(n=>[n.dataset.k,{}]))})
+const makePad=()=>({layout:matchMedia('(pointer:coarse)').matches?'pair':'split',alpha:90,size:100,steer:100,steering:'tilt',auto:true,slide:false,tilt:100,zoom:100,buttons:Object.fromEntries(padNodes.map(n=>[n.dataset.k,{}]))})
 let prefs=makePad(),draft=null,pick='all',movePad=null,returnMenu=false
 try{
  let saved=JSON.parse(localStorage.driveXInputs2)
@@ -6199,22 +6285,24 @@ try{
 }catch{}
 const savePads=()=>{try{localStorage.driveXInputs2=JSON.stringify(prefs)}catch{}}
 /*@@TILT@@*/
+/*@@THUMB@@*/
 function padLayout(){
  let cfg=draft||prefs,ww=innerWidth,hh=innerHeight
  document.body.classList.toggle('withPads',TOUCH)
  const edge=k=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--e'+k))||0,inL=edge('l'),inR=edge('r') // camera notch, home bar
  let margin=clamp(ww*.022,9,32),bottom=Math.max(clamp(hh*.03,12,32),edge('b')+3),gap=clamp(ww*.011,6,15),sides=[Math.max(margin,inL+4),Math.max(margin,inR+4)]
  let h=clamp(hh*.25,88,142),a=clamp(ww*.112,54,112)
- let sizes=[[a,Math.max(58,h*.74)],[a,Math.max(58,h*.74)],[clamp(ww*.083,51,78),h*.69],[clamp(ww*.123,77,126),h*.86],[clamp(ww*.092,61,91),h]]
- if(Tilt.on&&autoGas())sizes[3]=[clamp(ww*.15,100,150),h] // the one pedal that is left gets room
+ let sizes=[[a,Math.max(58,h*.74)],[a,Math.max(58,h*.74)],[clamp(ww*.083,51,78),h*.69],[clamp(ww*.123,77,126),h*.86],[clamp(ww*.092,61,91),h],[clamp(hh*.47,132,250),clamp(hh*.47,132,250)],[clamp(ww*.29,188,330),clamp(hh*.19,62,92)]]
+ if((Tilt.on||Thumb.on)&&autoGas())sizes[3]=[clamp(ww*.15,100,150),h] // the one pedal that is left gets room
  let rects=padNodes.map((el,i)=>{
   let o=cfg.buttons[el.dataset.k],z=(o.size||cfg.size)/100,[w,h]=sizes[i]
   return {el,o,z,w,h,width:w*z,height:h*z}
  })
- let groups=cfg.layout==='split'?[[0,3,2],[1,4]]:cfg.layout==='swap'?[[4,3,2],[1,0]]:[[0,1],[4,3,2]]
+ let groups=Thumb.on?(cfg.layout==='swap'?[[4,3,2],[5,6]]:[[5,6],[4,3,2]]):cfg.layout==='split'?[[0,3,2],[1,4]]:cfg.layout==='swap'?[[4,3,2],[1,0]]:[[0,1],[4,3,2]]
  // only the buttons this driver needs: tilt replaces the arrows, automatic gas the pedal
- const lean=Tilt.on,auto=autoGas(),use=[!lean,!lean,!TOUCH||!!cfg.slide,true,!auto]
+ const lean=Tilt.on,auto=autoGas(),arrows=!lean&&!Thumb.on,use=[arrows,arrows,!TOUCH||!!cfg.slide,true,!auto,Thumb.on&&cfg.steering==='wheel',Thumb.on&&cfg.steering==='slider']
  padNodes.forEach((n,i)=>{n.style.display=use[i]?'':'none'});groups=groups.map(g=>g.filter(i=>use[i]))
+ for(const o of $('padTarget').options){const i=padNodes.findIndex(n=>n.dataset.k===o.value);o.hidden=o.disabled=i>=0&&!use[i]}
  document.body.classList.toggle('tilting',lean);document.body.classList.toggle('autoGas',auto)
  let required=groups.flat().reduce((n,i)=>n+rects[i].width,0)+4*gap
  let fit=Math.min(1,(ww-sides[0]-sides[1])/required)
@@ -6237,8 +6325,11 @@ function padLayout(){
 function syncTools(){
  let b=draft.buttons[pick]||{}
  $('padTarget').value=pick
- $('padLayout').value=Object.values(draft.buttons).some(o=>o.x!=null)?'custom':draft.layout
- $('padSteer').value=draft.steering;$('padGas').value=draft.auto===false?'pedal':'auto';$('padSlide').checked=!!draft.slide
+ if(pick!=='all'&&padNodes.find(n=>n.dataset.k===pick).style.display==='none')pick=$('padTarget').value='all'
+ const split=$('padLayout').querySelector('[value=split]');split.hidden=split.disabled=Thumb.on
+ $('padLayout').value=Object.values(draft.buttons).some(o=>o.x!=null)?'custom':Thumb.on&&draft.layout==='split'?'pair':draft.layout
+ for(const b of $('padSteer').children)b.setAttribute('aria-pressed',b.dataset.steer===draft.steering)
+ $('padHelp').textContent=TOUCH?WAYS[draft.steering][1]+' · Drag buttons to move them':'Drag buttons to move';$('padGas').value=draft.auto===false?'pedal':'auto';$('padSlide').checked=!!draft.slide
  $('steerRow').hidden=Tilt.want();$('tiltRow').hidden=!Tilt.want();$('padLayout').hidden=Tilt.on&&autoGas()
  for(let k of ['alpha','size','steer','tilt','zoom']){
   $(k+'Pad').value=k==='zoom'?draft.zoom:b[k]||draft[k]
@@ -6261,7 +6352,7 @@ function placeButton(b,x,y){
 }
 function releaseTouches(){
  for(let k of touchKeys.values())K[k]=0
- touchKeys.clear();for(let b of padNodes)b.classList.remove('held')
+ touchKeys.clear();Thumb.drop();for(let b of padNodes)b.classList.remove('held')
 }
 function pressTouch(id,key){
  let prior=touchKeys.get(id)
@@ -6278,7 +6369,7 @@ function editPads(){
  document.body.classList.add('padEdit')
  $('shop').inert=true;$('padDock').hidden=false
  $('padDock').classList.remove('below','shy')
- selectPad('all');$(TOUCH?'padSteer':'padLayout').focus({preventScroll:true})
+ selectPad('all');(TOUCH?$('padSteer').querySelector('[aria-pressed=true]'):$('padLayout')).focus({preventScroll:true})
  const meter=()=>{if(!draft)return;$('tiltMeter').firstChild.style.transform='translateX('+(Tilt.turn()*50).toFixed(1)+'%)';requestAnimationFrame(meter)};meter()
 }
 function closePads(save){
@@ -6290,7 +6381,7 @@ function closePads(save){
  $('shop').inert=false;$('padDock').hidden=true;padLayout()
  if(returnMenu)$('menu').showModal()
 }
-$('padsOpen').onclick=$('padPause').onclick=()=>{if(TOUCH)editPads();else{aside();openProfile(1,true)}}
+const openControls=()=>{if(TOUCH)editPads();else{aside();openProfile(1,true)}};$('padPause').onclick=openControls
 if(TOUCH)for(const [k,few] of [['pair','Left'],['split','Split'],['swap','Right']])$('padLayout').querySelector('[value='+k+']').textContent=few
 $('padMove').onclick=moveToolBar
 $('padCancel').onclick=()=>closePads(false)
@@ -6298,7 +6389,7 @@ $('padSave').onclick=()=>closePads(true)
 $('padReset').onclick=()=>{draft=makePad();$('padDock').classList.remove('below');selectPad('all')}
 $('padTarget').onchange=()=>selectPad($('padTarget').value)
 $('padLayout').onchange=()=>{draft.layout=$('padLayout').value;for(let item of Object.values(draft.buttons)){delete item.x;delete item.y}selectPad('all')}
-$('padSteer').onchange=()=>{draft.steering=$('padSteer').value;syncTools()}
+wayTiles($('padSteer'),k=>{draft.steering=k;syncTools();if(Tilt.want()&&Tilt.needs&&!Tilt.felt)Tilt.request().then(ok=>{if(draft&&!ok&&draft.steering==='tilt')draft.steering='arrows';if(draft)syncTools()})})
 $('padGas').onchange=()=>{draft.auto=$('padGas').value==='auto';syncTools()}
 $('padSlide').onchange=()=>{draft.slide=$('padSlide').checked;syncTools()}
 for(let k of ['alpha','size','steer','tilt','zoom'])$(k+'Pad').oninput=()=>{
@@ -6319,11 +6410,12 @@ for(let b of padNodes){
    selectPad(b.dataset.k);b.setPointerCapture(e.pointerId)
    b.classList.add('moving');$('padDock').classList.add('shy')
   }else if(state===1&&!garage){
-   b.setPointerCapture(e.pointerId);pressTouch(e.pointerId,b.dataset.k)
+   b.setPointerCapture(e.pointerId);if(b.classList.contains('thumb'))Thumb.down(e,b);else pressTouch(e.pointerId,b.dataset.k)
   }
  }
  b.onpointermove=e=>{
   if(movePad&&movePad.id===e.pointerId){placeButton(b,e.clientX-movePad.x,e.clientY-movePad.y);return}
+  if(Thumb.id===e.pointerId){Thumb.move(e);return}
   if(draft||!touchKeys.has(e.pointerId))return
   let other=document.elementFromPoint(e.clientX,e.clientY)?.closest('#drivePad [data-k]')
   if(other&&other!==b&&other.classList.contains('steer')===b.classList.contains('steer'))pressTouch(e.pointerId,other.dataset.k)
@@ -6336,6 +6428,7 @@ for(let b of padNodes){
    let a=b.getBoundingClientRect(),dock=$('padDock').getBoundingClientRect()
    if(a.top<dock.bottom&&a.bottom>dock.top&&a.left<dock.right&&a.right>dock.left)moveToolBar()
   }
+  if(Thumb.id===e.pointerId)Thumb.up()
   if(touchKeys.has(e.pointerId))pressTouch(e.pointerId,null)
  }
  b.onkeydown=e=>{
@@ -6353,17 +6446,19 @@ padLayout()
 
 /*@@DRIFT@@*/
 /*@@FINALE@@*/
+/*@@SPRAY@@*/
 let fovKick=0,sway=[0,0,0,0],jolt=0,scrape=0
 // Free drive on a road that is no circuit: at its end the picture goes dark for a moment, and the drive goes on from the start, at the same speed
 function goRound(dt){
  if(circuit)return
+ if(endless()){if(s>=L){s-=L;roamed+=L;lastProbe=-999;lastGuide=-1000;for(const a of field)if(a!==human)a.d-=L;for(const a of Jam.list)a.d-=L}return} // the bridge joins up with itself: nobody sees the seam
  dipped=clamp(Math.max(dipped-dt*1.8,1-(L-s)/14),0,1)
- if(s>=L){const was=angle(s);s-=L;roamed+=L;dipped=1;camAngle+=angle(s)-was;lastProbe=-999;lastGuide=-1000;Drift.reset()}}
+ if(s>=L){const was=angle(s);s-=L;roamed+=L;dipped=1;camAngle+=angle(s)-was;lastProbe=-999;lastGuide=-1000;Drift.reset();if(Jam.on)Jam.fill(Jam.list.want,50)}}
 function frontAngle(){return steer*(.038+.38/(1+.006*v*v))}
 function tick(dt){
 if(countdown>0){countdown=Math.max(0,countdown-dt);if(v<1)rpm+=((pedals()[0]?3450:920)-rpm)*dt*7;return}
 if(raceMode)opponents(dt)
-let [gas,brake]=pedals(),hand=K.Space||0,keys=(K.KeyD||K.ArrowRight||0)-(K.KeyA||K.ArrowLeft||0),turn=keys||Tilt.turn()
+let [gas,brake]=pedals(),hand=K.Space||0,keys=(K.KeyD||K.ArrowRight||0)-(K.KeyA||K.ArrowLeft||0),turn=keys||Tilt.turn()||Thumb.turn()
 if(!reverse&&!gas&&brake&&!hand&&v<.04){holdBrake+=dt;if(holdBrake>.42){reverse=true;v=spin=lateral=0;gear=1;frames=0}}else holdBrake=0
 if(reverse&&gas&&v<.04){reverse=false;frames=0;holdBrake=0;v=spin=lateral=0}
 if(reverse){
@@ -6376,23 +6471,25 @@ let old=s
 s=Math.max(-25,s-v*Math.cos(yaw)*dt)
 yaw=T.MathUtils.clamp(yaw-v*Math.tan(frontAngle())*dt/2.58-(angle(s)-angle(old)),-.83,.83)
 w-=v*Math.sin(yaw)*dt
-if(abs(w)>4){w=Math.sign(w)*3.99;yaw=Math.sign(w)*.06;v*=.23}
-if(s<=-25)v=0;if(raceMode)separate()
+if(abs(w)>room()-.03){w=Math.sign(w)*(room()-.04);yaw=Math.sign(w)*.06;v*=.23}
+if(s<=-25)v=0;if(raceMode)separate();Jam.step(dt);Rules.step(dt)
 acc+=(-push-acc)*dt*6;corner*=1-dt*7;return}
 if(!raceMode&&!v&&!gas&&!s&&!t){steer+=(turn-steer)*dt*8*prefs.steer/100;return}
 t+=dt;roll-=v*dt/.36
-steer+=(turn-steer)*(1-Math.exp(-dt*(!keys&&Tilt.on?12:(turn*steer>0?5.3:9)*prefs.steer/100)))
-const ratios=choice===0?[0,555,339,242,190,152,125,101]:choice===1?[0,508,337,231,183,140,116,101,89]:[0,490,306,219,169,137,113]
-if(v*ratios[gear]>(choice===0?8720:6850)&&gear+1<ratios.length){gear++;shift=(audio?.currentTime||0)+.17}
-if(v*ratios[gear]<(choice===0?4250:3600)&&gear>1)gear--
-rpm+=(Math.min(choice===0?9000:7200,Math.max(920+gas*530,v*ratios[gear]))-rpm)*dt*10
-let more=swell(s),drive=gas*(brake?0:1)*(choice===1?1.14-.28*Math.min(1,v/30):choice===0?.89+.17*Math.min(1,v/32):1)*mods.power*Math.min(cars[choice].launch*(1+more),cars[choice].power*(1+more)**2/Math.max(1,v))*(.9+.1*sin(rpm*.00061))
-let slope=height(s+.5)-height(s-.5),edge=abs(w)>3.65
-let more2=1+.4*more,slide=Drift.step(dt,turn,hand||Drift.held(),cars[choice].grip*mods.grip*more2)
+steer+=(turn-steer)*(1-Math.exp(-dt*(!keys&&(Tilt.on||Thumb.on)?12:(turn*steer>0?5.3:9)*prefs.steer/100)))
+const {ratios,shift:[upAt,downAt],red:limit,pull}=cars[choice]
+if(v*ratios[gear]>upAt&&gear+1<ratios.length){gear++;shift=(audio?.currentTime||0)+.17}
+if(v*ratios[gear]<downAt&&gear>1)gear--
+rpm+=(Math.min(limit,Math.max(920+gas*530,v*ratios[gear]))-rpm)*dt*10
+let more=swell(s),drive=gas*(brake?0:1)*(pull[0]+pull[1]*Math.min(1,v/pull[2]))*mods.power*Math.min(cars[choice].launch*(1+more),cars[choice].power*(1+more)**2/Math.max(1,v))*(.9+.1*sin(rpm*.00061))
+let slope=height(s+.5)-height(s-.5),edge=abs(w)>room()-.38
+let more2=1+.4*more,loose=Ride.air,tyre=cars[choice].grip*mods.grip*more2*Ride.grip(),soft=Ride.on()?Turf().deep(w)+Ride.drag():0,bite=Ride.on()?Math.min(1,tyre/12.5):1 // on snow the tyres hold less, in the air not at all
+if(Ride.on()){drive=loose?0:Math.min(drive,tyre*.64);edge=false}
+const asked=hand||Drift.held(),slide=loose?null:Drift.step(dt,turn,asked||Ride.slides(turn),tyre*(Ride.on()?1.1:1),!asked)
 if(driftDir)hand=0 // in a slide the tyres do the braking
-let force=drive+perkPush(dt,gas,brake)+(kick>0?5.2:0)-(slide?slide.scrub*drift:0)-brake*11.8*mods.brake*(1+.6*more)-hand*5.1-.21-.00088*v*v/(1+more)-9.81*slope-(gas?0:.88)-(edge?2:0)
+let force=drive+perkPush(dt,gas,brake)+(kick>0?5.2:0)-(slide?slide.scrub*drift:0)-(loose?0:brake*11.8*mods.brake*(1+.6*more)*bite+hand*5.1*bite+soft*(2.4+.085*v))-.21-.00088*v*v/(1+more)-(loose?0:9.81*slope)-(gas?0:.88)-(edge?2:0)
 acc+=(force-acc)*dt*7
-let grip=edge?8.8:cars[choice].grip*mods.grip*more2,weight=.52-.016*acc
+let grip=loose?0:edge?8.8:tyre,weight=.52-.016*acc
 let front=grip*weight*Math.sqrt(1-.62*brake),rear=grip*(1-weight)*(hand?.31:1)*Math.sqrt(1-.25*brake-.16*drive/8)
 let delta=frontAngle()
 let f=front*Math.tanh(10*(delta-Math.atan2(lateral+1.22*spin,Math.max(4,v))))
@@ -6408,26 +6505,44 @@ v=Math.max(0,v+dt*(force+lateral*spin*(1-.8*drift)-abs(f*delta)*(1-drift)))
 let old=s,forward=v*cos(yaw)-lateral*sin(yaw),side=v*sin(yaw)+lateral*cos(yaw)
 s=Math.min(finishAt(),s+Math.max(0,forward)*dt/(1-w*(angle(s+.5)-angle(s-.5))))
 yaw+=spin*dt-(angle(s)-angle(old));if(!hand&&!drift)yaw*=1-dt*Math.min(1.15,v*.06)*(1-abs(turn))
-w+=side*dt
-if(abs(w)>4.03){
+w+=side*dt;Ride.step(dt,(s-old)/dt)
+if(abs(w)>room()){
 // the first touch costs speed once, by how hard it was; after that the car scrapes along and can steer away
-let sign=Math.sign(w),first=t>hitUntil;w=sign*4.03;if(first){v=Math.max(0,v-(1.05*abs(side)+.7)*mods.wall);hits++;buzz(35);steer*=.5;jolt=Math.min(1,jolt+abs(side)*.16+.12)}hitUntil=t+.9;scrape=t+.32;driftDir=0
+let sign=Math.sign(w),first=t>hitUntil;w=sign*room();if(first){v=Math.max(0,v-(1.05*abs(side)+.7)*mods.wall*(Ride.on()?.55:1));if(Ride.on())Spray.burst(16+abs(side)*8);Impact.wall(sign,abs(side),true);hits++;buzz(35);steer*=.5;jolt=Math.min(1,jolt+abs(side)*.16+.12)}hitUntil=t+.9;scrape=t+.32;driftDir=0
 yaw=-sign*.038;spin=-sign*.08;lateral=0}
-if(t<scrape)v=Math.max(0,v-(2+.022*v*v)*mods.wall*dt) // metal on metal: at 100 km/h it brakes like a foot on the pedal, at 40 hardly
+if(t<scrape&&!Ride.on())v=Math.max(0,v-(2+.022*v*v)*mods.wall*dt) // metal on metal: at 100 km/h it brakes like a foot on the pedal, at 40 hardly
 if(raceMode)separate()
-if(roam){goRound(dt);return}
+Jam.step(dt);Rules.step(dt)
+if(loops()){goRound(dt);return}
 noteProgress(myMarks,s,t);if(s>=(lapTimes.length+1)*L){lapTimes.push(t-lapStart);lapStart=t;lastSplit=t+3}
-if(s>=L*lapCount)stop(true)}
+if(s>=finishAt())stop(true)}
 let lookX=0,lookY=0,lookRest=0,frames=0 // where the driver looks: left +, up +, and how long ago the finger was lifted
 function turnBy(a,d){a=(a+d)%(2*PI);return a>PI?a-2*PI:a<=-PI?a+2*PI:a}
 function mat(color,metalness=.12,roughness=.66){return new T.MeshStandardMaterial({color,metalness,roughness,envMap:env,envMapIntensity:.45})}
 /*@@CARS@@*/
+/*@@CABIN@@*/
+/*@@COCKPIT@@*/
+/*@@DOOR@@*/
+/*@@IMPACT@@*/
 // Dials and mirrors rest while the driver looks away from them
 function cabin(){const away=abs(lookX);if(away<2.3&&frames++%4===0)Cars.behind();Cars.boards(false,away>1.9)}
 
+// Everything the game knows about each car. Metres, forward is -z. cabin: can be driven from the seat · tall: how much higher the cameras go · snow: how much of its grip a car keeps on snow
 const cars=[
-{name:'911 GT3',color:0xe4e9ed,power:225,launch:8.8,grip:14.1,voice:3.1,desc:'2022 Porsche 911 GT3 (992) • Ddiaz Design'},
-{name:'BMW M5',color:0x14549a,power:155,launch:7.45,grip:11.85,voice:2.05,desc:'2018 BMW M5 • Ddiaz Design'}]
+{name:'911 GT3',snow:0.60,kind:'TRACK SERIES',traits:['HIGH RPM','PRECISION'],color:0xe4e9ed,power:225,launch:8.8,grip:14.1,pull:[.89,.17,32],desc:'2022 Porsche 911 GT3 (992) • Ddiaz Design',
+ long:4.575,cabin:true,tall:0,sound:0,beat:3,red:9000,shift:[8720,4250],ratios:[0,555,339,242,190,152,125,101],lamp:[.70,.66,-1.86],tail:[.58,.78,2.22],marks:[.80,1.24],plates:[[2.262,.516,.409,-.08],[-2.308,.347,.43]],rim:.281,roof:[1.115,.516,-.46,.88],stock:['#0089ff','#414246','#ef3223']},
+{name:'BMW M5',snow:0.68,kind:'SPORT SEDAN',traits:['LOW END','STABLE'],color:0x14549a,power:155,launch:7.45,grip:11.85,pull:[1.14,-.28,30],desc:'2018 BMW M5 • Ddiaz Design',
+ long:4.9,cabin:true,tall:0,sound:1,beat:4,red:7200,shift:[6850,3600],ratios:[0,508,337,231,183,140,116,101,89],lamp:[.70,.69,-2.12],tail:[.58,.845,2.39],marks:[.79,1.47],plates:[[2.362,.855,.424,-.14],[-2.469,.465,.43]],rim:.281,roof:[1.115,.516,-.46,.88],stock:['#711500','#151618','#8d949b']},
+{name:'911 Turbo S',snow:0.66,kind:'SUPERCAR',traits:['TWIN TURBO','QUICK OFF THE LINE'],color:0xf2b705,power:236,launch:10.2,grip:13.6,pull:[1.02,-.04,40],desc:'2020 Porsche 911 Turbo S (992) • n.brizitskaya',
+ long:4.534,cabin:true,tall:0,sound:0,beat:3,red:7200,shift:[7050,3700],ratios:[0,476,318,222,172,138,113,95,82],lamp:[.70,.70,-1.80],tail:[.58,.79,2.20],marks:[.79,1.20],plates:[[2.232,.567,.45,-.10],[-2.272,.40,.45]],rim:.275,roof:[1.13,.53,-.40,.92],stock:['#f2b705','#1b1c1f','#8d949b']},
+{name:'GT-R R35',snow:0.66,kind:'SUPERCAR',traits:['MID RANGE','ALL-WHEEL GRIP'],color:0xe9ecef,power:205,launch:9.8,grip:13.3,pull:[1.04,-.08,30],desc:'2017 Nissan GT-R (R35) • Ciasny',
+ long:4.7,cabin:true,tall:.03,sound:0,beat:3,red:7100,shift:[6900,3600],ratios:[0,470,300,214,164,132,109],lamp:[.72,.73,-1.98],tail:[.62,.87,2.22],marks:[.82,1.39],plates:[[2.352,.645,.46,-.05],[-2.362,.40,.46]],rim:.285,roof:[1.285,.60,-.24,1.0],stock:['#e9ecef','#151618','#8d949b']},
+{name:'AMG G 63',kind:'OFF-ROADER',traits:['LOW END','TALL AND HEAVY'],color:0x2a2d32,power:142,launch:7.2,grip:10.3,pull:[1.12,-.22,28],desc:'2018 Mercedes-AMG G 63 • pranav27',
+ long:4.72,cabin:true,tall:.46,sound:1,beat:4,red:7000,shift:[6500,3000],ratios:[0,500,325,230,175,138,112,94,80],lamp:[.592,.96,-2.03],tail:[.80,.80,2.24],marks:[.85,1.47],plates:[[2.245,.60,.46,0],[-2.33,.70,.46]],rim:.30,roof:[1.94,.80,-1.0,2.4],stock:['#26493d','#151618','#8d949b'],snow:.84},
+{name:'RALLY 31',kind:'RALLY CAR',traits:['TURBO PUNCH','BEST ON SNOW'],color:0xee7a10,power:172,launch:8.9,grip:11.9,pull:[1.05,-.10,36],desc:'1980s-style rally hatchback • snow rally pack',
+ long:4.029,cabin:true,tall:0,sound:0,beat:2.5,red:7800,shift:[7500,4000],ratios:[0,560,372,272,214,175,146],lamp:[.62,.72,-1.90],tail:[.62,.81,1.92],marks:[.805,1.25],plates:[[2.012,.505,.36,0],[-2.018,.378,.40]],rim:.215,roof:[1.335,.55,-.32,1.02],stock:['#ee7a10','#1b1c1f','#8d949b'],snow:.88},
+{name:'DEFENDER 110',bonnet:1.62,kind:'OFF-ROADER',traits:['DIESEL PULL','GOES ANYWHERE'],color:0x4c5a45,power:112,launch:6.6,grip:9.7,pull:[1.16,-.32,24],desc:'2007 Land Rover Defender 110 • meeww',
+ long:4.775,cabin:true,tall:.52,sound:1,beat:2,red:5000,shift:[4700,2300],ratios:[0,470,300,212,160,128,104],lamp:[.72,.98,-2.20],tail:[.74,.86,2.14],marks:[.836,1.46],plates:[[2.19,.625,.40,0],[-2.345,.555,.42]],rim:.262,roof:[1.80,.80,-1.1,2.1],stock:['#c9c3ae','#34373b','#8d949b'],snow:.96}]
 let choice=0,garage=true,ready=false
 let probeMap=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),probe=new T.CubeCamera(.05,2800,probeMap),lastProbe=-999,probeInside=false
 // What the paint mirrors is cleaned on its way there. One broken or absurdly bright pixel, a sliver of rock seen from its edge, was enough to turn the whole car white or black for the next 110 m.
@@ -6457,29 +6572,38 @@ for(let j=0;j<48;j++){
 let a=j*PI/24;let o=mesh(box,new T.MeshBasicMaterial({color:j%4?0x50647d:0x9bdfff}),studio)
 o.position.set(21*sin(a),2,21*cos(a));o.rotation.y=a;o.scale.set(j%4?.025:.104,7,.035)}
 const Hall=Cars.hall(studio),studioMap=Hall.map
-function display(){dirty=false;
+function display(){dirty=false;if(Door.on){Door.show();return}
 let portrait=C.aspect<1;stageCam.aspect=C.aspect;if(cabinPreview){studio.add(car);Hall.fresh(car);cabinStudio();return}stageCam.fov=portrait?48:37;stageCam.updateProjectionMatrix();stageCam.projectionMatrix.elements[8]=portrait?0:-.317;stageCam.projectionMatrix.elements[9]=portrait&&tuning?-.28:0
 let radius=portrait?6.22/C.aspect:Math.max(5.4,13.65/C.aspect+.66)
 if(Round.on){stageCam.projectionMatrix.elements[8]=0;stageCam.projectionMatrix.elements[9]=0;radius=(portrait?radius:Math.max(5,.85+8.18/(C.aspect*.96)))*Round.zoom}
+else if(portrait&&Career.where==='home'){const low=$('worlds').getBoundingClientRect().top/innerHeight;stageCam.projectionMatrix.elements[9]=-(1-low-.10)}
 else if(!portrait){
- let panel=tuning?$('tune').getBoundingClientRect().right/innerWidth:.30
- stageCam.projectionMatrix.elements[8]=-panel
- stageCam.projectionMatrix.elements[9]=tuning?0:-.096
- radius=Math.max(radius,.85+8.18/(C.aspect*(.96-panel)))
+ if(Career.where==='home'){ // beside the three modes: they stand on the right, on phones on the left
+  const q=$('worlds').getBoundingClientRect(),left=q.left<innerWidth/2,taken=left?q.right/innerWidth:1-q.left/innerWidth,low=$('race').getBoundingClientRect().top/innerHeight
+  stageCam.projectionMatrix.elements[8]=left?-taken:taken;stageCam.projectionMatrix.elements[9]=-(1-low-.105);radius=Math.max(3.55/(low-.105),.85+7.1/(C.aspect*(1-taken)))}
+ else{
+  const panel=tuning?$('tune').getBoundingClientRect().right/innerWidth:.30
+  stageCam.projectionMatrix.elements[8]=-panel;stageCam.projectionMatrix.elements[9]=tuning?0:-.096
+  radius=Math.max(radius,.85+8.18/(C.aspect*(.96-panel)))}
 }
-stageCam.position.set(radius*sin(orbit)*cos(elev),.7+radius*sin(elev),radius*cos(orbit)*cos(elev));stageCam.lookAt(0,.71,0)
+{const lift=cars[choice].tall*.55;radius*=1+cars[choice].tall*.16;stageCam.position.set(radius*sin(orbit)*cos(elev),.7+lift+radius*sin(elev),radius*cos(orbit)*cos(elev));stageCam.lookAt(0,.71+lift,0)}
 studio.add(car);car.position.set(0,0,0);car.rotation.set(0,0,0);Hall.fresh(car)
 Hall.look(stageCam,car);Scenery.lens(stageCam,R.domElement.height);R.render(studio,stageCam);S.add(car)}
 const specItems=[
  ['2022 Porsche 911 GT3','992 · PDK','4.0 L flat-six','375 kW / 510 PS','470 Nm','3.4 s','318 km/h','7-speed PDK · Rear drive','The naturally aspirated engine reaches 9,000 rpm. A double-wishbone front suspension helps keep the front tires in contact with the road when braking hard.','https://newsroom.porsche.com/dam/jcr%3Afb50dab0-0b3d-4b2d-b4d7-70e42fc381cf/PAG_992_GT3_EN.pdf'],
  ['2018 BMW M5','F90 · M xDrive','4.4 L twin-turbo V8','441 kW / 600 PS','750 Nm','3.4 s','250 km/h¹','8-speed M Steptronic · AWD','M xDrive can direct drive to the rear wheels alone. ¹The standard speed limiter is set to 250 km/h. The optional M Driver’s Package raises it to 305 km/h.','https://www.press.bmwgroup.com/global/article/attachment/T0273540EN/399364'],
+ ['Porsche 911 Turbo S','992 · 2020','3.7 L twin-turbo flat-six','478 kW / 650 PS','800 Nm','2.7 s','330 km/h','8-speed PDK · All-wheel drive','Two turbochargers with variable vanes feed the engine, and power goes to all four wheels. That makes it the quickest car here from a standstill.','https://newsroom.porsche.com/en/2020/products/porsche-new-911-turbo-s-coupe-cabriolet-top-of-the-range-premiere-20110.html'],
+ ['Nissan GT-R','R35 · 2017','3.8 L twin-turbo V6','419 kW / 570 PS','637 Nm','about 2.8 s','315 km/h','6-speed dual clutch · All-wheel drive','The gearbox sits at the rear axle, which balances the weight between front and rear.','https://www.nissan.co.nz/vehicles/new/gt-r-r35-my18-co/performance.html'],
+ ['Mercedes-AMG G 63','W463 · 2018','4.0 L twin-turbo V8','430 kW / 585 PS','850 Nm','4.5 s','220 km/h¹','9-speed AMG Speedshift · All-wheel drive','Tall, heavy and very strong: brake early and let it settle before a bend. ¹Limited; 240 km/h with the AMG Driver’s Package.','https://www.mbusa.com/vcm/MB/DigitalAssets/AboutUs/PressReleases/PR-2019_Mercedes-AMG_G63.pdf'],
+ ['Rally 31','Design car · 1980s style','2.1 L five-cylinder turbo','265 kW / 360 PS','450 Nm','about 5 s','about 200 km/h','6-speed manual · All-wheel drive','Not a real model: it was drawn for this game’s snow stage, with studded tyres, long-travel suspension and four spot lamps. It keeps more of its grip on snow and ice than any road car here.',''],
+ ['Land Rover Defender 110','2.4 TDCi · 2007–2011','2.4 L four-cylinder turbo diesel','90 kW / 122 PS','360 Nm','15.8 s','132 km/h','6-speed manual · Permanent four-wheel drive','The real one is slow and stops at nothing. In Drive X it gets more power, so that it can keep up in a race; on snow its tall tyres bite where sports cars slide.','https://cars-data.com/en/land-rover/defender/2007-suv-5241/110-2-4-td-station-wagon-s--44953/specs'],
  ['Porsche 911 GT3 RS','992 · RS','4.0 L flat-six','386 kW / 525 PS','465 Nm','3.2 s','296 km/h','7-speed PDK · Rear drive','A movable upper rear wing reduces drag on straights. In Drive X the RS presets change the look of the GT3 only.','https://www.porsche.com/international/models/911/911-gt3-rs/911-gt3-rs/']]
 function detailsFor(i){
  let [name,variant,engine,power,torque,sprint,speed,drive,note,url]=specItems[i]
- return '<h2>'+name+'</h2><small>'+variant+'</small><p>'+drive+'</p><dl>'+['Engine','Power','Torque','0–100 km/h','Top speed'].map((k,n)=>'<dt>'+k+'</dt><dd>'+specItems[i][n+2]+'</dd>').join('')+'</dl><p>'+note+'</p><a target="_blank" rel="noopener" href="'+url+'">Manufacturer specifications ↗</a>'
+ return '<h2>'+name+'</h2><small>'+variant+'</small><p>'+drive+'</p><dl>'+['Engine','Power','Torque','0–100 km/h','Top speed'].map((k,n)=>'<dt>'+k+'</dt><dd>'+specItems[i][n+2]+'</dd>').join('')+'</dl><p>'+note+'</p>'+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+(/cars-data/.test(url)?'Specifications on cars-data.com':'Manufacturer specifications')+' ↗</a>':'')
 }
 $('specBtn').onclick=()=>{
- $('specContent').innerHTML='<small>REAL VEHICLE · GAME PERFORMANCE VARIES</small>'+detailsFor(choice)+(choice===0?'<details><summary>Compare the 911 GT3 RS</summary>'+detailsFor(2)+'</details><p><a target="_blank" rel="noopener" href="https://configurator.porsche.com/en-IN/mode/model/992812">Porsche India configurator ↗</a></p>':'')
+ $('specContent').innerHTML='<small>'+(specItems[choice][9]?'REAL VEHICLE · GAME PERFORMANCE VARIES':'MADE FOR THE GAME')+'</small>'+detailsFor(choice)+(choice===0?'<details><summary>Compare the 911 GT3 RS</summary>'+detailsFor(specItems.length-1)+'</details><p><a target="_blank" rel="noopener" href="https://configurator.porsche.com/en-IN/mode/model/992812">Porsche India configurator ↗</a></p>':'')
  $('specs').showModal();$('specs').scrollTop=0
 }
 $('specClose').onclick=()=>$('specs').close()
@@ -6490,9 +6614,9 @@ const swatches=[['Guards red','#e4120a'],['Racing yellow','#ffcf02'],['Fluoresce
 const mPalette=[['Fire Red Metallic','#c81020','#8e262e'],['Carbon black','#2b2b2b'],['Graphite','#464646'],['Storm blue','#333d45'],['Emerald','#02583f'],['Midnight','#16151a'],['Titanium','#555557'],['Glacier white','#d9d9d9'],['Deep blue','#0f358b']]
 let cabinPreview=false,showSeats=false,groupId=0
 const lookIds=['finish','rims','calipers','sideArt','decal','hood','trimColor','cabinSeat','edgeTint','roofFinish']
-const stock=i=>({color:['#0089ff','#711500'][i],factory:true,finish:'default',edgeTint:'',roofFinish:'body',cabinSeat:['#414246','#151618'][i],rims:'',calipers:'',sideArt:'none',decal:'#db1810',hood:'off',trimColor:['#ef3223','#8d949b'][i]})
-const looks=cars.map((c,i)=>{try{const u={...stock(i),...JSON.parse(localStorage['driveLook3'+i]||'{}')};if(i&&u.cabinSeat==='#875031')Object.assign(u,{cabinSeat:stock(i).cabinSeat,trimColor:u.trimColor==='#51afff'?stock(i).trimColor:u.trimColor});return u}catch{return stock(i)}}) // brown seats were the M5's old standard
-const kits=[[],[]]
+const stock=i=>({color:cars[i].stock[0],factory:true,finish:'default',edgeTint:'',roofFinish:'body',cabinSeat:cars[i].stock[1],rims:'',calipers:'',sideArt:'none',decal:'#db1810',hood:'off',trimColor:cars[i].stock[2]})
+const looks=cars.map((c,i)=>{try{const u={...stock(i),...JSON.parse(localStorage['driveLook3'+i]||'{}')};if(i===1&&u.cabinSeat==='#875031')Object.assign(u,{cabinSeat:stock(i).cabinSeat,trimColor:u.trimColor==='#51afff'?stock(i).trimColor:u.trimColor});return u}catch{return stock(i)}}) // brown seats were the M5's old standard
+const kits=cars.map(()=>[])
 let rsRef=new Image();roadJobs.push(()=>Files.image('025').then(()=>{rsRef.src=Files.address('025')}))
 let ink=texture(512,()=>{});ink.wrapT=ink.wrapS=T.ClampToEdgeWrapping
 function sticker(set){
@@ -6543,20 +6667,20 @@ function addFinish(root,i){
  o.material=known.get(m)
  })
 }
-const artUniforms={graphic:{value:ink},paintInk:{value:new T.Color()},lettering:{value:0},bands:{value:0},carbonRoof:{value:0}}
+const artUniforms={graphic:{value:ink},paintInk:{value:new T.Color()},lettering:{value:0},bands:{value:0},carbonRoof:{value:0},roof:{value:new T.Vector4}}
 function decorate(m){
  m.customProgramCacheKey=()=>'paint-art'
  m.onBeforeCompile=sh=>{
   Object.assign(sh.uniforms,artUniforms);Cars.flakes(sh)
   sh.vertexShader='attribute vec3 carPoint;varying vec3 localBody;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlocalBody=carPoint;')
-  sh.fragmentShader='varying vec3 localBody;uniform vec3 paintInk;uniform float bands;uniform float carbonRoof;uniform float lettering;uniform sampler2D graphic;\n'+sh.fragmentShader.replace('#include <color_fragment>',`
+  sh.fragmentShader='varying vec3 localBody;uniform vec3 paintInk;uniform float bands;uniform float carbonRoof;uniform vec4 roof;uniform float lettering;uniform sampler2D graphic;\n'+sh.fragmentShader.replace('#include <color_fragment>',`
   #include <color_fragment>
   float dx=abs(localBody.x);
   vec2 printUV=vec2(.5-sign(localBody.x)*localBody.z/1.50,(localBody.y-.245)/.22);
   float op=0.;
   if(dx>.64 && lettering>.5 && min(printUV.x,printUV.y)>0. && max(printUV.x,printUV.y)<1.)op=texture2D(graphic,printUV).a;
   if(bands>.5&&localBody.y>.55&&dx<.155&&(bands<1.5||dx>.025))op=1.;
-  if(carbonRoof>.5 && localBody.y>1.115 && dx<.516 && localBody.z>-.46 && localBody.z<.88){
+  if(carbonRoof>.5 && localBody.y>roof.x && dx<roof.y && localBody.z>roof.z && localBody.z<roof.w){
    float weave=sin(390.*(localBody.x+localBody.z))*sin(390.*(localBody.x-localBody.z));
    diffuseColor.rgb=vec3(.020,.022,.028)+.009*weave;
   }
@@ -6564,16 +6688,16 @@ function decorate(m){
   `)
  }
 }
-const wheelUniforms={wheelTint:{value:new T.Color()},changeRim:{value:0},edgeTone:{value:new T.Color()},useEdge:{value:0}}
+const wheelUniforms={wheelTint:{value:new T.Color()},changeRim:{value:0},rim:{value:.281},edgeTone:{value:new T.Color()},useEdge:{value:0}}
 function wheelFinish(m){
  m.customProgramCacheKey=()=> 'paint-wheel'
  m.onBeforeCompile=sh=>{
   Object.assign(sh.uniforms,wheelUniforms)
   sh.vertexShader='attribute vec3 carPoint;varying vec3 wheelPoint;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwheelPoint=carPoint;')
-  sh.fragmentShader='varying vec3 wheelPoint;uniform vec3 wheelTint;uniform float changeRim;uniform vec3 edgeTone;uniform float useEdge;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  sh.fragmentShader='varying vec3 wheelPoint;uniform vec3 wheelTint;uniform float changeRim;uniform float rim;uniform vec3 edgeTone;uniform float useEdge;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
   float radius=length(wheelPoint.yz);
-  if(changeRim>.5&&radius<.281&&radius>.036&&abs(wheelPoint.x)>.041) diffuseColor.rgb=wheelTint*(.68+.32*diffuseColor.r);
-  if(useEdge>.5&&radius>.248&&radius<.28&&abs(wheelPoint.x)>.08)diffuseColor.rgb=edgeTone;`)
+  if(changeRim>.5&&radius<rim&&radius>.036&&abs(wheelPoint.x)>.041) diffuseColor.rgb=wheelTint*(.68+.32*diffuseColor.r);
+  if(useEdge>.5&&radius>rim-.033&&radius<rim-.001&&abs(wheelPoint.x)>.08)diffuseColor.rgb=edgeTone;`)
  }
 }
 const decalsReady=()=>{if(ready)applyLook()}
@@ -6598,9 +6722,9 @@ function applyLook(){
  $('picker').value=u.color
  for(let id of lookIds)$(id).value=u[id]
  $('presets').hidden=choice!==0;$('sideArt').options[1].disabled=choice!==0
- $('tuneName').textContent=cars[choice].name
+ $('tuneName').textContent=cars[choice].name;{const b=$('groups').children[2];b.hidden=!cars[choice].cabin;if(b.hidden&&groupId===2)panel(0)}
  function coat(m,src){
-  m.color.copy(src.color)
+  if(choice>1)m.color.set(cars[choice].stock[0]);else m.color.copy(src.color)
   if(!u.factory)m.color.set(u.color)
   m.metalness=({metal:.82,satin:.45,gloss:.04})[u.finish]??.52
   m.roughness=({metal:.30,satin:.50,gloss:.42})[u.finish]??.36
@@ -6617,6 +6741,7 @@ function applyLook(){
  stockBrake.color.set(u.calipers||'#ba1810')
  Cars.dress(u)
  for(let o of brakePieces)o.visible=!!u.calipers
+ artUniforms.roof.value.set(...cars[choice].roof);wheelUniforms.rim.value=cars[choice].rim
  artUniforms.carbonRoof.value=+(u.roofFinish==='carbon')
  wheelUniforms.edgeTone.value.set(u.edgeTint||'#111111')
  wheelUniforms.useEdge.value=+!!u.edgeTint
@@ -6645,11 +6770,10 @@ $('iceRS').onclick=()=>{editLook({...stock(0),factory:false,color:'#c0ccd7',side
 $('resetLook').onclick=()=>editLook(stock(choice))
 function tuneOpen(v){
  if(comparing){comparing=false;applyLook()}
- tuning=v;panel(0);$('shop').classList.toggle('tuning',v);$('tune').hidden=!v;$('customTab').classList.toggle('active',v);dirty=true
+ tuning=v;panel(0);$('shop').classList.toggle('tuning',v);$('tune').hidden=!v;dirty=true
  if(v)$('tune').scrollTop=0
 }
-$('customTab').onclick=()=>Career.page('tune')
-$('saveLook').onclick=()=>routePage(false)
+$('saveLook').onclick=()=>Career.page('garage')
 
 $('compare').onclick=()=>{comparing=!comparing;applyLook()}
 const garageLights=studio.children.filter(o=>o.isLight).map(o=>[o,o.intensity])
@@ -6661,7 +6785,8 @@ $('lightSet').onchange=()=>{
  dirty=true
 }
 function panel(k){
- groupId=k;dirty=true;showSeats=false
+ if(k===2&&!cars[choice].cabin)k=0
+ groupId=k;dirty=true;seatView(false)
  for(let i=0;i<3;i++){
    $('group'+i).hidden=k!==i
    $('groups').children[i].setAttribute('aria-pressed',k===i)
@@ -6671,48 +6796,47 @@ function panel(k){
  $('tune').scrollTop=0
 }
 for(let b of $('groups').children)b.onclick=()=>panel(+b.dataset.group)
-$('driverCam').onclick=()=>{showSeats=false;lookX=lookY=0;dirty=true}
-$('seatCam').onclick=()=>{showSeats=true;lookX=lookY=0;dirty=true}
+function seatView(on){showSeats=on;$('driverCam').setAttribute('aria-pressed',!on);$('seatCam').setAttribute('aria-pressed',on);dirty=true}
+$('driverCam').onclick=()=>{lookX=lookY=0;seatView(false)}
+$('seatCam').onclick=()=>{lookX=lookY=0;seatView(true)}
 function cabinStudio(){
  let pane=$('tune').getBoundingClientRect().right/innerWidth
  car.position.set(0,0,0);car.rotation.set(0,0,0);Cars.behind(studio);Cars.inside(true,0);Cars.boards(true)
- if(drag&&showSeats){showSeats=false;lookX=lookY=0}
+ if(drag&&showSeats){seatView(false);lookX=lookY=0}
  stageCam.fov=showSeats?66:62;stageCam.updateProjectionMatrix();stageCam.projectionMatrix.elements[8]=-pane
  if(showSeats){stageCam.position.set(...Cars.spec.seats[0]);stageCam.lookAt(...Cars.spec.seats[1])}
  else Cars.head(stageCam,turnBy(lookX,-.12),lookY-.07)
  studio.add(car);Scenery.lens(stageCam,R.domElement.height);R.render(studio,stageCam);S.add(car);Cars.inside(false)
 }
 
-function routePage(open){Career.page(open?'levels':'garage')}
-$('garageTab').onclick=()=>Career.page('garage');$('routeTab').onclick=()=>Career.page('levels');$('raceTab').onclick=()=>Career.page('race')
-for(const b of $('raceSteps').children)b.onclick=()=>Career.page(b.dataset.page)
-$('nextUp').onclick=()=>Career.page('levels');$('plateBtn').onclick=()=>openProfile(3,true);$('nextLevel').onclick=()=>Career.goNext()
+function routePage(open){Career.page(open?'levels':'home')}
+$('homeTab').onclick=$('goBack').onclick=()=>Career.page('home');$('garageTab').onclick=()=>Career.page('garage');$('routeTab').onclick=()=>Career.page('levels');$('paintBtn').onclick=()=>Career.page('tune');$('carGo').onclick=()=>Career.page('garage');for(const b of $('pickTabs').children)b.onclick=()=>Career.page(b.dataset.to)
+$('plateBtn').onclick=()=>openProfile(3,true);$('nextLevel').onclick=()=>Career.goNext()
 
-let axles=[],imports=[],ownTails=[],activePlate,plateMaterial
+let axles=[],imports=[],ownTails=[],activePlate,plateMaterial,plateFront
 function personalize(){
 let name=$('tag').value.trim().toUpperCase().slice(0,12)||'DRIVE X'
-let cv=document.createElement('canvas');drawPlate(cv,name,Save.get('plate','euro'))
-let tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace
-if(!plateMaterial)plateMaterial=new T.MeshBasicMaterial({map:tx});else{plateMaterial.map.dispose();plateMaterial.map=tx}
+const style=Save.get('plate','euro'),paint=front=>{const cv=document.createElement('canvas');drawPlate(cv,name,style,front);const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;return tx}
+if(!plateMaterial){plateMaterial=new T.MeshBasicMaterial({map:paint()});plateFront=new T.MeshBasicMaterial({map:paint(true)})}else for(const [m,front] of [[plateMaterial,false],[plateFront,true]]){m.map.dispose();m.map=paint(front)}
+plateMaterial.visible=plateFront.visible=style!=='none'
 try{localStorage.driveXPlate=name}catch{}
 }
 try{$('tag').value=localStorage.driveXPlate||''}catch{}
 $('tag').oninput=()=>{personalize();showPlate()}
 $('tag').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&modeTouch.matches){e.preventDefault();e.target.blur()}} // on a phone it only puts the keyboard away
 personalize()
-function addPlate(root,z,y,width=.54){let o=mesh(new T.PlaneGeometry(width,width*.227),plateMaterial,root);o.position.set(0,y,z);if(z<0)o.rotation.y=PI;return o}
+function addPlate(root,z,y,width=.54){let o=mesh(new T.PlaneGeometry(width,width*.227),z<0?plateFront:plateMaterial,root);o.position.set(0,y,z);if(z<0)o.rotation.y=PI;return o}
 // The graphics driver prepares its shaders side by side when it is asked for all of them first; asked one by one, the page stands still for each.
 async function shadersReady(){
  if(!R.extensions.has('KHR_parallel_shader_compile'))return
  const until=performance.now()+15000;while(performance.now()<until&&!lost()&&!R.info.programs.every(q=>q.isReady()))await new Promise(r=>setTimeout(r,16))}
-async function install(){
 const breathe=()=>new Promise(r=>setTimeout(r,8)) // lets the page draw and answer between two heavy steps
-for(let index of [0,1]){
+async function loadCar(index){
 const [data,light]=await Promise.all([Files.bytes('car'+index),Files.bytes('shade'+index)]),file=await Unpack.model(data);Files.drop('car'+index);await breathe()
 let gltf=await new T.GLTFLoader().parseAsync(file,''),model=gltf.scene;await breathe()
 let root=new T.Group(),rig=new T.Group();root.add(rig);rig.add(model)
 let bounds=new T.Box3().setFromObject(model,true),size=bounds.getSize(new V())
-let scale=(index?4.9:4.575)/Math.max(size.x,size.z)
+let scale=cars[index].long/Math.max(size.x,size.z)
 model.position.sub(bounds.getCenter(new V()));rig.scale.setScalar(scale);rig.position.y=.018+size.y*scale/2;rig.rotation.y=PI+(size.x>size.z?PI/2:0)
 rig.updateMatrixWorld(true)
 let moving=[]
@@ -6725,27 +6849,35 @@ if(o.isMesh){o.castShadow=!o.material.transparent;o.receiveShadow=true;for(let m
 Cars.prepare(gltf,rig,root,index,light);await breathe()
 for(let side of [-1,1])for(let front of [-1,1]){
 let pivot=new T.Group(),spinner=new T.Group();pivot.add(spinner);root.add(pivot)
-pivot.position.set(side*(index?(front<0?.8:.776):(front<0?.77:.751)),front<0?.365:(index?.373:.381),index?(front<0?-1.594:1.364):(front<0?-1.242:1.214))
+if(index>1){const b=new T.Box3;for(const [m,c] of moving)if(c.x*side>0&&c.z*front>0)b.union(new T.Box3().setFromObject(m,true));b.getCenter(pivot.position)}else pivot.position.set(side*(index?(front<0?.8:.776):(front<0?.77:.751)),front<0?.365:(index?.373:.381),index?(front<0?-1.594:1.364):(front<0?-1.242:1.214))
 pivot.updateMatrixWorld(true)
 for(let [m,c] of moving)if(c.x*side>0&&c.z*front>0){
 let initial=m.matrixWorld.clone();spinner.add(m);m.matrixAutoUpdate=false;m.matrix.copy(spinner.matrixWorld).invert().multiply(initial)}
-batchRigid(spinner);axles.push({pivot,spinner,front,index})}
-await breathe();batchRigid(rig,true,1);await breathe();Cars.settle(rig,root);let rearPlate=addPlate(root,index?2.362:2.262,index?.855:.516,index?.424:.409)
-rearPlate.rotation.x=index?-.14:-.08
-addPlate(root,index?-2.469:-2.308,index?.465:.347,.43)
-imports.push(root);root.visible=false;car.add(root)
-}
-prepareLooks();ownTails=imports.map(Cars.tails);choose(Save.get('car',0));await Scenery.load(Scenery.active);await breathe();await Hall.warm(car,stageCam);requestAnimationFrame(draw)}
-
+batchRigid(spinner);spinner.traverse(o=>{const q=o.isMesh&&o.geometry.attributes.shade;if(q&&q.array[0]<1.5)for(let k=0;k<q.count;k++)q.array[k]+=2});axles.push({pivot,spinner,front,side,index})}
+rig.traverse(o=>{if(o.isMesh&&/^Num_(?!31)/.test(o.material.name))o.visible=false});await breathe();batchRigid(rig,true,1);await breathe();Cars.settle(rig,root);const [behind,ahead]=cars[index].plates;addPlate(root,...behind).rotation.x=behind[3];addPlate(root,...ahead)
+imports[index]=root;root.visible=false;car.add(root)}
+// The first two cars are there from the start (the rivals drive them). The others come when they are chosen.
+const coming=[]
+function fetchCar(i){return coming[i]??=loadCar(i).then(async()=>{addFinish(imports[i],i);ownTails[i]=Cars.tails(imports[i]);if(choice===i){showCar();await breathe();await Hall.warm(car,stageCam)}dirty=true;lastGarage=-99}).catch(e=>{coming[i]=null;throw e})}
+async function install(){
+for(const i of [0,1]){coming[i]=loadCar(i);await coming[i]}
+prepareLooks();ownTails=imports.map(Cars.tails);const last=Save.get('car',0);choose(last);if(!imports[choice])await fetchCar(choice).catch(()=>choose(0));await Scenery.load(Scenery.active);await breathe();await Hall.warm(car,stageCam);requestAnimationFrame(draw)}
+// what changes once the chosen car stands there
+function showCar(){
+ if(!cars[choice].cabin&&cabinPreview){cabinPreview=false;$('sideView').hidden=false;if(tuning)panel(0)}
+ const here=!!imports[choice];imports.forEach((o,i)=>{o.visible=choice===i});$('carWait').hidden=here
+ if(here&&imports[1])applyLook()
+ if(ownLights)Night.move(ownLights,cars[choice].lamp)
+ dirty=true}
 
 function choose(n){
 comparing=false;choice=(n+cars.length)%cars.length;if(ready)Save.set('car',choice)
-imports.forEach((o,i)=>o.visible=choice===i)
-let carData=cars[choice]
-$('className').textContent=['TRACK SERIES','SPORT SEDAN'][choice]+' · '+(choice+1)+' / '+cars.length
-$('power').textContent=['HIGH RPM','LOW END'][choice];$('grip').textContent=['PRECISION','STABLE'][choice]
-if(imports.length===2)applyLook();$('model').textContent=carData.name;$('spec').textContent=carData.desc
+let carData=cars[choice];$('carWait').textContent='LOADING '+carData.name.toUpperCase()+' …';showCar()
+if(ready&&!imports[choice]){const mine=choice;fetchCar(mine).catch(e=>{console.warn(e);if(choice===mine)$('carWait').textContent='THE CAR DID NOT ARRIVE · CHECK THE CONNECTION, THEN CHOOSE IT AGAIN'})}
+$('className').textContent=carData.kind+' · '+(choice+1)+' / '+cars.length
+$('model').textContent=carData.name;$('spec').innerHTML='<span class=mood>'+carData.traits.join(' · ')+'</span><span class=from>'+carData.desc+'</span>'
 record=0;try{record=+localStorage[recordKey()]||0}catch{}
+if(Career.where==='garage')Deck.cars()
 }
 // Prime the shared materials in short batches while the driver is in the garage.
 function prepareTrack(){
@@ -6768,15 +6900,16 @@ function prepareTrack(){
  requestAnimationFrame(next)
 }
 // 0 driving · 2 and 1 the curtain is up and the first picture is being made · 3 something is still on its way
-let waitingRoute=0,roadIn=null,roadHere=false,leaving=0
+let seatWarm=false,waitingRoute=0,roadIn=null,roadHere=false,leaving=0
 const fetchRoad=()=>roadIn??=Promise.all(roadJobs.map(f=>f())).then(()=>{roadHere=true})
 // Behind the curtain: every shader of the road and its cars, prepared side by side
 async function warmRoad(){
+ Cockpit.ready(choice)
  if(!R.extensions.has('KHR_parallel_shader_compile'))return
- const other=imports[1-choice],all=new T.Group();car.remove(other)
+ const others=imports.filter((o,i)=>o&&i!==choice),all=new T.Group();car.remove(...others)
  imports[choice].traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)o.material.envMap=probeMap.texture})
  all.children=S.children.filter(o=>!o.isLight&&(o.visible||o.isInstancedMesh))
- try{R.compile(all,C,S)}finally{all.children=[];car.add(other)}
+ try{R.compile(all,C,S)}finally{all.children=[];car.add(...others)}
  await shadersReady()
 }
 function routeLoad(){
@@ -6791,9 +6924,9 @@ function finishLoad(){
  }
 }
 
-function showroom(){Finale.clear();roam=false;dipped=0;Music.hush();document.body.classList.remove('paused','starting');waitingRoute=0;leaving++;Sharp.drive(false);$('curtain').hidden=true;lastProbe=-999;imports.forEach(obj=>obj.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.material.envMap=studioMap;o.material.envMapIntensity=1.05}}));routePage(false);ready&& (lastGarage=-99);document.body.classList.remove("driver");
+function showroom(){Finale.clear();Sprint.hide();Jam.begin(0);Dusk.begin(false);Night.set(false);Scenery.night(false);roam=false;dipped=0;Music.hush();document.body.classList.remove('paused','starting');waitingRoute=0;leaving++;Sharp.drive(false);$('curtain').hidden=true;lastProbe=-999;imports.forEach(obj=>obj.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.material.envMap=studioMap;o.material.envMapIntensity=1.05}}));routePage(false);ready&& (lastGarage=-99);document.body.classList.remove("driver");
 $('menu').close();state=0;garage=true;K={};reverse=false;holdBrake=0;s=v=w=yaw=steer=slip=t=lateral=spin=acc=corner=0;gear=1;rpm=1000;view=4;orbit=-2.36;elev=.17;camAngle=angle(0);lookX=lookY=0;document.body.classList.add('selecting');choose(choice)}
-$('prev').onclick=()=>choose(choice-1);$('next').onclick=()=>choose(choice+1);$('change').onclick=showroom;$('dashBack').onclick=()=>{const n=Career.live<0?'race':'levels';showroom();Career.page(n)}
+$('prev').onclick=()=>choose(choice-1);$('next').onclick=()=>choose(choice+1);$('change').onclick=showroom;$('dashBack').onclick=()=>{const n=Career.live<0?'home':'levels';showroom();Career.page(n)}
 // The game on the home screen: the whole screen on every phone (Safari on the iPhone keeps its bars on a web page), and one tap to play. Every browser has its own way there.
 const Home=(()=>{
  let host=window;try{if(parent.document)host=parent}catch{}
@@ -6810,15 +6943,18 @@ const Home=(()=>{
  $('homeAdd').onclick=()=>{const q=host.homeAsk;if(!q)return;host.homeAsk=null;q.prompt();q.userChoice.then(c=>{if(c.outcome==='accepted')host.homeDone=true;draw()},draw)}
  draw();return {can,draw}})()
 $('race').onclick=()=>{
- if(!ready||waitingRoute===3||Career.forward()||Tilt.before(()=>$('race').onclick()))return
+ if(!ready||waitingRoute===3||Tilt.before(()=>$('race').onclick()))return
+ if(garage&&!Door.on&&Door.can()&&Save.get('getin',1)&&!seatWarm){seatWarm=true;Career.arm();fetchAhead();Door.open(true);return}seatWarm=false // Settings: get in first. A car that is still on its way waits behind the curtain instead
  Career.arm();routeLoad();const id=+$('course').value,turn=++leaving
  if(!audio&&window.AudioContext)initSound();audio?.resume();Music.wake() // phones allow sound only from a tap
- if(roadHere&&Scenery.has(id)&&built===id&&!Later.left&&!Tilt.asking){setOff(id);return}
+ if(roadHere&&imports[choice]&&ownTails[choice]&&Scenery.has(id,atNight())&&(!evening()||Scenery.has(id,true))&&(id!==5||Frost.ready)&&built===plan(id)&&(id<5||imports[5]||![1,2,9,10].includes(+$('mode').value))&&!Later.left&&!Tilt.asking){setOff(id);return}
  waitingRoute=3 // the curtain is drawn first, then the work begins
  const ahead=()=>turn===leaving&&waitingRoute===3
- Promise.all([fetchRoad(),Scenery.load(id),Tilt.asking,new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)))]).then(()=>{if(ahead())setOff(id)})}
+ Promise.all([fetchRoad(),fetchCar(choice),Scenery.load(id,atNight()),evening()&&Scenery.load(id,true),id===5&&Frost.load(),id>4&&[1,2,9,10].includes(+$('mode').value)&&fetchCar(5),Tilt.asking,new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)))]).then(()=>{if(ahead())setOff(id)})}
+// While the driver walks to the car, the road is on its way already
+function fetchAhead(){const id=+$('course').value;Music.wake(true);for(const q of [fetchRoad(),Scenery.load(id,atNight()),evening()&&Scenery.load(id,true),id===5&&Frost.load(),id>4&&[1,2,9,10].includes(+$('mode').value)&&fetchCar(5)])q?.catch?.(()=>{})}
 function setOff(id){
- Later.finish();Sharp.drive(true);if(comparing){comparing=false;applyLook()}world(id);Scenery.use(id);{const m=+$('mode').value;roam=m===3;raceMode=m===1||m===2;duel=m===2}Career.fit();showSound();Music.show();lapCount=circuit?+$('laps').value:1;camAngle=angle(0);lastProbe=-999;resetRace();last=performance.now();garage=false;view=Save.get('view',1);if(!(view<4))view=1;lookX=lookY=0;frames=0;document.body.classList.remove('selecting');cameraName();start()
+ Later.finish();Sharp.drive(true);if(comparing){comparing=false;applyLook()}world(id);Scenery.night(atNight());Scenery.use(id);Night.set(atNight());Dusk.begin(evening(),atNight());{const m=+$('mode').value;roam=m===3;raceMode=[1,2,9,10].includes(m);duel=m===2}Career.fit();showSound();Music.show();lapCount=circuit?(+$('mode').value>3?Math.max(1,Math.round(3300/L)):+$('laps').value):1;camAngle=angle(0);lastProbe=-999;resetRace();Sprint.place();last=performance.now();garage=false;view=Door.riding?1:Save.get('view',1);if(!(view<4))view=1;if(view===1&&!cars[choice].cabin)view=0;lookX=lookY=0;frames=0;document.body.classList.remove('selecting');cameraName();start()
  waitingRoute=3;const turn=leaving;warmRoad().catch(e=>console.warn(e)).then(()=>{if(turn===leaving&&waitingRoute===3)waitingRoute=2})}
 Career.restore();muted=Save.get('muted',false);showSound();Tilt.bind()
 showroom()
@@ -6888,8 +7024,6 @@ function leaveBoot(quick){
  $('boot').animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:620,fill:'forwards'}).onfinish=done
 }
 function updatePilot(){
- $('driverBtn').textContent=playerName||'Driver'
- $('driverBtn').title='Change driver name'
 }
 function toast(text){const b=$('toast');b.textContent=text;b.hidden=false;b.style.animation='none';b.offsetWidth;b.style.animation='';clearTimeout(toast.t);toast.t=setTimeout(()=>b.hidden=true,3000)}
 function arrive(){
@@ -6919,7 +7053,7 @@ function showStep(n){
 function showPlate(){
  const style=Save.get('plate','euro');drawPlate($('plateShow'),$('tag').value.trim().toUpperCase().slice(0,12)||'DRIVE X',style)
  $('plateName').hidden=!playerName||playerName==='Guest'
- $('plateStyles').innerHTML='';for(const k in PLATES){const b=document.createElement('button'),ok=k!=='gold'||Career.owns('gold');b.type='button';b.textContent=PLATES[k].toUpperCase()+(ok?'':' · LEVEL 12');b.disabled=!ok;b.setAttribute('aria-pressed',k===style);b.onclick=()=>{Save.set('plate',k);personalize();showPlate()};$('plateStyles').append(b)}
+ $('plateStyles').innerHTML='';for(const k in PLATES){const b=document.createElement('button'),ok=!['gold','frost'].includes(k)||Career.owns(k);b.type='button';b.textContent=PLATES[k].toUpperCase()+(ok?'':' · LEVEL '+(k==='gold'?12:14));b.disabled=!ok;b.setAttribute('aria-pressed',k===style);b.onclick=()=>{Save.set('plate',k);personalize();showPlate()};$('plateStyles').append(b)}
  dirty=true;lastGarage=-99
 }
 // The phone's own keyboard hides much of the screen: while someone types, keep just the field and its buttons, at the top.
@@ -6929,17 +7063,16 @@ for(const field of [$('driverName'),$('tag')]){
 }
 $('plateName').onclick=()=>{$('tag').value=playerName.toUpperCase().slice(0,12);personalize();showPlate()}
 $('plateStock').onclick=()=>{$('tag').value='DRIVE X';personalize();showPlate()}
-for(const b of $('steerPick').children)b.onclick=()=>{prefs.steering=b.dataset.steer;savePads();padLayout();drawControls();if(Tilt.want()&&Tilt.needs&&!Tilt.felt)Tilt.request().then(ok=>{if(ok)Save.set('tiltSeen',true);drawControls()})}
+wayTiles($('steerPick'),k=>{prefs.steering=k;savePads();padLayout();drawControls();if(Tilt.want()&&Tilt.needs&&!Tilt.felt)Tilt.request().then(ok=>{if(ok)Save.set('tiltSeen',true);drawControls()})})
 function drawControls(){
  const touch=TOUCH;$('steerPick').hidden=!touch;if(touch&&Tilt.felt)Save.set('tiltSeen',true)
- for(const b of $('steerPick').children)b.setAttribute('aria-pressed',(b.dataset.steer==='tilt')===Tilt.want())
- if(touch){$('keyList').innerHTML=[[Tilt.want()?'TILT':'◀ ▶','Steer'],[autoGas()?'AUTO':'PEDAL','Gas'],...Tilt.want()?[['HOLD ROAD','Drift','let go: boost']]:[],['BRAKE','Slow down','hold: reverse'],['SWIPE UP','Nitro',Career.owns('nitro')?'when it shows':'from level 2']]
+ for(const b of $('steerPick').children)b.setAttribute('aria-pressed',b.dataset.steer===prefs.steering)
+ if(touch){$('keyList').innerHTML=[[{tilt:'TILT',wheel:'WHEEL',slider:'SLIDER'}[prefs.steering]||'‹ ›','Steer'],[autoGas()?'AUTO':'PEDAL','Gas'],['HOLD ROAD','Drift','let go: boost'],['BRAKE','Slow down','hold: reverse'],['SWIPE UP','Nitro',Career.owns('nitro')?'when it shows':'from level 2']]
   .map(([key,what,more])=>'<div class=k><div class=cap>'+key+'</div><div class=t>'+what+(more?'<span>'+more+'</span>':'')+'</div></div>').join('');return}
  $('keyList').innerHTML=[['A','Steer left','or ←'],['D','Steer right','or →'],['W','Accelerate','or ↑'],['S','Brake','hold to reverse'],['SPACE','Drift','hold in a bend, let go for a boost'],['SHIFT','Nitro',Career.owns('nitro')?'burst of speed':'unlocks in level 2'],['C','Change view','drag: look round'],['ESC','Pause','and restart']]
   .map(([key,what,more])=>'<div class=k><div class=cap>'+key+'</div><div class=t>'+what+'<span>'+more+'</span></div></div>').join('')
 }
 $('shop').inert=true
-$('driverBtn').onclick=()=>openProfile(2,true)
 $('stepBack').onclick=()=>showStep(formStep-1)
 $('skipSteps').onclick=arrive
 $('again').onclick=()=>playFilm(()=>openProfile(1))
@@ -6986,6 +7119,20 @@ function writeSpeed(n){if(n===shownKmh)return;shownKmh=n;const all=String(n).pad
 function writeText(id,str){let node=$(id);if(node.textContent!==str)node.textContent=str}
 let calledAt=-1000,lastGuide=-1000,guideReverse=false
 const mapCtx=$('mini').getContext('2d')
+// The next bend within 140 m: how far, which way, whether it is tight and whether you are too fast for it
+function bendAhead(){
+ let dist=0,k=0,max=0,near=false;const stop=Math.min(139,finishAt()-s)
+ for(let m=0;m<stop;m+=3){
+  let cur=(angle(s+m+6)-angle(s+m-6))/12
+  if(abs(cur)>.0075){
+   if(!near){near=true;dist=m;k=cur}
+   if(m>dist+55||k*cur<0)break
+   max=Math.max(max,abs(cur))
+  }else if(near)break
+ }
+ if(!near)return null
+ const safe=Math.sqrt(cars[choice].grip*mods.grip*(1+.4*swell(s))*.84/Math.max(.001,max))
+ return {dist,dir:k>0?1:-1,tight:max>.022,fast:v>safe+1&&(v*v-safe*safe)/20+v*.38>dist}}
 function routeGuide(){
  let now=performance.now()
  if(now-lastGuide<54&&abs(s-calledAt)<3&&guideReverse===reverse)return
@@ -7000,7 +7147,7 @@ function routeGuide(){
  c.lineWidth=1;c.strokeStyle='#44597066'
  for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(-160,40*i);c.lineTo(160,40*i);c.moveTo(40*i,-218);c.lineTo(40*i,190);c.stroke()}
  c.lineCap=c.lineJoin='round'
- let end=Math.min(s+245,roam&&!circuit?L+60:finishAt()),beg=Math.max(-56,s-108)
+ let end=Math.min(s+245,loops()&&!endless()?L+60:finishAt()),beg=Math.max(-56,s-108)
  if(circuit)beg=s-115
  c.beginPath()
  for(let m=beg;m<=end;m+=2)c.lineTo(...coords(m))
@@ -7010,25 +7157,18 @@ function routeGuide(){
  if(raceMode)for(let r of rivals)if(!r.finished&&abs(gap(r.d-s))<235){
   c.beginPath();c.arc(...coords(r.d,r.x),9,0,2*PI);c.fillStyle='#ff7946';c.fill();c.lineWidth=3;c.strokeStyle='#121e2a';c.stroke()
  }
+ if(Signal.on&&Signal.line>beg&&Signal.line<end){const [x,y]=coords(Signal.line);c.beginPath();c.arc(x,y,9,0,2*PI);c.fillStyle={red:'#ff3f2c',amber:'#ffb52e',green:'#2fd58a'}[Signal.state];c.fill();c.lineWidth=3;c.strokeStyle='#121e2a';c.stroke()}
  if(end===finishAt()){c.fillStyle='white';let [x,y]=coords(end);c.fillRect(x-14,y-6,28,12);c.fillStyle='black';c.fillRect(x-14,y-6,7,6);c.fillRect(x,y-6,7,6);c.fillRect(x-7,y,7,6);c.fillRect(x+7,y,7,6)}
  c.rotate(yaw);c.beginPath();c.moveTo(0,-21);c.lineTo(-16,16);c.lineTo(0,10);c.lineTo(16,16);c.closePath();c.fillStyle='#17d9ff';c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.stroke();c.restore()
- let dist=0,k=0,max=0,near=false,stop=Math.min(139,finishAt()-s)
- for(let m=0;m<stop;m+=3){
-  let cur=(angle(s+m+6)-angle(s+m-6))/12
-  if(abs(cur)>.0075){
-   if(!near){near=true;dist=m;k=cur}
-   if(m>dist+55||k*cur<0)break
-   max=Math.max(max,abs(cur))
-  }else if(near)break
- }
- let safe=Math.sqrt(cars[choice].grip*mods.grip*(1+.4*swell(s))*.84/Math.max(.001,max)),brake=near&&v>safe+1&&((v*v-safe*safe)/20+v*.38>dist)
+ const next=bendAhead();let brake=!!next?.fast
  // Directions only: the next bend and how far it is. It turns red when the speed is too high for it.
- let arrow=k>0?'↱':'↰',text=near?((max>.022?'TIGHT ':'')+(k>0?'RIGHT':'LEFT')+(dist>9?'  '+Math.round(dist/5)*5+' m':'')):''
- if(roam&&!circuit&&L-s<160){arrow='↻';text='BACK TO THE START  '+Math.ceil(Math.max(0,L-s)/5)*5+' m'}
- if(finishAt()-s<120){arrow='⚑';text='FINISH  '+Math.ceil(Math.max(0,L*lapCount-s)/5)*5+' m'}
- if(reverse||countdown>0)text=''
- $('callout').hidden=!text;writeText('turnArrow',arrow);writeText('turnText',text);$('callout').classList.toggle('alert',brake)
- let f=clamp(rpm/(choice===0?9000:7100),0,1)
+ let arrow=next?.dir>0?'↱':'↰',text=next?((next.tight?'TIGHT ':'')+(next.dir>0?'RIGHT':'LEFT')+(next.dist>9?'  '+Math.round(next.dist/5)*5+' m':'')):''
+ if(loops()&&!endless()&&L-s<160){arrow='↻';text='BACK TO THE START  '+Math.ceil(Math.max(0,L-s)/5)*5+' m'}
+ if(finishAt()-s<120){arrow='⚑';text='FINISH  '+Math.ceil(Math.max(0,finishAt()-s)/5)*5+' m'}
+ const light=Signal.note();if(light){arrow=light.mark;text=light.text;brake=light.kind==='alert'}
+ if(reverse||countdown>0||Rally.on)text=''
+ $('callout').hidden=!text;writeText('turnArrow',arrow);writeText('turnText',text);$('callout').classList.toggle('alert',brake);$('callout').dataset.light=light?light.kind:''
+ let f=clamp(rpm/(cars[choice].red-(choice===1?100:0)),0,1)
  $('revs').style.width=(f*100).toFixed(1)+'%';$('revs').style.background=f>.87?'#ff482d':'var(--y)'
 }
 traceCourses()
@@ -7037,11 +7177,11 @@ const tailSets=[],PHONE=matchMedia('(pointer:coarse)').matches&&Math.min(screen.
 for(let r of [-1,1]){
 let bright=texture(64,(c,n)=>{let grad=c.createRadialGradient(32,32,0,32,32,32);grad.addColorStop(0,'white');grad.addColorStop(.23,'#ffffff96');grad.addColorStop(1,'#ffffff00');c.fillStyle=grad;c.fillRect(0,0,n,n)})
 let material=new T.SpriteMaterial({map:bright,transparent:true,depthWrite:false,blending:T.AdditiveBlending}),o=new T.Sprite(material)
-car.add(o);tailSets.push([r,o])
+car.add(o);tailSets.push([r,o]);if(r>0)ownLights=Night.carLights(car,cars[choice].lamp,true)
 if(!PHONE){const beam=o.userData.beam=new T.PointLight(0xff3511,0,3.7,1.8);S.add(beam)}
 }
 Cave.follow(car,()=>s)
-let wetCam=new T.PerspectiveCamera(),wet=new T.WebGLRenderTarget(innerWidth<850?640:1024,innerWidth<850?360:576)
+let wetCam=new T.PerspectiveCamera(),wet=new T.WebGLRenderTarget(innerWidth<850?640:1024,innerWidth<850?360:576,{type:T.HalfFloatType})
 function render(){if(!garage)showRace();if(garage){display();return}
 document.body.classList.toggle('driver',view===1);Cars.inside(view===1)
 if(reverse!==shownReverse){
@@ -7056,13 +7196,22 @@ let tangent=new V(sin(angle(s)),height(s+1)-height(s),-cos(angle(s))).normalize(
 wetCam.position.addScaledVector(normal,-2*C.position.clone().sub(p(s)).dot(normal))
 wetCam.lookAt(wetCam.position.clone().add(C.getWorldDirection(new V()).reflect(normal)))
 const outer=car.visible;if(view===1)car.visible=false // nobody sees the reflection of the own car from its seat
-roads.forEach(o=>o.visible=false);R.setRenderTarget(wet);R.render(S,wetCam);R.setRenderTarget(null);roads.forEach(o=>o.visible=true);car.visible=outer;Scenery.cull(sceneParts,C.position,false);Scenery.lens(C,R.domElement.height)
+const shines=courseId<5||courseId===5&&(Frost.icy.value=Frost.zone(s,[952,1268],9))>.01 // the snow stage mirrors only on its lake
+if(shines){roads.forEach(o=>o.visible=false);R.setRenderTarget(wet);R.render(S,wetCam);R.setRenderTarget(null);roads.forEach(o=>o.visible=true)}car.visible=outer;Scenery.cull(sceneParts,C.position,false);Scenery.lens(C,R.domElement.height)
 if(view===1)cabin()
-if(view===4){
+Lens.start();if(view===4){
 car.visible=false;R.render(S,C);car.visible=true
 let hidden=S.children.filter(o=>o!==car&&!o.isLight&&o.visible)
 hidden.forEach(o=>o.visible=false);R.autoClear=false;R.clearDepth();R.render(S,C);R.autoClear=true;hidden.forEach(o=>o.visible=true)
-}else R.render(S,C)}
+}else R.render(S,C)
+Lens.finish(C,{view,flat:view===4,dt:lensTime(),cars:nearCars()})}
+let lensLast=0
+function lensTime(){const q=performance.now(),d=(q-lensLast)/1e3;lensLast=q;return state===1||Finale.shown?d:0}
+// The cars close enough to be seen clearly: own car first, then rivals and traffic
+function nearCars(){const f=new V(0,0,1),list=[];car.getWorldDirection(f);list.push(['own',...car.position.toArray(),Math.atan2(-f.x,f.z)])
+ if(raceMode)for(const b of rivals)if(b.car.visible&&b.car.position.distanceToSquared(car.position)<3600){b.car.getWorldDirection(f);list.push([b,...b.car.position.toArray(),Math.atan2(-f.x,f.z)])}
+ for(const b of Jam.list)if(abs(b.d-s)<60)list.push([b,...p(b.d,b.x).toArray(),angle(b.d)])
+ return list}
 
 
 addEventListener("resize",()=>{dirty=true;lastGarage=-99});let lastGarage=-88,lastWidth=0,lastPlate="",last=performance.now()
@@ -7071,7 +7220,7 @@ const lost=()=>R.getContext().isContextLost()
 R.domElement.addEventListener('webglcontextlost',()=>{if(state===1)stop()})
 R.domElement.addEventListener('webglcontextrestored',()=>{dirty=true;lastGarage=-99;lastProbe=-999})
 function draw(now){
- Round.frame(now)
+ Round.frame(now);Door.frame(now)
  if(lost()){last=now;requestAnimationFrame(draw);return}
  if(waitingRoute===3){last=now;requestAnimationFrame(draw);return}
  if(waitingRoute===2){waitingRoute=1;requestAnimationFrame(draw);return}
@@ -7080,48 +7229,49 @@ function draw(now){
 if(!dirty&&ready&&garage&&!drag&&lastGarage===orbit+elev+choice*100&&lastPlate===$("tag").value&&lastWidth===innerWidth+innerHeight){requestAnimationFrame(draw);return}lastGarage=orbit+elev+choice*100;lastWidth=innerWidth+innerHeight;lastPlate=$("tag").value;let d=Math.min(.15,(now-last)/1000),frame=d;if(!garage&&state===1&&!waitingRoute)Sharp.frame(now-last);last=now
 while(d>0&&state===1&&!waitingRoute){let dt=Math.min(d,.008);tick(dt);d-=dt}
 if(Finale.on)Finale.drive(frame)
-let a=angle(s),pitch=Math.atan(height(s+1)-height(s)),g=gear
-car.position.copy(p(s,w,.025));for(let q=Math.min(frame,.05);q>0;q-=.01){const h=Math.min(q,.01);sway[2]+=(150*(acc*.0036-sway[0])-13*sway[2])*h;sway[3]+=(150*(-corner*.0047-sway[1])-13*sway[3])*h;sway[0]+=sway[2]*h;sway[1]+=sway[3]*h}
-car.rotation.set(pitch+sway[0],-a-yaw,sway[1],'YXZ');car.visible=view!==3
+let a=angle(s),pitch=Ride.frame(frame,view),g=gear
+car.position.copy(p(s,w,.025+Ride.lift()+Ride.heave));for(let q=Math.min(frame,.05);q>0;q-=.01){const h=Math.min(q,.01);sway[2]+=(150*(acc*.0036-sway[0])-13*sway[2])*h;sway[3]+=(150*(-corner*.0047-sway[1])-13*sway[3])*h;sway[0]+=sway[2]*h;sway[1]+=sway[3]*h}
+car.rotation.set((Ride.on()?Ride.pitch:pitch)+sway[0],-a-yaw,sway[1]+(Ride.on()?Ride.roll:0),'YXZ');car.visible=view!==3
 let coast=T.MathUtils.smoothstep(s,1970,2310),town=T.MathUtils.smoothstep(s,890,1120)-coast
-if(courseId){town=courseId===2?1:0;coast=0}Cave.frame(frame);{let q=C.getWorldDirection(new V());Scenery.haze(Math.atan2(q.x,-q.z),S.fog.color)}Scenery.uni.time.value=now/1000;sun.color.setHex(0xfff3dc).lerp(new T.Color(0xffa360),town*.74+coast*.24)
+if(courseId){town=courseId===2?1:0;coast=0}Dusk.frame(frame);Cave.frame(frame);{let q=C.getWorldDirection(new V());Scenery.haze(Math.atan2(q.x,-q.z),S.fog.color)}Scenery.uni.time.value=now/1000;sun.color.setHex(0xfff3dc).lerp(new T.Color(0xffa360),town*.74+coast*.24)
 $('region').textContent=courseLabel().toUpperCase()
-sun.intensity=courseId===2?4.2:3.73;sun.target.position.copy(p(s+12));sun.position.copy(sun.target.position).add(new V(32,courseId===2?14:31,-32))
+sun.intensity=courseId===2||courseId===5?4.2:3.73;if(courseId===5)sun.color.setRGB(1,.757,.523);if(courseId===6)sun.color.setRGB(1,.90,.72);sun.target.position.copy(p(s+12));sun.position.copy(sun.target.position).add(new V(32,courseId===2?14:courseId===5?11.5:courseId===6?20:31,-32));if(Night.on&&!Dusk.on&&!garage){sun.color.copy(Night.MOON);heaven.color.copy(Night.SKY);heaven.groundColor.copy(Night.SOIL);[sun.intensity,heaven.intensity]=Night.moonlight()}else if(courseId===5&&!garage){heaven.color.setRGB(.53,.68,.98);heaven.groundColor.setRGB(.39,.45,.59);heaven.intensity=1.6}else{heaven.color.setHex(0xd2e5ff);heaven.groundColor.setHex(0x8c8280);heaven.intensity=1.62}if(!garage)Dusk.light(sun,heaven)
 const [gasNow,brakeNow]=pedals(),braking=!!K.Space&&!driftDir||(reverse?!!gasNow:brakeNow>.12)
 for(let [r,o] of tailSets){
-o.visible=!garage&&(reverse||braking);let beam=o.userData.beam
-o.position.set(r*(reverse?.46:.58),[.78,.845][choice],[2.22,2.39][choice])
+o.visible=!garage&&(reverse||braking||Night.on);let beam=o.userData.beam
+{const [x,y,z]=cars[choice].tail;o.position.set(r*(reverse?x-.12:x),y,z)}
 o.scale.set(reverse?.34:.52,reverse?.19:.24,1)
-o.material.color.setHex(reverse?0xe3f4ff:0xff4720);o.material.opacity=reverse?.85:.6;if(beam){beam.position.set(r*.61,.56,2.56).applyQuaternion(car.quaternion).add(car.position);beam.color.copy(o.material.color);beam.intensity=o.visible&&car.visible?2.85:0}
+o.material.color.setHex(reverse?0xe3f4ff:0xff4720);o.material.opacity=reverse?.85:braking?.6:.34;if(beam){beam.position.set(r*.61,.56,2.56).applyQuaternion(car.quaternion).add(car.position);beam.color.copy(o.material.color);beam.intensity=(reverse||braking)&&o.visible&&car.visible?2.85:0}
 }
 red.color.set(braking?0xff9981:0xff1005)
-for(let {pivot,spinner,front,index} of axles)if(index===choice){pivot.rotation.y=front<0?-frontAngle():0;spinner.rotation.x=roll}
+for(const q of axles)if(q.index===choice){q.pivot.rotation.y=q.front<0?-frontAngle():0;q.spinner.rotation.x=roll;q.home??=q.pivot.position.y;q.pivot.position.y=q.home+Ride.wheel(q.side,q.front)}
 camAngle+=(a+yaw+(.52+.24*drift)*Math.atan2(lateral,Math.max(v,4))-camAngle)*(1-Math.exp(-7*frame))
 let dir=view?a+yaw:camAngle
-const far=Zoom.far(frame),back=6.25*far+v*.022
-C.position.copy(p(s,w,[1.29+.84*far-pitch*6.25*far,1.26,1.14+pitch*1.12,.49+pitch*2.32][view]))
-C.position.add(new V(-sin(dir),0,cos(dir)).multiplyScalar([back,-.48,-1.12,-2.32][view]))
+const far=Zoom.far(frame),back=(6.25+cars[choice].tall*1.3)*far+v*.022
+const {tall}=cars[choice];C.position.copy(p(s,w,[1.29+.84*far+tall*.8-pitch*6.25*far,1.26,1.14+tall*.72+pitch*1.12,.49+tall*.3+pitch*2.32][view]))
+C.position.add(new V(-sin(dir),0,cos(dir)).multiplyScalar([back,-.48,-(cars[choice].bonnet||1.12),-2.32][view]));C.position.y+=Ride.eye(view)
 if(view===0&&far>1){ // from farther away the camera swings out wider in a slide or a bend: it stays between the rails, and turns to keep the car where it was
- const q=p(s-back,0),b=angle(s-back),off=(C.position.x-q.x)*cos(b)+(C.position.z-q.z)*sin(b),room=clamp(off,-4.6,4.6)-off,x=C.position.x+back*sin(dir),z=C.position.z-back*cos(dir)
- if(room){C.position.x+=cos(b)*room;C.position.z+=sin(b)*room;dir=Math.atan2(x-C.position.x,C.position.z-z)}}
+ const q=p(s-back,0),b=angle(s-back),off=(C.position.x-q.x)*cos(b)+(C.position.z-q.z)*sin(b),push=clamp(off,-room()-.57,room()+.57)-off,x=C.position.x+back*sin(dir),z=C.position.z-back*cos(dir)
+ if(push){C.position.x+=cos(b)*push;C.position.z+=sin(b)*push;dir=Math.atan2(x-C.position.x,C.position.z-z)}}
 C.lookAt(C.position.clone().add(new V(sin(dir),pitch+[-.135+acc*.0009,-.062,-.112,-.025][view],-cos(dir))))
 C.fov=[51,61,67,74][view]+v*.19;if(view===4){
-let distance=4.48*Round.zoom,theta=orbit-a-yaw
-C.position.copy(car.position).add(new V(distance*sin(theta)*cos(elev),.75+distance*sin(elev),distance*cos(theta)*cos(elev)))
-C.lookAt(car.position.clone().add(new V(0,.68,0)));C.fov=Math.min(101,52*Math.max(1,1.38/C.aspect))}
-Cars.glow(ownTails[choice],!garage&&braking&&!reverse)
+let distance=4.48*Round.zoom,theta=orbit-a-yaw;distance*=1+tall*.35
+C.position.copy(car.position).add(new V(distance*sin(theta)*cos(elev),.75+distance*sin(elev),distance*cos(theta)*cos(elev)));if(!Round.on)Swing.inside(C.position)
+C.lookAt(car.position.clone().add(new V(0,.68+tall*.6,0)));C.fov=Math.min(101,52*Math.max(1,1.38/C.aspect))}
+Cars.glow(ownTails[choice]||[],!garage&&braking&&!reverse)
 // The look stays for a moment, so that the next swipe can carry on from there, and as long as the car stands. Then the eyes go back to the road, the short way round.
 if(!garage&&!drag&&v>1.5&&(lookRest+=frame)>1.1){lookX*=Math.exp(-frame*5);lookY*=Math.exp(-frame*5)}
 if(view===1){Cars.head(C,lookX,lookY,frame);C.fov=Math.min(98,Cars.spec.fov+v*.09+Math.max(0,1.22-C.aspect)*19)}
 if(reverse&&view!==4&&view!==1){
-if(view===0){C.position.copy(p(s,w,1.27+1.02*far+pitch*6.83*far)).add(new V(sin(dir),0,-cos(dir)).multiplyScalar(6.83*far));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.149,cos(dir))))}
-else {C.position.copy(p(s,w,1.32));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.05,cos(dir))))}}
+if(view===0){C.position.copy(p(s,w,1.27+1.02*far+tall*.8+pitch*6.83*far)).add(new V(sin(dir),0,-cos(dir)).multiplyScalar(6.83*far));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.149,cos(dir))))}
+else {C.position.copy(p(s,w,1.32+tall));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.05,cos(dir))))}}
 if(garage){C.fov=62;C.position.lerp(car.position,-Math.max(0,1.25/C.aspect-1)*.85);C.lookAt(car.position.clone().add(new V(0,.61,0)))}
-if(!garage){fovKick+=((nitroOn?8:kick>0?5:0)-fovKick)*Math.min(1,frame*7);C.fov+=fovKick;Goal.frame(frame);Drift.frame(frame)
+if(!garage){fovKick+=((nitroOn?8:kick>0?5:0)-fovKick)*Math.min(1,frame*7);C.fov+=fovKick;Goal.frame(frame);Drift.frame(frame);Spray.frame(frame);Impact.frame(frame);Verdure.frame(frame);if(courseId===6)Trail.frame(frame);Thumb.frame(frame)
  // the camera shivers a little at high speed and jumps when the car hits something
  jolt*=Math.exp(-frame*6);const shiver=calm.matches||state!==1?0:jolt*.05+clamp((v-42)/40,0,1)*.0045*(view===1?.5:1);if(shiver>.0002){C.position.y+=shiver*sin(now*.061);C.position.x+=shiver*sin(now*.047+1.3);C.rotateZ(shiver*.35*sin(now*.039))}}
+Swing.frame(C,a+yaw,far,frame)
 if(Finale.on||Finale.shown)Finale.film(C)
-C.updateProjectionMatrix();sky.position.copy(C.position)
+C.updateProjectionMatrix();sky.position.copy(C.position);Night.frame(frame,braking)
 writeSpeed(Math.round(v*3.6));writeText('gear',reverse?'R':String(g));writeText('pace',swell(s)<.01?'':'PACE +'+Math.round(swell(s)*100)+'%')
 $('time').textContent=fmt(t);writeText('best',record?'BEST  '+fmt(record):'');$('dip').style.opacity=dipped
 if((state===1||Finale.loud)&&audio)sound();

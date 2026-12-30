@@ -1,5 +1,5 @@
 Drive X • Vehicle credits
-Models embedded as supplied. Runtime changes include scaling, placement, materials, custom plates, working dials, screens and mirrors, and a black and grey M5 interior with a redrawn badge. Model adaptations retain the respective licenses below.
+The 911 GT3 and M5 are embedded as supplied; the others were changed as noted. Runtime changes include scaling, placement, materials, custom plates, working dials, screens and mirrors, and a black and grey M5 interior with a redrawn badge. Model adaptations retain the respective licenses below.
 
 2022 Porsche 911 GT3 (992)
 Ddiaz Design (https://sketchfab.com/ddiaz-design)
@@ -10,3 +10,32 @@ CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 Ddiaz Design (https://sketchfab.com/ddiaz-design)
 https://sketchfab.com/3d-models/2018-bmw-m5-785e6ad50fae4df5a4abb6a39fcc6fcc
 CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+2020 Porsche 911 Turbo S (992)
+"Porsche 911 with interior" by n.brizitskaya
+https://sketchfab.com/3d-models/porsche-911-with-interior-877b1bc1739f4a2bb65d62fd7ffd9f75
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changed: fewer triangles, new materials without textures, door closed, wheels and steering wheel made to turn.
+
+2017 Nissan GT-R (R35)
+"Nissan GTR R35" by Ciasny
+https://sketchfab.com/3d-models/nissan-gtr-r35-51c912a8310c4e00a82ad7673d84228a
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changed: fewer triangles, new materials without textures, dark windows, wheels made to turn, an interior drawn for this game.
+
+2018 Mercedes-AMG G 63
+"Mercedes-Benz G-Class G63 AMG" by pranav27
+https://sketchfab.com/3d-models/mercedes-benz-g-class-g63-amg-fa70ea228e5749c2b4951a895385b055
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changed: shorter wheelbase, new wheels, tyres, mirrors, side pipes, grille, front and rear lamps, new materials without textures, dark windows, an interior drawn for this game.
+
+1980s-style rally car ("Rally 31")
+From the snow rally pack supplied for this game: car, snow, ice, sky, mountains and branches were made with code.
+Its licence: "You may use and change all of it."
+Changed: spot lamps turned to the front, bumper, grille, fog lamps and towing eye added, fewer triangles, light worked out per point. Not a model of a real car.
+
+2007 Land Rover Defender 110
+"Land Rover Defender 110" by meeww
+https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changed: fewer triangles, new materials without textures, panels that faced inwards turned round, wheels made to turn, dashboard and screens drawn for this game.

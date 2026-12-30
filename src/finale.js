@@ -6,10 +6,10 @@ let on=false,time=0,won=false,then=null,line=0,speed=0,side=1,keep=1,shown=false
 const focus=new V,eye=new V,look=new V,up=new V,ease=(a,b)=>T.MathUtils.smootherstep(time,a,b)
 function start(best,next){
  if(calm.matches||lost())return false
- const place=ranking();won=raceMode?place===1:Career.live<0||$('award').classList.contains('won')
- on=true;shown=false;time=0;then=next;line=L*lapCount;speed=clamp(v*.34,7,16);x0=w;yaw0=yaw;side=w>.4?-1:1;keep=view;view=0;lookX=lookY=0;loud=!!audio;K={};reverse=false;turnedBy=0
- const head=raceMode?(won?'WINNER':PLACE[place].toUpperCase()+' PLACE'):best?'NEW BEST TIME':'FINISH'
- box.innerHTML='<i class=bar></i><i class=bar></i><div class=flag><span></span><b>FINISH</b><span></span></div><div class="card'+(won?' won':'')+'">'+(raceMode?'<b>'+place+'<sup>'+PLACE[place].slice(1).toUpperCase()+'</sup></b>':'<b>⚑</b>')+'<div><span>'+head+'</span><strong>'+plain(playerName||'You')+'</strong><small>'+cars[choice].name+' · '+courseNames[courseId]+'</small></div><em>'+fmt(t)+'</em></div><small class=skip>'+(TOUCH?'TAP':'ANY KEY')+' TO SKIP</small>'
+ const place=ranking();won=Rules.on?(Rally.on?place===1:Rules.won):raceMode?place===1:Career.live<0||$('award').classList.contains('won')
+ on=true;shown=false;time=0;then=next;line=finishAt();speed=clamp(v*.34,7,16);x0=w;yaw0=yaw;side=w>.4?-1:1;keep=view;view=0;lookX=lookY=0;loud=!!audio;K={};reverse=false;turnedBy=0
+ const head=Rally.on?(won?'STAGE WIN':PLACE[place].toUpperCase()+' PLACE'):Rules.on?Rules.head():raceMode?(won?'WINNER':PLACE[place].toUpperCase()+' PLACE'):best?'NEW BEST TIME':'FINISH'
+ box.innerHTML='<i class=bar></i><i class=bar></i><div class=flag><span></span><b>FINISH</b><span></span></div><div class="card'+(won?' won':'')+'">'+(raceMode&&(!Rules.on||Rally.on)?'<b>'+place+'<sup>'+PLACE[place].slice(1).toUpperCase()+'</sup></b>':'<b>⚑</b>')+'<div><span>'+head+'</span><strong>'+plain(playerName||'You')+'</strong><small>'+cars[choice].name+' · '+courseNames[courseId]+'</small></div><em>'+(Rules.on?Rules.big():fmt(t))+'</em></div><small class=skip>'+(TOUCH?'TAP':'ANY KEY')+' TO SKIP</small>'
  box.hidden=false;document.body.classList.add('finale');document.body.classList.toggle('winner',won);return true}
 // where the cars are now
 function drive(dt){

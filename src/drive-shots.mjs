@@ -5,7 +5,7 @@ const [,, html, prefix, size = '1366x768'] = process.argv, [width, height] = siz
 const b = await chromium.launch({headless: true, channel: 'chromium', args: ['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']});
 setTimeout(async () => { console.log('TIME LIMIT reached, closing'); await b.close().catch(() => {}); process.exit(2); }, (+process.env.LIMIT || 58) * 1000).unref();
 const pg = await (await b.newContext({viewport: {width, height}, hasTouch: touch})).newPage(), errs = []; pg.on('pageerror', e => errs.push(e.message));
-await pg.addInitScript(() => { try { localStorage.driveXPilot = 'Soul'; localStorage.driveXSave = JSON.stringify({film: Date.now(), view: 0}); } catch {} });
+await pg.addInitScript(() => { try { localStorage.driveXPilot = 'Soul'; localStorage.driveXSave = JSON.stringify({film: Date.now(), getin: 0, view: 0}); } catch {} });
 await pg.goto(pathToFileURL(path.resolve(html)).href + (touch ? '?frame=1' : ''), {waitUntil: 'commit'}); await pg.waitForFunction('typeof ready!=="undefined"&&ready&&bootDone', null, {timeout: 40000});
 await pg.waitForFunction(() => $('entry').hidden, null, {timeout: 9000}); await pg.waitForTimeout(600); const snap = n => pg.screenshot({path: `${prefix}-${n}.jpg`, type: 'jpeg', quality: 86});
 const tip = () => pg.evaluate(() => ($('callout').hidden ? '-' : $('callout').innerText.replace(/\s+/g, ' ') + ($('callout').classList.contains('alert') ? ' (too fast)' : '')) + ' | card: ' + ($('zoneCard').hidden ? '-' : $('zoneCard').innerText.replace(/\s+/g, ' ')) + ' | goal: ' + ($('goalHUD').hidden ? '-' : $('goalHUD').textContent));

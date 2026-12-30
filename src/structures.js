@@ -148,22 +148,22 @@ function bridge(id,q){
 
 // ---- what the tunnels do to your eyes and to the cars ----
 let eyes=0,seenAt=-999
-const DAY=[[[.5,.66,.86],[1,.93,.80]],[[.44,.60,.80],[1,.95,.87]],[[.62,.38,.36],[1.5,.72,.34]],[[.52,.68,.92],[1,.96,.88]]],SODIUM=[1,.60,.27],LED=[.80,.91,1]
+const DAY=[[[.5,.66,.86],[1,.93,.80]],[[.44,.60,.80],[1,.95,.87]],[[.62,.38,.36],[1.5,.72,.34]],[[.52,.68,.92],[1,.96,.88]],[[.5,.66,.86],[1,.93,.80]],[[.50,.66,.92],[1.1,.84,.60]],[[.46,.62,.86],[1.05,.90,.72]]],MOONLIT=[[.014,.022,.046],[.05,.07,.12]],SODIUM=[1,.60,.27],LED=[.80,.91,1]
 // Light falling on something at metre m: lamps sweep past every 12 m, daylight reaches in from the ends. 1,1,1 is the open air.
 function light(m,out){
- const k=Roads.inTunnel(courseId,m);out.set(1,1,1);if(k<.002)return out
+ const k=Roads.inTunnel(courseId,m);out.set(1,1,1);if(k<.002||Night.level>=1)return out // at night the lamps themselves light the cars (src/night.js)
  const q=Roads.SPANS[courseId].filter(q=>q.tunnel).find(q=>{const x=Roads.wrap(courseId,m);return x>q.from-9&&x<q.to+9});if(!q)return out
  const d=Roads.wrap(courseId,m)-q.from,x=(((d/GAP)%1+1)%1-.5)*GAP,sweep=Math.exp(-x*x/6.5),mouth=Math.exp(-Math.max(0,Math.min(d,q.to-q.from-d))/9),c=q.lamp==='led'?LED:SODIUM,sky=DAY[courseId][0]
  const f=i=>(c[i]*(.40+.78*sweep)*(.55+.45*eyes)+sky[i]*(mouth*.6+(q.open?.62:0)))/uni.eye.value
- const full=q.open?Math.min(1,k/.55):k
+ const full=(q.open?Math.min(1,k/.55):k)*(1-Night.level)
  return out.set(1+(f(0)-1)*full,1+(f(1)-1)*full,1+(f(2)-1)*full)}
 function adapt(dt){ // the eye takes about a second to get used to the dark, and is dazzled for a moment on the way out
  const k=garage?0:Roads.inTunnel(courseId,s);if(abs(s-seenAt)>60||garage)eyes=k;seenAt=s
  eyes+=(k-eyes)*(1-Math.exp(-dt*(k>eyes?1.7:2.4)))
- const e=1+1.05*eyes;R.toneMappingExposure=e;Scenery.uni.expo.value=e;uni.eye.value=e
- uni.carAt.value.set(Roads.wrap(courseId,s),w,garage?0:Roads.step(.05,.5,Math.max(k,Roads.inTunnel(courseId,s+35))),.48+.52*eyes)
+ const e=1+1.05*eyes*(1-Night.level);R.toneMappingExposure=e;Scenery.uni.expo.value=e;uni.eye.value=e
+ uni.carAt.value.set(Roads.wrap(courseId,s),w,garage?0:Night.on?1:Roads.step(.05,.5,Math.max(k,Roads.inTunnel(courseId,s+35))),.48+.52*eyes)
  for(const c of lit3) if(c.root.visible)shadeCar(c)
- const high=garage||courseId!==3?0:Roads.step(158,186,height(s)) // it snows near the summit, and the air is thicker there
+ const high=garage?0:courseId===5?.30:courseId!==3?0:Roads.step(158,186,height(s)) // it snows near the summit, and the air is thicker there
  Scenery.weather(high*(1-Roads.shade(courseId,s))*(1-.9*Roads.inTunnel(courseId,s)));S.fog.density=.00115*(1-.6*eyes)*(1+.9*high)}
 // Each car keeps its own copies of its materials, so one can be in the dark while another is in the sun.
 const lit3=[],tmp=new V
@@ -179,10 +179,12 @@ function shadeCar(c){const {where,mats,copies}=c
  else if(tmp.x!==1||c.dark){c.dark=tmp.x!==1;c.root.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)paint(o.material)})} // your own car: its parts can be swapped in the garage
  for(const [from,to] of copies)if(from.envMap!==to.envMap){to.envMap=from.envMap;to.envMapIntensity=from.envMapIntensity;to.needsUpdate=true}}
 
-function build(id){
- uni.dayCol.value.set(...DAY[id][0]);uni.sunTint.value.set(...DAY[id][1])
+function build(id,night){
+ const sky=night?MOONLIT:DAY[id];uni.dayCol.value.set(...sky[0]);uni.sunTint.value.set(...sky[1])
  const list=Roads.SPANS[id].filter(q=>q.tunnel)
  uni.tun.value.forEach((v,i)=>list[i]?v.set(list[i].from,list[i].to,list[i].open?1:0,list[i].lamp==='led'?1:0):v.set(-99,-99,0,0))
  for(const q of Roads.SPANS[id])if(q.tunnel){lining(id,q);if(!q.open){portal(q,q.from,-1);portal(q,q.to,1)}}else bridge(id,q)}
-return {uni,lit,build,frame:adapt,light,follow,GAP,get eyes(){return eyes},keep:[grit,blocks]}
+// the light at the mouths of the tunnels, between day and night
+function sky(id,k,red){const [a,b]=DAY[id],mix=(q,n,warm)=>q.map((x,i)=>{const y=x*(1+(warm[i]-1)*red);return y+(n[i]-y)*k});uni.dayCol.value.set(...mix(a,MOONLIT[0],[.95,.62,.60]));uni.sunTint.value.set(...mix(b,MOONLIT[1],[1,.52,.26]))}
+return {sky,uni,lit,frameKit,build,frame:adapt,light,follow,GAP,get eyes(){return eyes},keep:[grit,blocks]}
 })()

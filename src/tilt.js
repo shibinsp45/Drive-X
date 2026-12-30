@@ -16,7 +16,7 @@ function feel(e){
  lean+=(-Math.asin(clamp(side,-1,1))*180/PI-lean)*(felt?.55:1)
  if(!felt){felt=true;padLayout()}}
 function watch(){for(const o of new Set([window,parent]))try{o.removeEventListener('deviceorientation',feel);o.addEventListener('deviceorientation',feel)}catch{}}
-const want=()=>TOUCH&&(draft||prefs).steering!=='arrows'
+const want=()=>TOUCH&&(draft||prefs).steering==='tilt'
 function turn(){if(!want()||!felt)return 0
  const x=clamp((abs(lean)-DEAD)/(FULL*100/((draft||prefs).tilt||100)-DEAD),0,1);return Math.sign(lean)*x**1.2}
 // resolves to true when the phone lets us feel it lean
@@ -59,7 +59,9 @@ function pedals(){
  if(!autoGas()||gas||brake)return [gas,brake]
  if(reverse)return [1,0]
  if(driftDir)return [1,0]
- const top=bendSpeed();return [+(v<top),clamp((v/top-1.04)*6,0,.8)]} // too fast for the bend ahead: off the gas, then gently on the brake
+ const wait=Signal.limit(),bend=bendSpeed(),top=Math.max(.01,Math.min(bend,wait)) // too fast for the bend ahead: off the gas, then gently on the brake
+ if(top<.6&&v<.5)return [0,0] // standing at a red light or behind another car
+ return [+(v<top-(wait<bend?1.2:0)),clamp((v/top-1.04)*6,0,.8)]}
 // The screen must not go dark while nobody touches it
 let awake=null
 async function stayAwake(yes){try{if(yes){if(!awake||awake.released)awake=await navigator.wakeLock?.request('screen')}else{await awake?.release();awake=null}}catch{}}

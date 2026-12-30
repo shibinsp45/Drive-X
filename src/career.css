@@ -1,5 +1,5 @@
 /* levels, roads, perks */
-#setup[hidden],#perks[hidden],#nextUp[hidden],#award[hidden],#nextLevel[hidden]{display:none!important}
+#setup[hidden],#perks[hidden],#award[hidden],#nextLevel[hidden]{display:none!important}
 #shop #levels{display:grid;gap:6px}#shop #levels strong{color:#fff}
 #shop #levels button{color:#fff;cursor:pointer;touch-action:pan-y}
 #shop #levels .lvl{display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;text-align:left}
@@ -16,8 +16,6 @@
 #shop #perks .perk{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 3px 7px;background:#132131;border:1px solid #42576b;color:#eaf2f9;font:600 11.5px/1.15 Road;letter-spacing:.1px;border-radius:3px;clip-path:none;min-width:0;height:auto}
 #perks .perk svg{width:24px;height:24px}#shop #perks .perk[aria-pressed=true]{border-color:var(--y);background:#26330f;color:var(--y)}#shop #perks .perk.shut{color:#8398ac;border-color:#2b3a49;background:#0d1722}
 #perks .need{font-size:10px;color:#a9bccd;letter-spacing:.06em}#perks p{margin:8px 0 0;font:600 12.5px/1.4 Road;color:#c7d6e4;min-height:1.4em;letter-spacing:.1px}
-#shop #nextUp{position:absolute;right:5%;bottom:17%;display:grid;gap:2px;text-align:right;pointer-events:auto;background:#08111ecc;border:0;border-right:3px solid var(--y);padding:9px 14px;color:#fff;font:600 13px Road;cursor:pointer;clip-path:none}
-#nextUp strong{font:italic 900 25px/1.05 Race;letter-spacing:.3px}#nextUp .eyebrow{margin:0;font-size:12px}#nextUp span:last-child{color:#c1d2e2}
 #shop #plateBtn{display:flex;align-items:center;gap:10px;margin-top:12px;padding:0;background:none;border:0;color:#cfdeeb;font:600 12px Road;letter-spacing:.1em;pointer-events:auto;cursor:pointer;clip-path:none}
 #shop #plateChip{height:32px;width:auto;border-radius:3px;box-shadow:0 2px 8px #0008}
 /* on the road */
@@ -46,11 +44,10 @@
  #shop #levels{gap:4px}#shop #levels .lvl{grid-template-columns:22px 1fr auto;gap:1px 7px;padding:5px 7px}#levels .no{font-size:17px!important}#levels .no svg{width:14px;height:14px}#levels .what strong,#levels .road strong{font-size:15px}#levels .what span,#levels .more{font-size:10.5px!important}#levels .pips span{font-size:12px}
  #shop.levels .summary{left:5%!important;width:38%!important;top:15%!important;max-height:66%!important}
  #perks{bottom:18%;width:49vw;padding:7px 8px}#perks .eyebrow{font-size:10px;margin:0 0 5px}#perks .row{gap:4px}#shop #perks .perk{font-size:9.5px;padding:5px 1px 4px;gap:2px}#perks .perk svg{width:19px;height:19px}#perks p{font-size:10.5px;margin-top:5px;line-height:1.3}#perks .need{font-size:8.5px}
- #shop #nextUp{bottom:18%;padding:6px 10px;font-size:11px}#nextUp strong{font-size:19px}#nextUp .eyebrow{font-size:10px}#shop #plateChip{height:24px}#shop #plateBtn{margin-top:7px;font-size:10px}
+ #shop #plateChip{height:24px}#shop #plateBtn{margin-top:7px;font-size:10px}
  #goalHUD{font-size:11px}#nos{width:120px;height:7px}
  #award{padding:6px 10px;margin:0 0 6px;font-size:11px}#award strong{font-size:16px}#award .stars{font-size:21px}#menuButtons #nextLevel{font-size:17px}}
 @media(min-width:1001px) and (min-height:560px) and (pointer:fine){
- #shop #nextUp{bottom:9%;padding:clamp(12px,1.1vw,22px) clamp(16px,1.5vw,30px);font-size:clamp(14px,1.1vw,22px);gap:.25em}#nextUp strong{font-size:clamp(28px,2.5vw,52px)}#nextUp .eyebrow{font-size:clamp(13px,1vw,20px)}
  #perks{bottom:5%;width:clamp(460px,43vw,900px);padding:clamp(13px,1.1vw,22px)}#shop #perks .perk{font-size:clamp(12px,.92vw,19px);padding:.8em .2em .7em}#perks .need{font-size:clamp(10px,.75vw,15px)}#perks .perk svg{width:clamp(26px,2vw,42px);height:clamp(26px,2vw,42px)}#perks p{font-size:clamp(13px,1vw,20px)}
  #shop #levels .lvl{grid-template-columns:2.2em 1fr auto;font-size:clamp(15px,1.1vw,22px);padding:clamp(9px,.75vw,16px) clamp(11px,.9vw,20px)}#levels .no{font-size:clamp(24px,1.9vw,40px)!important}#shop #levels .what strong,#shop #levels .road strong{font-size:clamp(21px,1.6vw,36px)!important}#levels .what span,#levels .more,#levels .road span{font-size:clamp(13px,.98vw,20px)!important}#levels .pips span{font-size:clamp(16px,1.25vw,27px)!important}
  #shop #plateChip{height:clamp(34px,2.7vw,56px)}#shop #plateBtn{font-size:clamp(13px,.95vw,19px);margin-top:clamp(12px,1.4vw,24px)}#goalHUD{font-size:clamp(14px,1.05vw,20px)}}
@@ -92,14 +89,14 @@ body.selecting #topMid{display:none}
 #raceHUD{white-space:pre;font:italic 900 clamp(12px,min(1.15vw,2.4vh),21px)/1 Race;letter-spacing:.5px;padding:.42em 1.5em;background:#0a1525cd;border-bottom:2px solid var(--y);clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)}
 #slideHUD{display:flex;align-items:center;gap:.7em;font:italic 900 clamp(12px,min(1.15vw,2.5vh),21px)/1 Race;padding:.3em 1em;background:#0a1525cd;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}#slideHUD[hidden]{display:none}#slideHUD i{margin:0;width:7em;height:.42em;background:#ffffff30;overflow:hidden}#slideHUD u{width:100%;background:#9fb6cc;transform-origin:left}#slideHUD b{font:inherit;min-width:3.4em}
 #slideHUD.ready b{color:var(--y)}#slideHUD.ready u{background:var(--y)}#slideHUD.push b{color:#49c9ff}#slideHUD.push u{background:#49c9ff}
-/* three lights and a number before the start: under the speed, above the roof of the car. What the run is about stands there in small letters, so nothing reaches down to the car. */
-#count{display:grid;justify-items:center;gap:min(1.3vh,12px);margin-top:.5vh}#count[hidden]{display:none}
-.starting :is(#raceHUD,#goalHUD,#nos,#zoomTag){display:none}#zoneCard.brief{margin-top:.3vh}#zoneCard.brief span{font-size:clamp(10px,.85vw,14px)}#zoneCard.brief strong{font-size:clamp(17px,min(2vw,4.4vh),34px)}#zoneCard.brief em{font-size:clamp(11px,.95vw,16px)}
+/* three lights and a number before the start: under the speed, above the roof of the car. What the run is about stands there in small letters, beside the speed, so nothing pushes the numbers down onto the car. */
+#count{display:grid;justify-items:center;gap:min(1vh,10px)}#count[hidden]{display:none}
+.starting :is(#raceHUD,#goalHUD,#nos,#zoomTag){display:none}.starting #pops{display:none}#zoneCard.brief{position:absolute;left:calc(100% + 14px);top:12vh;margin:0;white-space:normal;width:max-content;max-width:calc(50vw - 118px - var(--er));box-sizing:border-box;padding:.35em 1.6em .4em .8em;justify-items:start;text-align:left;background:linear-gradient(90deg,var(--y) 0 3px,#060c14d9 3px,#060c1494 60%,transparent)}#zoneCard.brief span{text-indent:0}#zoneCard.brief span{font-size:clamp(10px,.85vw,14px)}#zoneCard.brief strong{font-size:clamp(17px,min(2vw,4.4vh),34px)}#zoneCard.brief em{font-size:clamp(11px,.95vw,16px)}
 #count .lamps{display:flex;gap:min(1vh,.8vw);padding:min(.8vh,.7vw) min(1.4vh,1vw);background:#060c14e0;border:1px solid #ffffff26;border-radius:99px}
 #count .lamps i{all:unset;width:min(2.7vh,2vw);height:min(2.7vh,2vw);border-radius:50%;background:radial-gradient(circle at 40% 32%,#3a1c20,#170a0d 70%);box-shadow:inset 0 2px 5px #000}
 #count .lamps .on{background:radial-gradient(circle at 40% 32%,#ffb2a2,#ff2c18 48%,#c20f04);box-shadow:0 0 min(5vh,34px) #ff2c18b8}
 #count.go .lamps .on{background:radial-gradient(circle at 40% 32%,#f4ffb8,#b9f01e 48%,#6fa800);box-shadow:0 0 min(5vh,34px) #b9f01eb8}
-#count b{transform-origin:50% 0;font:italic 900 min(13vh,9vw)/.8 Race;letter-spacing:-.02em;color:#fff;text-shadow:0 .04em .16em #000a;animation:countIn 1s linear both}#count.go b{color:var(--y)}
+#count b{transform-origin:50% 0;font:italic 900 min(11.500vh,9vw)/.8 Race;letter-spacing:-.02em;color:#fff;text-shadow:0 .04em .16em #000a;animation:countIn 1s linear both}#count.go b{color:var(--y)}
 @keyframes countIn{0%{opacity:0;transform:scale(1.3)}14%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){#count b{animation:none}}
 /* garage: one arrow at each side of the screen, and the three steps to a race */
@@ -112,9 +109,6 @@ body.selecting #topMid{display:none}
  #shop[data-page=levels] #choices :is(#prev,#next){top:31%}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){#shop[data-page=levels].levels .summary{width:36%!important}#shop[data-page=levels] #perks{width:calc(59% - 51px - 1.6vw);box-sizing:border-box}}
 @media(max-width:500px) and (min-aspect-ratio:1/1){#shop[data-page=levels] #perks{padding:6px 5px}#shop[data-page=levels] #perks .row{gap:2px}#shop[data-page=levels] #perks .perk{font-size:8px;letter-spacing:0;padding:5px 0 4px}}
-#raceSteps{display:flex;gap:6px;pointer-events:auto}#raceSteps[hidden]{display:none}
-#shop #choices #raceSteps button{height:auto;min-width:clamp(74px,8.6vw,168px);padding:clamp(7px,.7vw,13px) 4px clamp(7px,.7vw,13px) 0;background:none;border:0;border-top:3px solid #3a4f64;border-radius:0;text-align:left;font:600 clamp(12px,1vw,19px) Road;letter-spacing:.12em;color:#9db1c5}
-#shop #choices #raceSteps .on{color:#fff;border-color:var(--y)}#shop #choices #raceSteps .did{color:#c9d7e3;border-color:#87a51f}#shop #choices #raceSteps button:hover{color:#fff}
 #shop #levels .kind svg{grid-row:1/3;width:auto;height:2.6em;justify-self:center}
 .pickRow{display:grid;grid-template-columns:4.6em 1fr;align-items:center;gap:8px;margin-top:9px;font:600 clamp(11px,.92vw,18px) Road;letter-spacing:.12em;color:#adbed1}.pickRow div{display:flex;gap:5px}
 #shop .pickRow button{flex:1;min-width:0;padding:.75em .2em;font:600 clamp(12px,1vw,19px) Road;letter-spacing:.02em;background:#0c1725d9;border:1px solid #65738361;color:#e6eef6;touch-action:pan-y}#shop .pickRow button[aria-pressed=true]{border-color:var(--y);background:#26330f;color:var(--y)}
@@ -123,6 +117,11 @@ body.selecting #topMid{display:none}
  #shop.levels[data-page=race] .summary,#shop.levels[data-page=mode] .summary{max-height:70%!important}
  #shop[data-page=race] #levels .road{padding:4px 8px;gap:0 10px}#shop[data-page=race] #levels .road svg{max-height:min(11vh,44px)}#shop[data-page=race] #levels .road .best{display:none}
  #shop[data-page=mode] #levels{grid-template-columns:repeat(2,1fr)}#shop[data-page=mode] #levels .kind{grid-template-columns:30px 1fr;gap:1px 8px;padding:8px 7px;align-content:center}#shop[data-page=mode] #levels .kind svg{height:26px}#shop[data-page=mode] #levels .kind span{font-size:10.5px;line-height:1.2}}
+/* what belongs to the choice (day or night, traffic, level, laps) stays in sight below the list */
+.picks{position:sticky;bottom:calc(-1px - var(--under,0px));z-index:1;margin:0 -6px;padding:1px 6px calc(5px + var(--under,0px));background:#0a111cf5;box-shadow:0 -9px 12px -5px #0a111cd9}
+#shop[data-page=mode] #levels{grid-template-columns:repeat(2,minmax(0,1fr))}#shop[data-page=mode] #levels .kind{grid-template-columns:clamp(24px,2.1vw,42px) 1fr;gap:1px clamp(7px,.7vw,14px);padding:clamp(8px,.72vw,14px) clamp(7px,.7vw,13px);align-content:center}#shop[data-page=mode] #levels .kind span{line-height:1.2}
+@media(max-width:760px){.pickRow{grid-template-columns:4em 1fr;gap:5px;letter-spacing:.06em}.pickRow div{gap:3px}#shop .pickRow button{flex:1 1 auto;font-size:11.5px;letter-spacing:0}}
+@media(max-height:520px),(max-width:980px){.pickRow{margin-top:5px}#shop .pickRow button{padding:.62em .2em}#shop[data-page=mode] #levels .kind{padding:6px 7px!important}#shop[data-page=mode] #levels .kind strong{font-size:17px}#shop[data-page=mode] #levels{gap:5px}}
 /* the finish */
 body.finale :is(aside,#topMid,#standings,#guide,#drivePad,#count,#toast,nav,header){display:none!important}
 #finale{position:fixed;inset:0;z-index:3;pointer-events:none;color:#fff;overflow:hidden}#finale[hidden]{display:none}
@@ -146,3 +145,25 @@ body.finale :is(aside,#topMid,#standings,#guide,#drivePad,#count,#toast,nav,head
 /* the song of Free drive */
 #song[hidden]{display:none}#song span{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}.touch aside #song{height:40px;min-width:44px;padding:0 11px}
 @media(max-width:720px){aside #song span{display:none}}
+/* points, streaks and limits while driving through traffic */
+#tally{display:grid;justify-items:center;gap:.28em;margin-top:.2vh;text-shadow:0 2px 12px #000a,0 1px 3px #000a}#tally[hidden]{display:none}
+#tally b{font:italic 900 clamp(26px,min(3.2vw,6.6vh),58px)/1 Race;color:#fff;font-variant-numeric:tabular-nums}#tally span{font:600 clamp(11px,min(.86vw,2vh),15px)/1.1 Road;letter-spacing:.12em;color:#fff;background:#08121fb8;padding:.28em .6em .3em .72em;font-variant-numeric:tabular-nums}
+#tally i{width:9em;height:5px;border-radius:3px;background:#ffffff33;overflow:hidden}#tally u{display:block;height:100%;background:var(--y);transform-origin:left}
+#tally.bad b,#tally.bad span{color:#ff8a78}#tally.bad u{background:#ff482d}#tally span:empty{display:none}
+#pops{display:grid;justify-items:center;gap:2px;height:0;overflow:visible}#pops b{font:italic 900 clamp(15px,min(1.6vw,3.6vh),28px)/1.15 Race;color:#fff;text-shadow:0 2px 10px #000b;animation:popUp 1.1s ease-out both}#pops .near{color:var(--y)}#pops .bad{color:#ff9d8d}
+@keyframes popUp{0%{opacity:0;transform:translateY(10px) scale(.86)}16%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+#alarm{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 16vmin 2vmin #ff2a10b8;z-index:2;transition:opacity .15s}body.selecting #alarm,body.paused #alarm{display:none}
+@media(prefers-reduced-motion:reduce){#pops b{animation:none}}
+#shop .pickRow button[disabled]{opacity:.45}
+
+/* a car that is still on its way */
+#carWait{display:flex;align-items:center;gap:.7em;margin:.5em 0 .7em;font:600 clamp(12px,1vw,19px) Road;letter-spacing:.1em;color:var(--y)}#carWait[hidden]{display:none}#carWait::before{content:'';flex:none;width:1em;height:1em;border:2px solid #daff3940;border-top-color:var(--y);border-radius:50%;animation:carWait .8s linear infinite}html.nonet #carWait::after{content:'WAITING FOR THE NETWORK';color:var(--ice)}@keyframes carWait{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#carWait::before{animation-duration:3s}}
+/* The co-driver's calls: the next one large with its distance, two more behind it */
+#notes{display:flex;align-items:stretch;gap:6px;margin-top:.5vh;font:600 clamp(11px,min(.9vw,2.1vh),15px)/1.1 Road;letter-spacing:.06em;color:#fff}#notes[hidden]{display:none}
+#notes .call,#notes .then{display:grid;align-items:center;background:#08121fd9;border-radius:4px}
+#notes .call{grid-template-columns:auto auto;column-gap:.7em;padding:.5em .95em .5em .7em;border-left:4px solid var(--y)}
+#notes .call svg{grid-row:1/3;width:clamp(26px,min(2.7vw,6vh),44px);color:var(--y)}#notes strong{font:italic 900 clamp(16px,min(1.55vw,3.7vh),27px)/1 Race;letter-spacing:.01em;white-space:nowrap}
+#notes .call span{color:#cfe0f2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#notes .then{justify-items:center;align-content:center;gap:.25em;padding:.35em .7em;opacity:.86;min-width:4.6em}#notes .then+.then{opacity:.62}#notes .then svg{width:clamp(17px,min(1.5vw,3.4vh),25px)}#notes .then span{font-size:.82em;white-space:nowrap}
+#notes .hot{background:#7d1709f2;border-left-color:#fff}#notes .hot svg,#notes .hot span{color:#fff}
+@media(max-width:740px){#notes .then+.then{display:none}}

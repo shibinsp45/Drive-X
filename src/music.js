@@ -12,7 +12,8 @@ function load(){const q=now();if(!el||!q)return;const url=urls[q[0]]??=Files.son
 // A phone starts a song only from a tap. If it says no, the next touch of the screen starts it.
 function play(){if(!el||!want()||state!==1)return;el.play().catch(e=>{if(e.name==='NotAllowedError')addEventListener('pointerup',play,{once:true})})}
 // Called from the tap that starts the drive, while the road is still on its way
-function wake(){if(+$('mode').value!==3)return;make();load();if(el&&now())el.play().catch(()=>{})}
+// (early: the player still walks to the car; the song is only made ready, so that it may start without another tap)
+function wake(early){if(+$('mode').value!==3)return;make();load();if(el&&now())el.play().then(()=>{if(early&&garage)el.pause()}).catch(()=>{})}
 const hush=()=>el?.pause()
 function next(){at=(at+1)%(SONGS.length+1);Save.set('song',at);if(now()){make();load();play()}else hush();show()}
 function show(){

@@ -1,4 +1,4 @@
-// Generates one eroded alpine heightmap: uplift + stream-power river erosion, solved coarse-to-fine.
+// Generates one eroded mountain heightmap: uplift + stream-power river erosion, solved coarse-to-fine.
 // node terrain.mjs <seed> <out.f32> <reliefMetres> <valleyRadiusMetres> <lakeStretch>
 import fs from 'node:fs';
 const [,, seedArg, out, reliefArg, valleyArg, stretchArg] = process.argv;

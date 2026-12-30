@@ -7,7 +7,7 @@ setTimeout(async () => { console.log('TIME LIMIT reached, closing'); await b.clo
 for (const kind of (process.env.CASE || 'android,iphone,denied,nosensor').split(',')) {
   const ctx = await b.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, deviceScaleFactor: 2}), errs = [];
   await flat(ctx); await ctx.grantPermissions(['accelerometer', 'gyroscope', 'magnetometer']).catch(() => {}); // newer Chrome asks before a page may feel the phone lean, like an iPhone
-  await ctx.addInitScript(kind => { try { localStorage.driveXPilot ??= 'Soul'; localStorage.driveXSave ??= JSON.stringify({film: Date.now()}); } catch {}
+  await ctx.addInitScript(kind => { try { localStorage.driveXPilot ??= 'Soul'; localStorage.driveXSave ??= JSON.stringify({film: Date.now(), getin: 0}); } catch {}
     if (kind === 'iphone' || kind === 'denied') { let yes = false; window.asked = 0; DeviceOrientationEvent.requestPermission = async () => { asked++; if (!navigator.userActivation?.isActive) throw new DOMException('tap needed', 'NotAllowedError'); yes = kind === 'iphone'; return yes ? 'granted' : 'denied'; };
       const add = window.addEventListener; window.addEventListener = function (t, f, ...o) { return add.call(this, t, t === 'deviceorientation' ? e => { if (yes || window.top !== window && window.yes) f(e); } : f, ...o); }; } }, kind);
   const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(e.message)); const cdp = await ctx.newCDPSession(pg);

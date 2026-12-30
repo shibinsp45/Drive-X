@@ -29,13 +29,13 @@ body:has(dialog[open]:not(#menu)) #menu{visibility:hidden}
 /* Desktop garage: larger type that grows with the screen, and every control in one bar at the top of the view. Phones keep their own layout. */
 @media(min-width:1001px) and (min-height:560px) and (pointer:fine){
  #shop{--bar:min(clamp(76px,6.3vw,136px),13vh);--go:clamp(176px,15.5vw,340px)}
- #shop .top{top:3.4%}#shop .top b{font-size:clamp(34px,3.7vw,76px)}#shop .top button{font-size:clamp(14px,1.12vw,24px);padding:.7em 1em}#shop .top button span{font-size:inherit}#shop #driverBtn{max-width:17vw}
+ #shop .top{top:3.4%}#shop .top b{font-size:clamp(34px,3.7vw,76px)}#shop .top button{font-size:clamp(14px,1.12vw,24px);padding:.7em 1em}#shop .top button span{font-size:inherit}
  #shop #choices{top:13.5%;bottom:auto;height:var(--bar);box-sizing:border-box}
  #shop #choices button{height:var(--bar);min-width:calc(var(--bar)*.82);font-size:clamp(20px,1.6vw,34px)}
  #shop #choices #race{width:var(--go);height:var(--bar);font-size:clamp(30px,2.6vw,56px);padding:0 20px}
  #shop .summary{top:31%}#shop .eyebrow{font-size:clamp(15px,1.05vw,22px)}#shop #model{font-size:clamp(68px,7.6vw,170px)}#shop #spec{font-size:clamp(15px,1.15vw,24px)}#shop .carBtns button{font-size:clamp(15px,1.1vw,23px);padding:.7em 1.1em}
- #shop .stats{width:min(26vw,560px)}#shop #vehicle .stats div{font-size:clamp(15px,1.12vw,23px);padding:.65em 0}#shop #vehicle label{font-size:clamp(13px,.95vw,19px)}#tag{font-size:clamp(20px,1.5vw,31px);width:10.5em;padding:.5em .7em}
+#shop #vehicle label{font-size:clamp(13px,.95vw,19px)}#tag{font-size:clamp(20px,1.5vw,31px);width:10.5em;padding:.5em .7em}
  #shop.levels .summary{top:28%;width:clamp(330px,33vw,700px);max-height:67%}#shop #levels button{padding:clamp(12px,1vw,22px)}#shop #levels button b{font-size:clamp(28px,2.1vw,46px)}#levels button span{font-size:clamp(15px,1.08vw,22px)}#levels .mode{font-size:clamp(13px,.95vw,19px)}#levels .lv{font-size:clamp(11px,.8vw,16px)!important}#challenge{font-size:clamp(14px,1vw,20px)}
  #shop #tune{top:29%;max-height:67%;width:clamp(300px,28vw,380px)}}
-@media(min-width:1001px) and (min-height:560px) and (max-height:700px) and (pointer:fine){#shop #model{font-size:clamp(54px,6vw,92px)}#shop .summary{top:30%}#shop #vehicle .stats div{padding:6px 0}#shop #vehicle .stats{margin:9px 0}}
+@media(min-width:1001px) and (min-height:560px) and (max-height:700px) and (pointer:fine){#shop #model{font-size:clamp(54px,6vw,92px)}#shop .summary{top:30%}}
 @media(min-width:1600px) and (min-height:850px) and (pointer:fine){#shop #tune{zoom:1.35}}

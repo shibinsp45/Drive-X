@@ -1,12 +1,13 @@
-// node src/bake.mjs : works out, once, how much daylight reaches every point of the two car models, inside and out, with one bounce.
-// Writes src/blobs/shade0.b64 (911) and shade1.b64 (M5): one byte for each vertex, in file order. Low 7 bits: light 0-127. Top bit: part of the steering wheel.
+// node src/bake.mjs [car numbers] : works out, once, how much daylight reaches every point of the car models, inside and out, with one bounce.
+// Writes src/blobs/shade0.b64 (911 GT3), shade1 (M5), shade2 (911 Turbo S), shade3 (GT-R), shade4 (G 63), shade5 (the rally car) and shade6 (Defender): one byte for each vertex, in file order. Low 7 bits: light 0-127. Top bit: part of the steering wheel.
 import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url'; import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads'; import os from 'node:os'; import {Unpack} from './pack.mjs';
 const here = fileURLToPath(import.meta.url), blobs = path.join(path.dirname(here), 'blobs');
 // The points are shared out over the processor cores; after each round everyone gets everyone's results.
-if (isMainThread) for (const car of [0, 1]) await new Promise((done, fail) => { const N = Math.max(2, Math.min(7, os.cpus().length - 1)), crew = Array.from({length: N}, (_, me) => new Worker(here, {workerData: {car, me, N}})); let got = [], left = N;
+const NAMES = ['911 GT3', 'M5', '911 Turbo S', 'GT-R', 'G 63', 'Rally 31', 'Defender'], LONG = [4.575, 4.9, 4.534, 4.7, 4.72, 4.029, 4.775]; // metres, as in src/game.html
+if (isMainThread) for (const car of process.argv.length > 2 ? process.argv.slice(2).map(Number) : [0, 1, 2, 3, 4, 5, 6]) await new Promise((done, fail) => { const N = Math.max(2, Math.min(7, os.cpus().length - 1)), crew = Array.from({length: N}, (_, me) => new Worker(here, {workerData: {car, me, N}})); let got = [], left = N;
   for (const w of crew) { w.on('error', fail); w.on('exit', () => { if (!--left) done(); }); w.on('message', m => { got[m.me] = m.part; if (got.filter(Boolean).length < N) return; const all = new Float32Array(got.reduce((a, p) => a + p.length, 0)); got.forEach((p, k) => p.forEach((e, i) => { all[i * N + k] = e; })); got = []; crew.forEach(c => c.postMessage(all)); }); } });
 else {
-const {car, me, N: crew} = workerData, t0 = Date.now(), b = Buffer.from(await Unpack.model(new Uint8Array(Buffer.from(fs.readFileSync(path.join(blobs, ['car0', 'car1'][car] + '.b64'), 'utf8'), 'base64'))));
+const {car, me, N: crew} = workerData, t0 = Date.now(), b = Buffer.from(await Unpack.model(new Uint8Array(Buffer.from(fs.readFileSync(path.join(blobs, 'car' + car + '.b64'), 'utf8'), 'base64'))));
 const jn = b.readUInt32LE(12), J = JSON.parse(b.subarray(20, 20 + jn)), bin = 28 + jn;
 const read = i => { const a = J.accessors[i], v = J.bufferViews[a.bufferView], n = {SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4}[a.type], T = {5121: [1, 'readUInt8'], 5123: [2, 'readUInt16LE'], 5125: [4, 'readUInt32LE'], 5126: [4, 'readFloatLE']}[a.componentType], step = v.byteStride || n * T[0], at = bin + (v.byteOffset || 0) + (a.byteOffset || 0), out = new Float64Array(a.count * n); for (let k = 0; k < a.count; k++) for (let c = 0; c < n; c++) out[k * n + c] = b[T[1]](at + k * step + c * T[0]); return out; };
 const mul = (a, q) => { const o = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * q[c * 4 + k]; return o; };
@@ -20,7 +21,7 @@ const walk = (i, m) => { const n = J.nodes[i], w = mul(m, local(n)); if (n.mesh 
   const mt = J.materials[q.material]; pieces.push({mesh: n.mesh, prim: j, name: (n.name || '') + ' ' + mt.name, mat: mt.name, clear: mt.alphaMode === 'BLEND', p, n: nn, ix: q.indices != null ? Uint32Array.from(read(q.indices)) : Uint32Array.from({length: k}, (_, v) => v)}); });
   (n.children || []).forEach(c => walk(c, w)); };
 J.scenes[J.scene || 0].nodes.forEach(i => walk(i, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
-const size = [0, 1, 2].map(c => box[c + 3] - box[c]), mid = [0, 1, 2].map(c => (box[c] + box[c + 3]) / 2), S = (car ? 4.9 : 4.575) / Math.max(size[0], size[2]), wide = size[0] > size[2], up = .018 + size[1] * S / 2;
+const size = [0, 1, 2].map(c => box[c + 3] - box[c]), mid = [0, 1, 2].map(c => (box[c] + box[c + 3]) / 2), S = LONG[car] / Math.max(size[0], size[2]), wide = size[0] > size[2], up = .018 + size[1] * S / 2;
 const turn = (x, y, z) => wide ? [-z, y, x] : [-x, y, -z]; // rotation by 180° (+90° when the model lies sideways)
 for (const q of pieces) { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let v = 0; v < q.p.length; v += 3) { const r = turn((q.p[v] - mid[0]) * S, (q.p[v + 1] - mid[1]) * S + up, (q.p[v + 2] - mid[2]) * S), m = turn(q.n[v], q.n[v + 1], q.n[v + 2]); for (let c = 0; c < 3; c++) { q.p[v + c] = r[c]; q.n[v + c] = m[c]; lo[c] = Math.min(lo[c], r[c]); hi[c] = Math.max(hi[c], r[c]); } }
   const M = lo.map((a, c) => (a + hi[c]) / 2), D = lo.map((a, c) => hi[c] - a); q.wheel = /wheel|rim|tyre|tire/i.test(q.name) && !/steering|caliper/i.test(q.name) && D[2] < .81 && D[0] < .45 && Math.abs(M[0]) > .47 && Math.abs(M[2]) > .87 && M[1] < .78; q.flag = new Uint8Array(q.p.length / 3); }
@@ -32,7 +33,7 @@ for (const q of pieces) { if (/SteeringWheel/i.test(q.name)) { q.flag.fill(1); f
     const part = new Map(); for (let v = 0; v < n; v++) { const c = find(v); if (!part.has(c)) part.set(c, []); part.get(c).push(v); }
     const C = [-.3405, .7925, -.267], A = [0, .259, .966]; // centre and axis of the ring
     for (const vs of part.values()) { let inside = true; for (const v of vs) { const d = [0, 1, 2].map(c => q.p[v * 3 + c] - C[c]), along = d[1] * A[1] + d[2] * A[2], r = Math.hypot(d[0], d[1] - along * A[1], d[2] - along * A[2]); if (r > .205 || along > .10 || along < -.085) { inside = false; break; } } if (inside) for (const v of vs) { q.flag[v] = 1; steer.push(q.p[v * 3], q.p[v * 3 + 1], q.p[v * 3 + 2]); } } } }
-if (!me) { const n = steer.length / 3, c = [0, 1, 2].map(k => { let a = 1e9, z = -1e9; for (let i = k; i < steer.length; i += 3) { a = Math.min(a, steer[i]); z = Math.max(z, steer[i]); } return [a.toFixed(3), z.toFixed(3)]; }); console.log(['911', 'M5'][car], 'steering wheel', n, 'points', JSON.stringify(c)); }
+if (!me) { const n = steer.length / 3, c = [0, 1, 2].map(k => { let a = 1e9, z = -1e9; for (let i = k; i < steer.length; i += 3) { a = Math.min(a, steer[i]); z = Math.max(z, steer[i]); } return [a.toFixed(3), z.toFixed(3)]; }); console.log(NAMES[car], 'steering wheel', n, 'points', JSON.stringify(c)); }
 // ---- a ray tracer: a tree of boxes over the triangles ----
 const EPS = 1e-7;
 function tree(list) { let n = 0; for (const q of list) n += q.ix.length / 3; const V = new Float32Array(n * 9), own = new Int32Array(n), base = new Int32Array(n); let t = 0; list.forEach((q, i) => { for (let k = 0; k < q.ix.length; k += 3, t++) { own[t] = i; base[t] = k; for (let j = 0; j < 3; j++) for (let c = 0; c < 3; c++) V[t * 9 + j * 3 + c] = q.p[q.ix[k + j] * 3 + c]; } });
@@ -62,5 +63,5 @@ const body = pieces.filter(q => !q.wheel), tyres = pieces.filter(q => q.wheel);
 await light(body, body.filter(q => !q.clear), true); await light(tyres, tyres.filter(q => !q.clear), false);
 if (!me) { pieces.sort((a, z) => a.mesh - z.mesh || a.prim - z.prim); const out = Buffer.concat(pieces.map(q => Buffer.from(Uint8Array.from(q.E, (e, v) => Math.round(Math.min(1, e) * 127) | q.flag[v] << 7))));
 fs.writeFileSync(path.join(blobs, 'shade' + car + '.b64'), out.toString('base64')); const twice = pieces.length - new Set(pieces.map(q => q.mesh + '.' + q.prim)).size;
-console.log(['911', 'M5'][car], pieces.length, 'pieces,', tyres.length, 'on the wheels,', out.length, 'points,', twice, 'used twice, scale', S.toFixed(4), ((Date.now() - t0) / 1000).toFixed(0) + ' s'); }
+console.log(NAMES[car], pieces.length, 'pieces,', tyres.length, 'on the wheels,', out.length, 'points,', twice, 'used twice, scale', S.toFixed(4), ((Date.now() - t0) / 1000).toFixed(0) + ' s'); }
 }

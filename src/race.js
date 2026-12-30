@@ -4,14 +4,18 @@ let myMarks=[]
 // Note the time at every 20 m of progress, so a gap is real seconds rather than a guess from distance.
 function noteProgress(list,d,now){let k=Math.floor(Math.max(0,d)/20);while(list.length<=k)list.push(now)}
 function racers(done=false){
- const all=rivals.map(a=>({name:a.name,color:'#'+a.color.toString(16).padStart(6,'0'),car:cars[a.model].name,d:a.d,finished:a.finished,finish:a.finish,laps:a.laps,marks:a.marks}))
- all.push({me:true,name:playerName||'You',color:'#daff39',car:cars[choice].name,d:s,finished:done,finish:t,laps:lapTimes,marks:myMarks})
+ if(Rally.on)return Rally.order(done)
+ const all=racers.list(done)
  all.sort((a,b)=>a.finished&&b.finished?a.finish-b.finish:a.finished?-1:b.finished?1:b.d-a.d)
  const lead=all[0]
  all.forEach((r,i)=>{
   r.place=i+1;let k=Math.min(r.marks.length,lead.marks.length)-1
   r.gap=!i?0:r.finished&&lead.finished?r.finish-lead.finish:k>=0?Math.max(0,r.marks[k]-lead.marks[k]):0
   r.best=r.laps.length?Math.min(...r.laps):0})
+ return all}
+racers.list=done=>{
+ const all=rivals.map(a=>({name:a.name,color:'#'+a.color.toString(16).padStart(6,'0'),car:cars[a.model].name,d:a.d,finished:a.finished,finish:a.finish,laps:a.laps,marks:a.marks}))
+ all.push({me:true,name:playerName||'You',color:'#daff39',car:cars[choice].name,d:s,finished:done,finish:t,laps:lapTimes,marks:myMarks})
  return all}
 // When you cross the line, run the remaining cars on to the flag so the table holds their true finishing times.
 function finalOrder(){
@@ -32,5 +36,5 @@ function liveStandings(){
  if(box.hidden)return
  const now=performance.now();if(now-standingsAt<180)return
  standingsAt=now
- const html=racers().map(r=>'<li'+(r.me?' class=me':'')+'><span>'+PLACE[r.place]+'</span><i style="background:'+r.color+'"></i><b>'+plain(r.name)+'</b><em>'+(r.finished?fmt(r.finish):r.place===1?fmt(t):'+'+r.gap.toFixed(1)+'s')+'</em></li>').join('')
+ const html=racers().map(r=>'<li'+(r.me?' class=me':'')+'><span>'+PLACE[r.place]+'</span><i style="background:'+r.color+'"></i><b>'+plain(r.name)+'</b><em>'+(r.finished?fmt(r.finish):r.place===1?(Rally.on&&!r.me?'BEST':fmt(t)):'+'+r.gap.toFixed(1)+'s')+'</em></li>').join('')
  if(box.innerHTML!==html)box.innerHTML=html}
