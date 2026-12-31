@@ -18,7 +18,10 @@ const SHAPE=[
  {side:-1,line:[[-.646,.92],[-.660,.80],[-.666,.65],[-.656,.50],[-.640,.42],[-.610,.36],[-.562,.303],[.452,.303],[.500,.35],[.532,.42],[.551,.50],[.558,.62],[.551,.80],[.536,.922],[.690,.972],[.646,1.330],[-.030,1.330],[-.585,.968]],
   deep:[[.30,.62]],lim:.56,with:[[.70,.93,-.58,1.1,1.10,-.42]],stay:[],hinge:[.78,-.60],wide:1.10,grip:[.82,.78,.32,.90,.85,.50],belt:.94,card:[[.3,.685],[.94,.705]],frame:.04,rim:'both',lined:true},
  {side:1,line:[[-1.131,.594],[-1.131,1.28],[-1.095,1.37],[-.850,1.868],[-.100,1.872],[-.100,.594]],
-  deep:[[.55,.80]],lim:.78,with:[[.84,1.25,-1.18,1.4,1.72,-.96]],stay:[],hinge:[.90,-1.09],wide:1.20,grip:[.92,1.10,-.36,1.0,1.20,-.15],belt:1.37,card:[[.59,.865],[1.2,.865],[1.37,.825]],frame:.035,rim:'both'}]
+  deep:[[.55,.80]],lim:.78,with:[[.84,1.25,-1.18,1.4,1.72,-.96]],stay:[],hinge:[.90,-1.09],wide:1.20,grip:[.92,1.10,-.36,1.0,1.20,-.15],belt:1.37,card:[[.59,.865],[1.2,.865],[1.37,.825]],frame:.035,rim:'both'},
+ // the jeep's half door is a solid of its own in the model, with its edges, its frame and its seal: nothing has to be cut or added
+ {side:1,line:[[-.408,.672],[-.408,1.118],[.354,1.118],[.354,.672]],
+  deep:[[.6,.66]],whole:/./,with:[],stay:[[.700,.80,-.08,.7285,.96,.04]],hinge:[.757,-.414],wide:1.25,grip:[.742,1.02,.16,.82,1.09,.36],belt:1.118,solid:true}]
 const inline=(L,z,y)=>{let on=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const [a,b]=L[i],[c,d]=L[j];if(b>y!==d>y&&z<(c-a)*(y-b)/(d-b)+a)on=!on}return on}
 const near=(L,z,y,r)=>{for(let i=0,j=L.length-1;i<L.length;j=i++){const [a,b]=L[j],[c,d]=L[i],k=clamp(((z-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2),0,1);if(Math.hypot(z-a-k*(c-a),y-b-k*(d-b))<r)return true}return false}
 const steps=(q,x)=>{for(let i=1;i<q.length;i++)if(x<q[i][0]){const [a,b]=q[i-1],[c,d]=q[i];return x<=a?b:b+(d-b)*(x-a)/(c-a)}return q.at(-1)[1]}
@@ -86,7 +89,7 @@ function carve(i){
   const add=(h,to)=>{if(!h.n)return;const m=new T.Mesh(h.mesh(),o.material);m.userData={...o.userData};m.renderOrder=o.renderOrder;m.receiveShadow=o.receiveShadow;m.userData.from=o;to.add(m);return m};add(moved,door);add(held,grip);const r=add(left,o.parent);if(r)made.rest.push(r)
   if(D.lined&&nr<body&&/Paint/.test(name)&&moved.n){const m=new T.Mesh(door.children.at(-1).geometry,lining());door.add(m)}
   made.swaps.push([o,was,slim])}
- rims(made,paint);if(i===6)panel(made);if(D.cap)cap(made)
+ if(!D.solid)rims(made,paint);if(i===6)panel(made);if(D.cap)cap(made)
  return made}
 // ---- what a door has where it was cut: a painted edge, and in the body a painted frame with a rubber seal ----
 const flat=(verts,key)=>{const g=new T.BufferGeometry,n=verts.length/3;g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.computeVertexNormals();g.setAttribute('uv',new T.BufferAttribute(new Float32Array(n*2),2));g.setAttribute('shade',new T.BufferAttribute(new Float32Array(n).fill(key),1));g.setAttribute('carPoint',new T.BufferAttribute(new Float32Array(n*3),3));return g}
@@ -151,7 +154,7 @@ function along(t){
  return [0,1].map(m=>[0,1,2].map(c=>(2*u3-3*u2+1)*a[m][c]+(u3-2*u2+u)*h*slope(i-1,m+1,c)+(3*u2-2*u3)*b[m][c]+(u3-u2)*h*slope(i,m+1,c)))}
 const swing=t=>t<4?(x=>.06*soft(0,.16,x)+.94*(1-Math.pow(1-clamp((x-.10)/1.05,0,1),2.6)))(t-2.12):Math.pow(1-clamp((t-5.92)/.68,0,1),1.7) // it gives way first, runs out and stops; it falls shut faster and faster
 // ---- sounds, all made here: a latch, a hinge, a seat, a door that falls into its lock, a starter ----
-const WEIGHT=[1,.92,1,1,.72,1.32,1.12] // pitch of the door: a heavy one is low, the rally car's is thin
+const WEIGHT=[1,.92,1,1,.72,1.32,1.12,1.42] // pitch of the door: a heavy one is low, those of the rally car and the jeep are thin
 function burst(at,long,type,f0,f1,q,level,rise=.004){if(!Foley.into)return;const a=audio,n=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();n.buffer=Foley.noise;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,at);f.frequency.exponentialRampToValueAtTime(f1,at+long);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(level,at+rise);g.gain.exponentialRampToValueAtTime(.0006,at+long);n.connect(f).connect(g).connect(Foley.into);n.start(at,Math.random()*1.4);n.stop(at+long+.02)}
 function tone(at,long,f0,f1,level,shape='sine'){if(!Foley.into)return;const a=audio,o=a.createOscillator(),g=a.createGain();o.type=shape;o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+long);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(level,at+.005);g.gain.exponentialRampToValueAtTime(.0006,at+long);o.connect(g).connect(Foley.into);o.start(at);o.stop(at+long+.02)}
 const SOUNDS={
@@ -209,6 +212,6 @@ function key(e){const c=e.code,look={ArrowLeft:[.16,0],ArrowRight:[-.16,0],Arrow
  if(look){e.preventDefault();lookX=turnBy(lookX,look[0]);lookY=clamp(lookY+look[1],-1.05,.95);dirty=true}
  else if(c==='Escape'){e.preventDefault();out()}
  else if(c==='Enter'&&e.target.tagName!=='BUTTON'&&!e.repeat){e.preventDefault();start()}}
-$('getIn').onclick=()=>open();$('sitSkip').onclick=skip;$('sitOut').onclick=out;$('sitGo').onclick=()=>{if(performance.now()-satAt>350){fetchAhead();start()}} // a second tap on SKIP is not meant for the engine
+$('getIn').onclick=()=>{if(!Fits.ask(()=>open()))open()};$('sitSkip').onclick=skip;$('sitOut').onclick=out;$('sitGo').onclick=()=>{if(performance.now()-satAt>350){fetchAhead();start()}} // a second tap on SKIP is not meant for the engine
 return {SHAPE,carve,open,show,frame,key,skip,out,start,leave,can,get on(){return on},get seated(){return seated},get riding(){const r=riding;riding=false;return r},get time(){return time},set time(t){time=t},hold(t){way=0;time=t;dirty=true}}
 })()

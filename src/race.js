@@ -32,7 +32,7 @@ function boardHTML(order,done){
   (r.finished?fmt(r.finish):done?'DNF':Math.round(100*clamp(r.d/(L*lapCount),0,1))+'%')+'</td><td>'+(r.place===1?'LEADER':'+'+r.gap.toFixed(2))+'</td>'+(circuit?'<td>'+(r.best?fmt(r.best):'–')+'</td>':'')+'</tr>').join('')+'</tbody></table>'}
 let standingsAt=0
 function liveStandings(){
- const box=$('standings');box.hidden=!raceMode||garage
+ const box=$('standings');box.hidden=!raceMode||garage||Rally.on
  if(box.hidden)return
  const now=performance.now();if(now-standingsAt<180)return
  standingsAt=now

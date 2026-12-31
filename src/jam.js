@@ -119,7 +119,7 @@ function draw(){
  if(garage){for(const o of [...sets,beams,reds,blobs,sets.dots])o.visible=false;on=false;Signal.begin(false);return}
  Signal.draw()
  const dark=Night.on,count=sets.map(()=>0),dot=sets.dots.geometry.attributes,wave=sin(performance.now()*.0125)>0?1:0;let n=0,m=0;beams.visible=reds.visible=dark
- eye.copy(C.position);mine.copy(p(s,w,.9));const outside=view===0||view===4
+ eye.copy(C.position);mine.copy(here(.9));const outside=view===0||view===4
  for(const a of list){
   const o=sets[a.kind],q=p(a.d,a.x,.02+(Ride.on()?Turf().surf(a.x,a.d):0)),turn=-angle(a.d)-Math.atan2(a.vx,Math.max(a.v,5)),pitch=Math.atan((height(a.d+1.3)-height(a.d-1.3))/2.6),away=a.d-s,fade=1-Roads.step(AHEAD[courseId]*.80,AHEAD[courseId]*.99,away)
   if(outside&&abs(away)<16&&blocks(a,q,turn))continue

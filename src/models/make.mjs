@@ -1,5 +1,6 @@
 // How the 911 Turbo S, the GT-R, the G 63, the rally car and the Defender of the game were made from the models named in "Vehicle credits.txt".
 // TOOLS=<folder> node src/models/make.mjs <turbo|gtr|g63|rally|defender> <folder with the downloaded models>   writes <name>.glb into the current folder
+// The village jeep has no source model: jeep.mjs beside this file draws it.
 // The tools folder needs: npm i @gltf-transform/core @gltf-transform/extensions meshoptimizer draco3dgltf sharp three@0.160
 // Then: node src/pack.mjs <name>.glb src/blobs/car<2 to 6>.b64 , and node src/bake.mjs <2 to 6> for light and shade.
 import fs from 'node:fs';import {read,soup,boxOf,pieces,pick,join,weld,write,sharp,smooth} from './lib.mjs';

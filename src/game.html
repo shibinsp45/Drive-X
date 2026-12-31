@@ -279,6 +279,9 @@ Changed: spot lamps turned to the front, bumper, grille, fog lamps and towing ey
 https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f
 CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 Changed: fewer triangles, new materials without textures, panels that faced inwards turned round, wheels made to turn, dashboard and screens drawn for this game.
+
+Village jeep ("Mahindra Jeep")
+Made for this game with code (src/models/jeep.mjs): body, canvas, wheels, interior and dashboard. No other model was used, so no licence is needed. Not made or approved by Mahindra; it carries no badge.
  -->
 <style>
 body{margin:0;background:#182436;color:white;font:700 13px Arial;letter-spacing:2px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
@@ -421,7 +424,7 @@ dialog{border-radius:3px;border-top:4px solid var(--y);background:#08101bf7}
 <button id=resetLook>Reset</button> <button id=sideView>Side view</button></div>
 </div>
 <div class=top><b>DRIVE <em>X</em></b><div class=tabset><button id=homeTab class=active>HOME</button><button id=garageTab>GARAGE</button><button id=routeTab>LEVELS</button><button id=setOpen aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M10.300 3h3.400l.5 2.600 1.900 1.100 2.500-.9 1.700 2.900-2 1.700v2.200l2 1.700-1.700 2.900-2.500-.9-1.900 1.100-.5 2.600h-3.400l-.5-2.600-1.900-1.100-2.500.9-1.700-2.900 2-1.700v-2.200l-2-1.700 1.700-2.900 2.500.9 1.900-1.100z"/><circle cx="12" cy="11.500" r="3"/></svg></button></div></div>
-<button id=goBack type=button class=exit hidden><svg viewBox="0 0 24 24" aria-hidden=true><path d="M14.500 5 7.500 12l7 7"/></svg><span>BACK</span></button><div id=pickTabs role=group aria-label="Choose for this run" hidden><button type=button data-to=race>ROAD</button><button type=button data-to=mode>RACE</button></div><div class=summary><div id=vehicle><div class=eyebrow id=className></div><strong id=model></strong><button id=carGo type=button aria-label="Change car" title="Change car"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M9 4l8 8-8 8"/></svg></button><div id=spec></div><div id=carWait role=status hidden></div><div class=carBtns><button id=specBtn type=button>DETAILS</button><button id=roundOpen type=button>360° VIEW</button><button id=paintBtn type=button>PAINT</button></div><div id=bars></div><button id=plateBtn type=button title="Change the number plate"><canvas id=plateChip width=354 height=80></canvas>EDIT PLATE</button></div>
+<button id=goBack type=button class=exit hidden><svg viewBox="0 0 24 24" aria-hidden=true><path d="M14.500 5 7.500 12l7 7"/></svg><span>BACK</span></button><div id=pickTabs role=group aria-label="Choose for this run" hidden><button type=button data-to=race>ROAD</button><button type=button data-to=mode>RACE</button></div><div class=summary><div id=vehicle><div class=eyebrow id=className></div><strong id=model></strong><button id=carGo type=button aria-label="Change car" title="Change car"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M9 4l8 8-8 8"/></svg></button><div id=spec></div><button id=unfit type=button aria-haspopup=dialog hidden><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3.500 22 20.500H2zM12 10v5M12 17.600v.1"/></svg><b></b><span>Change car</span></button><div id=carWait role=status hidden></div><div class=carBtns><button id=specBtn type=button>DETAILS</button><button id=roundOpen type=button>360° VIEW</button><button id=paintBtn type=button>PAINT</button></div><div id=bars></div><button id=plateBtn type=button title="Change the number plate"><canvas id=plateChip width=354 height=80></canvas>EDIT PLATE</button></div>
 <div id=routeInfo hidden><div class=eyebrow>TIME TRIAL · 3.20 KM</div><b>LAKE RUN</b><p><strong>01 &nbsp; CEDAR PASS</strong><br>0.00 km · Forest switchbacks</p><p><strong>02 &nbsp; VALLE ROSA</strong><br>1.00 km · Hillside village</p><p><strong>03 &nbsp; LAKE AZZURRO</strong><br>2.10 km · Waterfront sprint</p></div></div>
 <style>
 
@@ -429,14 +432,14 @@ dialog{border-radius:3px;border-top:4px solid var(--y);background:#08101bf7}
 
 
 @media(max-aspect-ratio:1/1){#routeInfo p{display:inline}#routeInfo p br{display:none}#routeInfo p strong{font-size:14px}#routeInfo{line-height:1.1}#shop #routeInfo p{font-size:10px}}
-</style><div id=setup hidden><label>ROAD<select id=course><option value=0>Lake Run</option><option value=1>Pine Ring</option><option value=2>Sunset Bay</option><option value=3>Summit Pass</option><option value=4>Midnight Bridge</option><option value=5>Frostline</option><option value=6>Monsoon Trail</option></select></label><label>TIME<select id=daytime><option value=0>Day</option><option value=1>Night</option><option value=2>Day to night</option></select></label><label>MODE<select id=mode><option value=0>Time trial</option><option value=1>Race · 4 cars</option><option value=2>Duel · 1 rival</option><option value=3>Free drive</option><option value=4>Clean weave</option><option value=5>Crystal</option><option value=6>Bomb</option><option value=7>One streak</option><option value=8>Sprint</option><option value=9>Breakaway</option><option value=10>Rally</option></select></label><label>TRAFFIC<select id=crowd><option value=0>None</option><option value=1 selected>Light</option><option value=2>Busy</option></select></label><label id=aiLabel>LEVEL<select id=difficulty><option value=0>Beginner</option><option value=1 selected>Easy</option><option value=2>Medium</option><option value=3>Hard</option></select></label><label>LAPS<select id=laps><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+</style><div id=setup hidden><label>ROAD<select id=course><option value=0>Lake Run</option><option value=1>Pine Ring</option><option value=2>Sunset Bay</option><option value=3>Summit Pass</option><option value=4>Midnight Bridge</option><option value=5>Frostline</option><option value=6>Monsoon Trail</option></select></label><label>TIME<select id=daytime><option value=0>Day</option><option value=1>Night</option><option value=2>Day to night</option></select></label><label>MODE<select id=mode><option value=0>Time trial</option><option value=1>Race · 4 cars</option><option value=2>Duel · 1 rival</option><option value=3>Free drive</option><option value=4>Clean weave</option><option value=5>Crystal</option><option value=6>Bomb</option><option value=7>One streak</option><option value=8>Sprint</option><option value=9>Breakaway</option><option value=10>Rally</option></select></label><label>TRAFFIC<select id=crowd><option value=0>None</option><option value=1 selected>Light</option><option value=2>Busy</option></select></label><label>WHERE<select id=range><option value=0 selected>On the road</option><option value=1>Anywhere</option></select></label><label id=aiLabel>LEVEL<select id=difficulty><option value=0>Beginner</option><option value=1 selected>Easy</option><option value=2>Medium</option><option value=3>Hard</option></select></label><label>LAPS<select id=laps><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
 <div id=perks hidden></div><div id=deck hidden><div id=worlds role=group aria-label="Three ways to play"></div></div><div id=lineup role=group aria-label="Cars" hidden></div><div id=choices><button id=prev type=button aria-label="Previous car"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M15 4l-8 8 8 8"/></svg></button><button id=next type=button aria-label="Next car"><svg viewBox="0 0 24 24" aria-hidden=true><path d="M9 4l8 8-8 8"/></svg></button><div id=gas><button id=getIn type=button><svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 21V10.500L10.500 3H19v18zM5 11h14M14.500 15H17"/></svg><span>GET IN</span></button><button id=race type=button aria-describedby=ticket><span>START</span><svg viewBox="0 0 40 24" aria-hidden=true><path d="M4 3l9 9-9 9M16 3l9 9-9 9M28 3l9 9-9 9"/></svg></button><p id=ticket></p></div></div></div>
 <style>
 #guide{position:fixed;left:3vw;top:4vh;pointer-events:none;color:white;display:grid;grid-template-columns:clamp(110px,11.7vw,183px) auto;gap:12px;align-items:start;filter:drop-shadow(0 2px 5px #08111d65)}
 body.selecting #guide,body:not(.selecting) header{display:none}
 #guide #mini{width:100%;height:auto;position:static;z-index:1;border-radius:50%;background:#08111ed9;border:2px solid #c9e6e878;box-shadow:inset 0 2px 20px #020610}
 #guide #callout{margin-top:clamp(4px,1.6vh,16px);font:600 clamp(13px,1.05vw,19px)/1.2 Road;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px #000c,0 0 9px #0008;white-space:nowrap}
-#guide #callout[hidden]{display:none}#guide #turnArrow{font:bold 1.25em Arial;color:var(--y);margin-right:.4em}
+#guide #callout[hidden]{display:none}#guide #callout.stage #turnArrow{display:block;margin:0 0 .15em;font:italic 900 1.7em/1 Race;letter-spacing:0;color:#fff}#guide #turnArrow{font:bold 1.25em Arial;color:var(--y);margin-right:.4em}
 #guide #callout[data-light=wait] #turnArrow{color:#ff4a34}#guide #callout[data-light=go],#guide #callout[data-light=go] #turnArrow{color:#5cf0ac}
 #guide #callout.alert,#guide .alert #turnArrow{color:#ff9270}
 
@@ -486,7 +489,7 @@ body:not(.selecting) aside button{background:#08121fbd;font-size:12px;padding:10
 <div id=guide><canvas id=mini width=320 height=320 aria-label="Live course map"></canvas><div id=callout hidden><span id=turnArrow></span><span id=turnText></span></div></div>
 <style>/*@@RACECSS@@*/
 /*@@CAREERCSS@@*/
-/*@@HOMECSS@@*/</style><div id=finale hidden></div><div id=boostVeil></div><div id=alarm aria-hidden=true></div><div id=toast hidden></div><ol id=standings hidden aria-label="Race standings"></ol><div id=topMid><div id=speedo aria-label=Speed><small id=gear></small><b id=speed>000</b><em>KM/H</em><div id=revBand><div id=revs></div></div><div id=clock><b id=time>00:00.00</b><span><small id=best></small><small id=pace></small></span></div></div><div id=raceHUD hidden></div><div id=zoomTag hidden></div><div id=slideHUD hidden><b>DRIFT</b><i><u></u></i></div><div id=goalHUD hidden></div><div id=notes hidden aria-live=off></div><div id=tally hidden role=status></div><div id=pops aria-hidden=true></div><div id=nos hidden aria-label=Nitro><span id=nosFill></span></div><div id=zoneCard hidden></div><div id=count hidden><div class=lamps><i></i><i></i><i></i></div><b></b></div></div><div id=swipeUp hidden><svg viewBox="0 0 48 60" fill=none stroke=currentColor stroke-width=7 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 24 24 7l18 17"/><path d="M6 40 24 23l18 17"/><path d="M6 56 24 39l18 17"/></svg><b>SWIPE UP</b><span>NITRO</span></div><div id=dip></div><div id=sit role=group aria-label="Getting into the car" tabindex=-1 hidden><b id=sitCar></b><span id=sitSay class=ghostly role=status></span><button id=sitSkip type=button>SKIP<svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><p id=sitHint><span class=deskOnly>DRAG TO LOOK AROUND</span><span class=touchOnly>SWIPE TO LOOK AROUND</span></p><button id=sitOut class=exit type=button><svg viewBox="0 0 24 24" aria-hidden=true><path d="M14.500 5 7.500 12l7 7"/></svg><span>GET OUT</span></button><div id=sitStart><button id=sitGo type=button aria-describedby=sitWhat><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3v8M6.500 6.500a8 8 0 1 0 11 0"/></svg><span>START ENGINE</span></button><p id=sitWhat></p></div></div><div id=round role=group aria-label="360° view of the car" hidden><b id=roundCar></b><p><span class=deskOnly>DRAG TO TURN · SCROLL TO ZOOM</span><span class=touchOnly>DRAG TO TURN · PINCH TO ZOOM</span></p><button id=roundShut type=button></button></div><header><b><em>///</em> DRIVE X</b><small id=region>CEDAR PASS</small></header>
+/*@@HOMECSS@@*/</style><div id=finale hidden></div><div id=boostVeil></div><div id=alarm aria-hidden=true></div><div id=toast hidden></div><ol id=standings hidden aria-label="Race standings"></ol><div id=topMid><div id=speedo aria-label=Speed><small id=gear></small><b id=speed>000</b><em>KM/H</em><div id=revBand><div id=revs></div></div><div id=clock><b id=time>00:00.00</b><span><small id=best></small><small id=pace></small></span></div></div><div id=raceHUD hidden></div><div id=zoomTag hidden></div><div id=slideHUD hidden><b>DRIFT</b><i><u></u></i></div><div id=goalHUD hidden></div><div id=notes hidden aria-live=off></div><button id=road type=button title="Put the car back on the road (R)" hidden><svg id=roadWay viewBox="0 0 24 24" aria-hidden=true><path d="M12 2.500 20 20l-8-4.200L4 20z"/></svg><b id=roadSay></b></button><div id=tally hidden role=status></div><div id=pops aria-hidden=true></div><div id=nos hidden aria-label=Nitro><span id=nosFill></span></div><div id=zoneCard hidden></div><div id=count hidden><div class=lamps><i></i><i></i><i></i></div><b></b></div></div><div id=swipeUp hidden><svg viewBox="0 0 48 60" fill=none stroke=currentColor stroke-width=7 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 24 24 7l18 17"/><path d="M6 40 24 23l18 17"/><path d="M6 56 24 39l18 17"/></svg><b>SWIPE UP</b><span>NITRO</span></div><div id=dip></div><div id=sit role=group aria-label="Getting into the car" tabindex=-1 hidden><b id=sitCar></b><span id=sitSay class=ghostly role=status></span><button id=sitSkip type=button>SKIP<svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><p id=sitHint><span class=deskOnly>DRAG TO LOOK AROUND</span><span class=touchOnly>SWIPE TO LOOK AROUND</span></p><button id=sitOut class=exit type=button><svg viewBox="0 0 24 24" aria-hidden=true><path d="M14.500 5 7.500 12l7 7"/></svg><span>GET OUT</span></button><div id=sitStart><button id=sitGo type=button aria-describedby=sitWhat><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3v8M6.500 6.500a8 8 0 1 0 11 0"/></svg><span>START ENGINE</span></button><p id=sitWhat></p></div></div><div id=round role=group aria-label="360° view of the car" hidden><b id=roundCar></b><p><span class=deskOnly>DRAG TO TURN · SCROLL TO ZOOM</span><span class=touchOnly>DRAG TO TURN · PINCH TO ZOOM</span></p><button id=roundShut type=button></button></div><header><b><em>///</em> DRIVE X</b><small id=region>CEDAR PASS</small></header>
 <aside><button id=song hidden></button><button id=mute aria-label="Sound effects">SFX</button><button id=cam title="Switch camera (C)">C · Cockpit 360°</button> <button id=pause aria-label=Pause>Ⅱ</button></aside>
 <main id=intro style="text-align:center"><button id=go>START RUN &nbsp; ▶</button><small id=keys>WASD / ARROWS · SPACE HANDBRAKE · C VIEW · ESC PAUSE</small></main>
 <style>
@@ -597,20 +600,21 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #support #report{background:var(--y);color:#09131c}#support #dismiss{float:right;padding:7px 12px}
 #pauseHelp{margin-top:10px}#support button{font:600 14px Road}#support h3{font:600 15px Road;letter-spacing:.06em;color:var(--y);margin:16px 0 2px}#support h3+p,#support p{margin:5px 0;line-height:1.45}.helpDo{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}#support .helpDo button{background:#17283a;border:1px solid #4d6479;color:#fff;padding:9px 12px;clip-path:none}
 @media(max-width:480px){#shop .top button{padding:8px 4px;letter-spacing:1px;font-size:10px}#support{padding:16px}#support b{font-size:24px}}
-</style><dialog id=settings aria-labelledby=setTitle><button id=setShut type=button></button><b id=setTitle>SETTINGS</b><div class=setDo><button id=setPads type=button>CONTROLS</button><button id=setPlate type=button>NUMBER PLATE</button><button id=setName type=button>DRIVER NAME</button><button id=setHelp type=button>HELP &amp; CREDITS</button></div><div id=setRows></div></dialog><dialog id=support aria-labelledby=supportTitle><button id=dismiss type=button autofocus></button><b id=supportTitle>HELP <em>DRIVE X</em></b>
+</style><dialog id=settings aria-labelledby=setTitle><button id=setShut type=button></button><b id=setTitle>SETTINGS</b><div class=setDo><button id=setPads type=button>CONTROLS</button><button id=setPlate type=button>NUMBER PLATE</button><button id=setName type=button>DRIVER NAME</button><button id=setHelp type=button>HELP &amp; CREDITS</button></div><div id=setRows></div></dialog><dialog id=swap aria-labelledby=swapTitle aria-describedby=swapSay><button id=swapShut type=button></button><b id=swapTitle>NOT MADE FOR <em>RALLY</em></b><p id=swapSay></p><div id=swapCars role=group aria-label="Cars for Rally"></div><button id=swapStay type=button></button></dialog><dialog id=support aria-labelledby=supportTitle><button id=dismiss type=button autofocus></button><b id=supportTitle>HELP <em>DRIVE X</em></b>
 <div class=helpDo><button id=tryAgain type=button><span class=deskOnly>SHOW THE </span>CONTROLS</button><button id=filmAgain type=button><span class=deskOnly>WATCH THE </span>INTRO</button><button id=homeAgain type=button hidden>ADD TO HOME SCREEN</button></div>
-<dl class=touchOnly id=quick><dt>Steer</dt><dd>Tilt, wheel, slider or arrows, under Settings, Controls</dd><dt>Gas</dt><dd>Automatic</dd><dt>Brake</dt><dd>Hold BRAKE</dd><dt>Look round</dt><dd>Swipe in the cockpit</dd><dt>Zoom</dt><dd>Pinch in the chase view</dd><dt>Drift</dt><dd>Hold the road in a bend, let go to boost</dd><dt>Nitro</dt><dd>Swipe up when SWIPE UP shows, from level 2</dd><dt>360° view</dt><dd>Swipe sideways while driving, or tap the car in the garage</dd><dt>Music</dt><dd>♪ button in Free drive</dd><dt>Stars</dt><dd>3 per level</dd><dt>Perks</dt><dd>Fit 2 under Levels</dd><dt>Buttons</dt><dd>Pause, then Controls</dd><dt>Sound</dt><dd>Pause, then Sound</dd><dt>Full screen</dt><dd id=fullHelp>Tap START or RESUME</dd></dl>
+<dl class=touchOnly id=quick><dt>Steer</dt><dd>Tilt, wheel, slider or arrows, under Settings, Controls</dd><dt>Gas</dt><dd>Automatic</dd><dt>Brake</dt><dd>Hold BRAKE</dd><dt>Look round</dt><dd>Swipe in the cockpit</dd><dt>Zoom</dt><dd>Pinch in the chase view</dd><dt>Drift</dt><dd>Hold the road in a bend, let go to boost</dd><dt>Nitro</dt><dd>Swipe up when SWIPE UP shows, from level 2</dd><dt>360° view</dt><dd>Swipe sideways while driving, or tap the car in the garage</dd><dt>Off the road</dt><dd>In Rally, and in Free drive with Where: Anywhere. Tap ROAD … m to go back</dd><dt>Music</dt><dd>♪ button in Free drive</dd><dt>Stars</dt><dd>3 per level</dd><dt>Perks</dt><dd>Fit 2 under Levels</dd><dt>Buttons</dt><dd>Pause, then Controls</dd><dt>Sound</dt><dd>Pause, then Sound</dd><dt>Full screen</dt><dd id=fullHelp>Tap START or RESUME</dd></dl>
 <div class=deskOnly><h3>Driving</h3>
 <p>Accelerate with W, brake with S, steer with A and D, or use the arrow keys. Hold S at a stop to reverse. Tap Space to slide the tail round a sharp bend. Press C to change the view and Esc to pause. In the cockpit, drag with the mouse to look all the way round.</p>
 <p>On a phone the car accelerates by itself. Steer by tilting it, with a wheel, with a slider or with arrows: choose under Settings, Controls, where you can also add a gas pedal.</p>
 <p>The green line on the map is the road ahead, and orange dots are rivals. The small text beside it shows the next bend. Brake when it turns orange.</p>
+<p>In Rally you may leave the road, and in Free drive as well when you choose Anywhere under Where. An arrow then shows the way back. Press R to stand on the road again.</p>
 <h3>Levels, stars and perks</h3>
 <p>Finish a level to open the next one. Each level gives up to three stars, and stars raise your driver rank. Some levels unlock a perk, such as nitro or bigger brakes. You can fit two perks at a time under Levels.</p>
 <h3>Three ways to play</h3>
 <p>Choose one on the first page. Press it again to change the road, the time of day, the kind of race and the traffic or the rivals. Every road is open from the start. START begins beside your car: you get in and the engine starts. SKIP jumps over that, and Settings can turn it off.</p>
 <p>Road Rush is the open highway: Midnight Bridge, fast traffic and lit nights. Village Mode is for the drive itself, along the lake, through forest and past small villages. Rally leaves the asphalt: Monsoon Trail has red mud, stones and streams, Frostline has snow and a frozen lake.</p>
 <h3>Rally</h3>
-<p>Every car runs alone against the clock, and the best time wins. Your co-driver shows the next bend, jump, stream or ice before you see it. Brake earlier than on asphalt, and let the tail slide a little.</p>
+<p>Every car runs alone against the clock, and the best time wins. Your co-driver shows the next bend, jump, stream or ice before you see it. Brake earlier than on asphalt, and let the tail slide a little. It needs a car made for it: the G 63, Rally 31, the Defender or the jeep.</p>
 <h3>Kinds of race</h3>
 <p>Beginner, Easy, Medium and Hard set how fast the rivals are. Pine Ring and Sunset Bay are circuits with one to five laps.</p>
 <p>Clean weave gives points for every car you pass, more for a close one. In Crystal one touch ends the run. In Bomb you have to stay above a speed. In One streak only your longest streak counts. Sprint is one kilometre from a standstill. In Breakaway you win by getting 150 metres ahead of three rivals.</p>
@@ -630,7 +634,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <p>911 GT3 and M5 by <a href="https://sketchfab.com/ddiaz-design" target="_blank" rel="noopener">Ddiaz Design</a></p>
 <p><a href="https://sketchfab.com/3d-models/2022-porsche-911-gt3-992-ba01afbaf32846e598db315be3507db3" target="_blank" rel="noopener">2022 Porsche 911 GT3 (992)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
 <p><a href="https://sketchfab.com/3d-models/2018-bmw-m5-785e6ad50fae4df5a4abb6a39fcc6fcc" target="_blank" rel="noopener">2018 BMW M5</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Noncommercial use only. Share adaptations alike.</p>
-<p><a href="https://sketchfab.com/3d-models/porsche-911-with-interior-877b1bc1739f4a2bb65d62fd7ffd9f75" target="_blank" rel="noopener">Porsche 911 with interior</a> by n.brizitskaya · <a href="https://sketchfab.com/3d-models/nissan-gtr-r35-51c912a8310c4e00a82ad7673d84228a" target="_blank" rel="noopener">Nissan GTR R35</a> by Ciasny · <a href="https://sketchfab.com/3d-models/mercedes-benz-g-class-g63-amg-fa70ea228e5749c2b4951a895385b055" target="_blank" rel="noopener">Mercedes-Benz G-Class G63 AMG</a> by pranav27 · <a href="https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f" target="_blank" rel="noopener">Land Rover Defender 110</a> by meeww · all <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changed: fewer triangles, new materials; the G 63 also has new wheels, lamps, grille and mirrors.</p>
+<p><a href="https://sketchfab.com/3d-models/porsche-911-with-interior-877b1bc1739f4a2bb65d62fd7ffd9f75" target="_blank" rel="noopener">Porsche 911 with interior</a> by n.brizitskaya · <a href="https://sketchfab.com/3d-models/nissan-gtr-r35-51c912a8310c4e00a82ad7673d84228a" target="_blank" rel="noopener">Nissan GTR R35</a> by Ciasny · <a href="https://sketchfab.com/3d-models/mercedes-benz-g-class-g63-amg-fa70ea228e5749c2b4951a895385b055" target="_blank" rel="noopener">Mercedes-Benz G-Class G63 AMG</a> by pranav27 · <a href="https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f" target="_blank" rel="noopener">Land Rover Defender 110</a> by meeww · all <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changed: fewer triangles, new materials; the G 63 also has new wheels, lamps, grille and mirrors. Rally 31 and the Mahindra Jeep are models of this game; the jeep was drawn with code and is not made or approved by its maker.</p>
 <p>Rally 31, and the snow, ice, sky, mountains and trees of Frostline, come from the snow rally pack supplied for this game. They were made with code and may be used and changed freely. Rally 31 is not a model of a real car.</p>
 <p>Changes include scale, alignment, materials, wheel animation and plates. Adaptations retain each model’s license.</p>
 <p>Music in Free drive, from ccMixter, all <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>: <a href="https://ccmixter.org/files/airtone/56520" target="_blank" rel="noopener">nightWalk</a> by airtone · <a href="https://ccmixter.org/files/Kirkoid/43005" target="_blank" rel="noopener">Space Bazooka</a> by Kirkoid · <a href="https://ccmixter.org/files/cdk/17432" target="_blank" rel="noopener">Silence Await</a> by cdk, ft. oldDog. Changed: loudness evened out, files made smaller.</p>
@@ -5659,6 +5663,7 @@ function forestDetail(crowns,conifers){
 /*@@FROST@@*/
 /*@@VERDURE@@*/
 /*@@TRAIL@@*/
+/*@@COUNTRY@@*/
 const sky=Scenery.sky;S.add(sky,Scenery.flakes)
 Scenery.onReady=()=>{dirty=true;lastGarage=-99}
 
@@ -5681,13 +5686,13 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.60,.66,.74),smoothstep(166.,188.,vTo
 // One course, built in steps: at once for a race, or bit by bit while the driver is still in the garage
 let built=-1
 // by day and by night it is another road: the lamps stand there only at night, and when the evening is on its way
-const atNight=()=>$('daytime').value==='1',evening=()=>$('daytime').value==='2'&&$('mode').value==='3',lampsHere=()=>atNight()||evening(),plan=id=>id+(lampsHere()?10:0)
+const atNight=()=>$('daytime').value==='1',evening=()=>$('daytime').value==='2'&&$('mode').value==='3',lampsHere=()=>atNight()||evening(),plan=id=>id+(lampsHere()?10:0)+(Country.want(id)?20:0)
 function world(id){Later.finish();if(built!==plan(id))for(const _ of roadwork(id));}
 function worldLater(id){const work=roadwork(id),step=()=>Later.add(work.next().done?prepareTrack:step);Later.add(step)}
 function*roadwork(id){
-const night=lampsHere(),moonlit=atNight(),showing=[Scenery.active,Scenery.dark];built=plan(id);Night.forget()
+const night=lampsHere(),moonlit=atNight(),showing=[Scenery.active,Scenery.dark];built=plan(id);const open=Country.want(id);Night.forget()
 for(let o of sceneParts){S.remove(o);o.material.dispose();if(o.isInstancedMesh)o.dispose();if(o.geometry!==box)o.geometry.dispose();if(o.userData.shared!==true){o.userData.high?.dispose();o.userData.low?.dispose()}if(o.customDepthMaterial)o.customDepthMaterial.dispose();if(o.material.map&&![cliff,granite,asphalt,woodMap,soil,...Cave.keep,...Frost.keep,Verdure.atlas].includes(o.material.map))o.material.map.dispose()}
-sceneParts=[];roads=[];batches={};seed=47+id;layout(id)
+sceneParts=[];roads=[];batches={};seed=47+id;layout(id);Wild.clear();Meadow.clear();Country.plan(id,open)
 const before=new Set(S.children),rest=function*(){const keep=seed;yield;seed=keep}
 function strip(start,end,step,f,color,skip,across){if(circuit&&start===-50){start=0;end=L}let v=[],idx=[],colors=[],at=[],where=[],frost=[]
 for(let s=start;s<=end;s+=step)at.push(s)
@@ -5719,15 +5724,19 @@ if(frost.length){g.setAttribute('frost',new T.Float32BufferAttribute(frost,1));o
 if(id===4){
 yield*Strait.build(strip,night);yield*rest();Scenery.night(moonlit);const water=Scenery.enter(id);Strait.boats(water.position.y,night);Cave.build(id,moonlit);if(night){Night.lampPosts(id);Night.points()}
 if(garage){Scenery.night(showing[1]);Scenery.use(showing[0])}sceneParts=S.children.filter(o=>!before.has(o));batches={};return}
-if(id>4){Scenery.night(moonlit);Scenery.enter(id);yield*rest();yield*(id===5?Frost:Trail).build(strip,night);Cave.build(id,moonlit);if(night){Night.lampPosts(id);Night.points()}
+if(id>4){if(id===5)Frost.level();Scenery.night(moonlit);Scenery.enter(id);yield*rest();yield*(id===5?Frost:Trail).build(strip,night);Cave.build(id,moonlit);if(night){Night.lampPosts(id);Night.points()}
 if(garage){Scenery.night(showing[1]);Scenery.use(showing[0])}sceneParts=S.children.filter(o=>!before.has(o));batches={};return}
 strip(-50,L+100,1,(s,j)=>p(s,j?5.3:-5.3),0x42414a,null,j=>j?5.3:-5.3)
 for(let r of [-1,1]){
 const bare=m=>{let q=Roads.at(id,m);return q&&!(q.open&&r>0)},fall=m=>{let q=Roads.at(id,m,r>0?16:0);return bare(m)||q&&!q.tunnel}
-strip(-50,L+100,1,(s,j)=>p(s,r*(4.62+.15*j),.015),0xd2d0be,null,j=>r*(4.62+.15*j))
+strip(-50,L+100,1,(s,j)=>p(s,r*(4.62+.15*j),.015),0xd2d0be,null,j=>r*(4.62+.15*j));if(open)continue
 strip(-50,L+100,1,(s,j)=>p(s,r*(5.25+j*6),-.03+j*(r<0?3:-2)),0x747e45,bare)
 strip(-50,L+100,5,(s,j)=>p(s,r*(10+j*34),r<0?1+j*(24+10*sin(s/60)):-1-110*j),0x616443,fall)}
 yield*rest()
+let water=null;const shore=()=>{Scenery.night(moonlit);water=Scenery.enter(id);if(garage){Scenery.night(showing[1]);Scenery.use(showing[0])}}
+// open land: things stand on the ground of the meadows, and the car can run into them
+const seat=(s,d,h=0)=>{const y=Country.lie(s,d);return new V(spotOf.x,y+h,spotOf.z)},spotOf=Frost.kit.spot,thin=[]
+if(open){shore();Country.level=water.position.y;yield*rest();yield*Country.build();yield*rest()}
 let pine=new T.PlaneGeometry(1,1),grass=new T.PlaneGeometry(1,1)
 let needles=texture(768,(c,n)=>{
 c.fillStyle='#47352a';c.fillRect(378,95,12,665)
@@ -5752,14 +5761,28 @@ for(let j=0;j<pos.count;j++){let k=rockKey(j);if(!smoothed.has(k))smoothed.set(k
 for(let j=0;j<pos.count;j++){let n=smoothed.get(rockKey(j)).normalize();rn.setXYZ(j,n.x,n.y,n.z)}
 return rock}
 rock=boulder(5);const rockFar=boulder(2)
+// one metre of open land on both sides: marker posts, arrows at the tight bends, firs and rocks here and there
+function meadowSide(s,a){
+const stake=(c,o,w,h,d,t=0)=>{dummy.position.copy(o);dummy.rotation.set(0,-a,t,'YXZ');dummy.scale.set(w,h,d);dummy.updateMatrix();thin.push([dummy.matrix.clone(),c])},off=(o,x,y,z)=>o.clone().add(new V(x*cos(a)-z*sin(a),y,x*sin(a)+z*cos(a)))
+const near=Roads.at(id,s,24)
+if(s%14===0&&!near)for(let r of [-1,1]){const o=seat(s,r*5.75),n=thin.length;stake(0xeee4cf,off(o,0,.48,0),.16,1.14,.17);stake(0x302932,off(o,0,.91,0),.17,.25,.18);stake(0xff5722,off(o,0,.91,0),.12,.08,.2);Wild.frail(o.x,o.y,o.z,.08,thin,n)}
+if(s!==0&&!near&&s%8===0&&abs(angle(s+6)-angle(s-6))>.185){const r=Math.sign(angle(s-6)-angle(s+6)),o=seat(s,r*6.5),n=thin.length;stake(0x56545a,off(o,0,.72,-.06),.085,1.7,.085);stake(0xffcc32,off(o,0,1.75,0),1.2,1,.1);for(const j of [-1,1])stake(0x171920,off(o,0,1.75+j*.18,.07),.59,.18,.028,r*j*.7);Wild.frail(o.x,o.y,o.z,.5,thin,n)}
+if(Roads.at(id,s,3))return
+const town=Country.street(s),wood=[.13,.42,.10,.34][id]*(1-town)
+for(let r of [-1,1])if(rand()<wood){
+const d=r*(9+37*Math.pow(rand(),.75)),h=6+rand()*11,o=seat(s,d);if(o.y<Country.level+1.2||Roads.at(id,s,abs(d)*.5)||Frost.kit.fbm(s/40+r*7,d/26+id,2)<.36||id===3&&o.y>196)continue
+for(let k=0;k<2;k++)put(pine,[0xffffff,0xdfe8cf,0xb9cbbb,0xeee2bd,0x9fb4a6][abs(s*3+(r>0))%5],o.clone().add(new V(0,h*.47,0)),h*.72,h,1,k*PI/2+rand()*.4);Wild.solid(o.x,o.z,.10+.016*h)}
+if(rand()<.055*(1-town)){const r=rand()<.5?-1:1,z=.7+3.6*rand()**2.2,d=r*(7.4+z+34*rand()),o=seat(s,d);if(!Roads.at(id,s,14)&&o.y>Country.level-.6){put(rock,[0x89776c,0x77665f,0x98877a][s%3<0?0:s%3],o.add(new V(0,z*.18,0)),z*(1+.35*rand()),z*(.75+.5*rand()),z,rand()*6,rand()*.4);Wild.solid(o.x,o.z,z*.95,'stone')}}
+if(rand()<.35){const r=rand()<.5?-1:1,o=seat(s,r*(6.3+38*rand()**1.6),.05);if(!Roads.at(id,s,2))put(rock,0x756d5e,o,.16+rand()*.34,.12+rand()*.26,.18+rand()*.34,rand()*6,rand())}}
 for(let s=circuit?0:-40;s<(circuit?L:L+80);s++){
 let a=angle(s),pitch=Math.atan(height(s+1)-height(s)),span=Roads.at(id,s),high=id===3&&s>2150&&s<3750
 if(circuit&&!span?.tunnel&&s%2===0){let side=angle(s+8)>angle(s-8)?1:-1;put(box,s%4?0xd84332:0xf2f2e4,p(s,side*4.98,.045),.52,.083,2.04,a,pitch)}
-if(id===2&&!span&&s%38===0){put(box,0x354355,p(s,-5.58,3),.15,6,.15,a);put(box,0xffdb80,p(s,-5.58,6),.52,.21,.72,a);if(night)Night.pane(p(s,-5.58,5.98),.54,.2,.74,a,0xffd590)}
+if(id===2&&!span&&s%38===0){put(box,0x354355,p(s,-5.58,3),.15,6,.15,a);put(box,0xffdb80,p(s,-5.58,6),.52,.21,.72,a);if(open){const o=p(s,-5.58);Wild.solid(o.x,o.z,.12)}if(night)Night.pane(p(s,-5.58,5.98),.54,.2,.74,a,0xffd590)}
 if(s%9===0&&!span?.tunnel)put(box,0xe0dac9,p(s,0,.017),.124,.014,3.25,a,pitch)
-if(!span){put(box,0x77736b,p(s,5.18,.72),.14,.22,1.09,a,pitch)
+if(!span&&!open){put(box,0x77736b,p(s,5.18,.72),.14,.22,1.09,a,pitch)
 for(let dy of [.625,.82])put(box,0xb1aaa2,p(s,5.144,dy),.171,.042,1.1,a,pitch);if(s%4===0)put(box,0x585563,p(s,5.19,.36),.13,.76,.15,a)
 if(s%14===0)for(let r of [-1,1]){put(box,0xeee4cf,p(s,r*5.09,.54),.16,1.08,.17,a);put(box,0x302932,p(s,r*5.09,.91),.17,.25,.18,a);put(box,0xff5722,p(s,r*5.09,.91),.12,.08,.2,a)}}
+if(open){meadowSide(s,a);continue}
 if(s%4===0&&!Roads.at(id,s,8)&&(id===1||id===3||(!id&&(s<990||s>2110))))put(rock,[0x89776c,0x77665f,0x98877a][abs(s)%3],p(s,-13-rand()*2,2),5.7+rand(),4+rand()*7,5,a,rand())
 for(let r of [-1,1])if((id===1||id===3||(!id&&(s<995||s>2110)))&&(s<2100||r<0||id===3)&&!Roads.at(id,s,4)&&rand()<(high?(r<0?.2:.04):r<0?.64:id===3&&s<880?.42:s<125?(s>38?.17:0):.14+.1*sin(s/58))){
 let w=r<0?-7.9-rand()*15:7+rand()*4,h=5+rand()*12,y=r<0?(-w-8)*.81:-3
@@ -5773,7 +5796,8 @@ for(let i=circuit?0:-45;i<(circuit?L:L+40);i+=.32){
 if(Roads.at(id,i,.6)||id===3&&height(i)>178&&rand()<.8)continue
 rand();rand();rand()} // flat cards of grass stood here; the draws keep everything else in its place. The grass now grows in Verdure.verge
 yield*rest()
-Scenery.night(moonlit);let water=Scenery.enter(id);if(garage){Scenery.night(showing[1]);Scenery.use(showing[0])}yield*rest();Cave.build(id,moonlit);yield*rest()
+if(!open)shore();else Country.barriers((c,o,w,h,d,a,t)=>put(box,c,o,w,h,d,a,t));yield*rest();Cave.build(id,moonlit);yield*rest()
+if(open){for(const r of [-1,1]){const o=p(L,r*5);Wild.solid(o.x,o.z,.3,'stone')}for(const o of Signal.stands()){const q=Wild.solid(o.x,o.z,.14,'stone');Country.posts.push(q)}}
 for(let r of [-1,1])put(box,0x222534,p(L,r*5,3),.4,6,.4,angle(L))
 for(let i=0;i<20;i++)for(let j=0;j<2;j++)put(box,(i+j)%2?0xffffff:0x191928,p(L,i*.5-4.75,5.5+j*.5),.51,.51,.2,angle(L))
 const crown=new T.PlaneGeometry(1,1,4,4),limb=new T.CylinderGeometry(.58,1,1,7)
@@ -5799,8 +5823,8 @@ let v=end.clone().sub(start)
 dummy.position.copy(start).lerp(end,.5);dummy.quaternion.setFromUnitVectors(new V(0,1,0),v.clone().normalize());dummy.scale.set(w,v.length(),w);dummy.updateMatrix()
 let k='wood'+Math.floor(start.z/105);(batches[k]??={g:limb,c:0x66574a,list:[]}).list.push(dummy.matrix.clone())}
 function oak(i,r,d,H){
-let base=p(i,r*d,r>0?-1.65:.1),top=base.clone().add(new V(rand()-.5,H*.67,rand()-.5))
-stem(base,top,H*.018)
+let base=open?seat(i,r*d,-.12):p(i,r*d,r>0?-1.65:.1),top=base.clone().add(new V(rand()-.5,H*.67,rand()-.5))
+stem(base,top,H*.018);if(open)Wild.solid(base.x,base.z,.05+H*.02)
 let tint=[0xe4ecce,0xbaca99,0xffd788,0xd4e6b2][Math.floor(rand()*4)]
 for(let j=0;j<10;j++){
 let a=j*2.4+i,reach=H*(.17+.15*rand())*(1-j*.065),end=top.clone().add(new V(cos(a)*reach,(j/18-.27)*H,sin(a)*reach))
@@ -5814,7 +5838,8 @@ put(crown,tint,end,sz,sz*.84,sz,a+k*1.047,(rand()-.5)*1.68)}
 for(let i=circuit?0:-37;i<L;i+=6+rand()*9){
 if(!id&&i>989&&i<2100||Roads.at(id,i,8)||id===3&&i>1950&&i<4100)continue;if(id===2&&i%3<1.5)continue
 let r=id===2||i>2100||rand()<.6||circuit&&(i<54||i>L-14)?-1:1 // the helicopter at the finish flies over the right side
-oak(i,r,6.9+rand()*1.8,9+rand()*7)}
+oak(i,r,open?7.6+rand()*9:6.9+rand()*1.8,9+rand()*7)}
+if(open)for(let i=20;i<L;i+=17+rand()*26){const r=rand()<.5?-1:1,d=13+rand()*30;if(Roads.at(id,i,14)||Country.street(i)>.2||id===3&&i>1950&&i<4100)continue;Country.lie(i,r*d);if(Country.lie(i,r*d)>Country.level+1)oak(i,r,d,9+rand()*7)}
 oak(6,-1,6.9,15);oak(18,circuit?-1:1,7.4,12);oak(33,-1,7.2,14)
 if(!id)for(let i=1030;i<2060;i+=51)oak(i,1,10,10+rand()*4)
 
@@ -5822,7 +5847,7 @@ if(!id)for(let i=1010;i<2070;i+=16){
 let a=angle(i),side=i%48===2?1:-1,H=5.6+rand()*4
 for(let r of (side===1?[1,-1]:[-1])){
 let P=(d,h,z=0)=>p(i,r*d,h).add(new V(-sin(a)*z,0,cos(a)*z))
-put(box,[0xd29b6b,0xe7c792,0xd68467,0xe3d6b9][Math.floor(rand()*4)],P(10.9,H/2-3),7.5,H+6,10,a)
+put(box,[0xd29b6b,0xe7c792,0xd68467,0xe3d6b9][Math.floor(rand()*4)],P(10.9,H/2-3),7.5,H+6,10,a);if(open){const o=P(10.9,0),l=P(5.85,0,5);Wild.house(o.x,o.z,3.75,5,-a);Wild.solid(l.x,l.z,.09)}
 for(let k of [-1,1])put(box,0x933f2c,P(10.9,H+.772,k*2.65),8.2,.31,6.108,a,k*.348)
 put(box,0xb7714e,P(10.9,H+.45),7.54,1.15,6.45,a);put(box,0xad694c,P(12.4,H+1.95,1),.74,2.71,.82,a)
 for(let y=1.48;y<H-.44;y+=2.73)for(let z of [-3,0,3]){
@@ -5830,6 +5855,10 @@ put(box,0xeee2c6,P(7.12,y,z),.18,1.84,1.48,a)
 put(box,0x293f45,P(7,y,z),.12,1.6,1.19,a);if(night&&(i*7+z*5+Math.floor(y)*3)%5<3)Night.pane(P(6.93,y,z),.02,1.5,1.1,a,(i+z)%4?0xffc070:0xffe0b0)
 for(let k of [-1,1])put(box,0x335949,P(6.95,y,z+k*.937),.12,1.63,.52,a)
 put(box,0xf2dca9,P(6.935,y-.83,z),.32,.121,1.67,a)}
+if(open)for(let y=1.48;y<H-.44;y+=2.73)for(let z of [-2.6,2.6]){ // from the meadows the houses are seen from behind as well
+put(box,0xeee2c6,P(14.68,y,z),.18,1.64,1.38,a);put(box,0x293f45,P(14.74,y,z),.12,1.4,1.09,a);if(night&&(i*5+z*5+Math.floor(y)*3)%4<2)Night.pane(P(14.81,y,z),.02,1.3,1.0,a,0xffc070)
+for(let k of [-1,1])put(box,0x335949,P(14.79,y,z+k*.88),.12,1.43,.5,a)}
+if(open)put(box,0x625042,P(14.71,1.0,0),.17,2.2,1.2,a)
 put(box,0x625042,P(6.89,1.161,0),.17,2.34,1.5,a)
 put(box,0xd6c6ac,P(6,-.15),1.63,.54,15.94,a)
 put(box,0x292e35,P(5.85,2.33,5),.092,4.68,.1,a)
@@ -5837,7 +5866,7 @@ put(box,0xffe5a1,P(5.85,4.7,5),.321,.48,.32,a);if(night){Night.pane(P(5.85,4.7,5
 put(box,0x282d33,P(5.85,5,5),.48,.11,.48,a)}
 }
 if(id!==1)for(let i=[2170,0,50,4600,0][id];i<L;i+=57){if(Roads.at(id,i,30))continue
-let b=p(i,68+rand()*94);b.y=water.position.y+.32
+let b=p(i,68+rand()*94);b.y=water.position.y+.32;if(open&&Scenery.ground().at(b.x,b.z)>water.position.y-1.6)continue
 put(box,0xfff4dc,b,3.2,1.24,8.34);if(night)Night.spark(b.clone().add(new V(0,3,0)),0xffd9a0,1.5)
 put(box,0x614b36,b.clone().add(new V(0,6,0)),.16,13,.16)
 for(let j=0;j<18;j++)put(box,0xffecd9,b.clone().add(new V(0,1+j*.625,2-j*.105)),.14,.642,4-j*.21)
@@ -5856,12 +5885,13 @@ let side=rand()>.55?1:-1
 if(!id&&i>992&&i<2100||Roads.at(id,i,1)||id===3&&height(i)>176&&rand()<.75)continue
 let scale=.43+rand()*.83
 rand();rand() // a flowering bush of two flat cards stood here, see Verdure.verge
-if(side<0)put(rock,0x756d5e,p(i,-6.56,.46),.42+rand()*.68,.33+rand()*.72,1.16,angle(i),rand())
+if(side<0&&!open)put(rock,0x756d5e,p(i,-6.56,.46),.42+rand()*.68,.33+rand()*.72,1.16,angle(i),rand())
 }
 yield*rest()
 for(let {g,list,colors} of buildBatches(batches,crown,bush,grass,pine)){let c=0xffffff;let o=new T.InstancedMesh(g,new T.MeshStandardMaterial({color:c,flatShading:true}),list.length);list.forEach((m,i)=>{o.setMatrixAt(i,m);o.setColorAt(i,new T.Color(colors[i]))});o.computeBoundingSphere();o.matrixAutoUpdate=false;if(g===limb){o.material.map=woodMap;o.material.flatShading=false;o.material.color.setScalar(9);o.material.bumpMap=woodMap;o.material.bumpScale=.07}
 if(g===rock){o.material.map=cliff;o.material.bumpMap=cliff;o.material.bumpScale=.85;o.material.color.setRGB(3.75,4.14,4.36);o.material.flatShading=false;if(id===3)o.material.onBeforeCompile=capped}
-if(g===bush||g===crown||g===pine||g===grass){o.material=new T.MeshBasicMaterial({map:g===bush?flower:g===crown?foliage:g===pine?needles:blades,alphaTest:.42,side:T.DoubleSide,color:g===pine?0xadd3bf:c});if(id===3&&(g===pine||g===grass))o.material.onBeforeCompile=capped;if(g===crown){o.material=new T.MeshLambertMaterial({map:foliage,side:T.DoubleSide,alphaTest:.36,color:new T.Color(c).multiplyScalar(1.65),emissive:0x141f08});o.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\ntransformedNormal=normalize(mix(transformedNormal,(viewMatrix*vec4(.25,1.,-.25,0.)).xyz,.72));')}}if(night)o.material.defines={FOLIAGE:''};Verdure.stir(o.material,g===crown?1:g===pine?.72:.35);o.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:o.material.map,alphaTest:.42,side:T.DoubleSide})}o.castShadow=g!==grass;o.receiveShadow=true;[o.userData.reach,o.userData.mirror]=g===grass?[230,25]:g===bush?[330,55]:g===box?[1300,210]:g===rock?[1100,240]:[1300,300];if(g===rock){o.userData.high=rock;o.userData.low=rockFar}S.add(o)}
+if(g===bush||g===crown||g===pine||g===grass){o.material=new T.MeshBasicMaterial({map:g===bush?flower:g===crown?foliage:g===pine?needles:blades,alphaTest:.42,side:T.DoubleSide,color:g===pine?0xadd3bf:c});if(id===3&&(g===pine||g===grass))o.material.onBeforeCompile=capped;if(g===crown){o.material=new T.MeshLambertMaterial({map:foliage,side:T.DoubleSide,alphaTest:.36,color:new T.Color(c).multiplyScalar(1.65),emissive:0x141f08});o.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\ntransformedNormal=normalize(mix(transformedNormal,(viewMatrix*vec4(.25,1.,-.25,0.)).xyz,.72));')}}o.material.defines={...(night&&{FOLIAGE:''}),...(open&&{LEAF:''})};Verdure.stir(o.material,g===crown?1:g===pine?.72:.35);o.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:o.material.map,alphaTest:.42,side:T.DoubleSide});if(open&&g===pine)Country.pine=[o.material,o.customDepthMaterial]}o.castShadow=g!==grass;o.receiveShadow=true;[o.userData.reach,o.userData.mirror]=g===grass?[230,25]:g===bush?[330,55]:g===box?[1300,210]:g===rock?[1100,240]:[1300,300];if(g===rock){o.userData.high=rock;o.userData.low=rockFar}S.add(o)}
+if(thin.length)Frost.kit.raise(thin,new T.MeshStandardMaterial({roughness:.7,flatShading:true}))
 yield*Verdure.verge(id)
 if(night){Night.lampPosts(id);Night.points()}
 sceneParts=S.children.filter(o=>!before.has(o));batches={}
@@ -6142,8 +6172,8 @@ function countTone(go){
  o.type='triangle';o.frequency.value=go?988:494;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.3,n+.008);g.gain.setValueAtTime(.3,n+long*.6);g.gain.exponentialRampToValueAtTime(.001,n+long)
  o.connect(g).connect(masterMix);o.start(n);o.stop(n+long+.02)}
 function showRace(){Rules.show();Jam.draw();routeGuide();liveStandings();$('boostVeil').style.opacity=+nitroOn
-$('raceHUD').hidden=!circuit&&!raceMode&&!roam&&!Rules.on;$('clock').hidden=roam||!Rules.clock;document.body.classList.toggle('starting',countdown>0)
-$('raceHUD').textContent=Rules.on?Rules.on.title+'   '+(raceMode?PLACE[ranking()]+' / '+field.length+(Rally.on?'   '+(Math.max(0,finishAt()-s)/1000).toFixed(1)+' KM TO GO':''):((roamed+Math.max(0,s))/1000).toFixed(1)+(loops()?' KM':' / '+(finishAt()/1000).toFixed(1)+' KM')):roam?'FREE DRIVE   '+((roamed+Math.max(0,s))/1000).toFixed(1)+' KM':(raceMode?PLACE[ranking()]+' / '+field.length+'    ':'')+(circuit?' LAP '+Math.max(1,Math.min(lapCount,1+Math.floor(s/L)))+' / '+lapCount:' '+courseNames[courseId].toUpperCase())+(lastSplit>t?'   '+fmt(lapTimes.at(-1)):'')
+$('raceHUD').hidden=Rally.on||!circuit&&!raceMode&&!roam&&!Rules.on;$('clock').hidden=roam||!Rules.clock;document.body.classList.toggle('starting',countdown>0)
+$('raceHUD').textContent=Rules.on?Rules.on.title+'   '+(raceMode?PLACE[ranking()]+' / '+field.length:((roamed+Math.max(0,s))/1000).toFixed(1)+(loops()?' KM':' / '+(finishAt()/1000).toFixed(1)+' KM')):roam?'FREE DRIVE   '+((roamed+Math.max(0,s))/1000).toFixed(1)+' KM':(raceMode?PLACE[ranking()]+' / '+field.length+'    ':'')+(circuit?' LAP '+Math.max(1,Math.min(lapCount,1+Math.floor(s/L)))+' / '+lapCount:' '+courseNames[courseId].toUpperCase())+(lastSplit>t?'   '+fmt(lapTimes.at(-1)):'')
 showCount()
 if(!raceMode)return
 for(let a of rivals){
@@ -6273,7 +6303,7 @@ $('dismiss').onclick=()=>$('support').close()
 $('report').onclick=()=>{
 const report=['Drive X • '+courseNames[courseId],'Car — '+cars[choice].name,'Location — '+(garage?'Garage':Math.round(s)+' m / '+(roam?'free drive':L*lapCount+' m')),'Camera — '+['Chase','Cockpit','Hood','Bumper','Orbit'][view],'','What happened?','','How can we reproduce it?','','What would you like to change?',''].join('\r\n')
 const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));link.download='Drive X feedback.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
-onkeydown=e=>{if(Round.on){Round.key(e);return}if(Door.on){Door.key(e);return}if(draft){if(e.code==='Escape'){e.preventDefault();closePads(false)}return}if(!$('orientation').hidden)return;if(!$('entry').hidden){if(!$('skipFilm').hidden&&['Escape','Space','Enter'].includes(e.code)){e.preventDefault();$('skipFilm').click()}else if(!$('filmSound').hidden&&e.code==='KeyM'&&!e.repeat)$('filmSound').click();else if(!$('tips').hidden&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();$('tipsGo').click()}else if(!$('pilotForm').hidden&&formStep===1&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();if(editing)arrive();else showStep(2)}return}if($('specs').open||$('support').open||$('menu').open)return;if(garage&&e.target.tagName==='BUTTON'&&['Enter','Space'].includes(e.code))return;if(garage){if(/SELECT|INPUT/.test(e.target.tagName))return;if(e.target===$('tag'))return;if(e.code==='Escape')Career.back();if(!Career.choosing){if(e.code==='ArrowLeft')choose(choice-1);if(e.code==='ArrowRight')choose(choice+1)}if(e.code==='Enter'){e.preventDefault();$('race').click()}return}if(e.repeat){e.preventDefault();return;}if(e.code==='Escape'&&state===1){e.preventDefault();stop();return}if(e.code==='KeyC'&&state===1)cycleCamera();if(e.code==='KeyM'&&state===1&&roam)Music.next();if(e.code==='Space')e.preventDefault();press(e.code)}
+onkeydown=e=>{if(Round.on){Round.key(e);return}if(Door.on){Door.key(e);return}if(draft){if(e.code==='Escape'){e.preventDefault();closePads(false)}return}if(!$('orientation').hidden)return;if(!$('entry').hidden){if(!$('skipFilm').hidden&&['Escape','Space','Enter'].includes(e.code)){e.preventDefault();$('skipFilm').click()}else if(!$('filmSound').hidden&&e.code==='KeyM'&&!e.repeat)$('filmSound').click();else if(!$('tips').hidden&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();$('tipsGo').click()}else if(!$('pilotForm').hidden&&formStep===1&&!e.repeat&&(e.code==='Escape'||e.code==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();if(editing)arrive();else showStep(2)}return}if($('specs').open||$('support').open||$('menu').open||$('swap').open)return;if(garage&&e.target.tagName==='BUTTON'&&['Enter','Space'].includes(e.code))return;if(garage){if(/SELECT|INPUT/.test(e.target.tagName))return;if(e.target===$('tag'))return;if(e.code==='Escape')Career.back();if(!Career.choosing){if(e.code==='ArrowLeft')choose(choice-1);if(e.code==='ArrowRight')choose(choice+1)}if(e.code==='Enter'){e.preventDefault();$('race').click()}return}if(e.repeat){e.preventDefault();return;}if(e.code==='Escape'&&state===1){e.preventDefault();stop();return}if(e.code==='KeyC'&&state===1)cycleCamera();if(e.code==='KeyR'&&state===1)Wild.give();if(e.code==='KeyM'&&state===1&&roam)Music.next();if(e.code==='Space')e.preventDefault();press(e.code)}
 onkeyup=e=>{K[e.code]=0};onblur=()=>{K={};if(state===1)stop()}
 const padNodes=[...document.querySelectorAll('#drivePad [data-k]')]
 const touchKeys=new Map(),modeTouch=matchMedia('(pointer:coarse),(any-pointer:coarse),(max-width:740px)')
@@ -6446,6 +6476,8 @@ padLayout()
 
 /*@@DRIFT@@*/
 /*@@FINALE@@*/
+/*@@WILD@@*/
+/*@@MEADOW@@*/
 /*@@SPRAY@@*/
 let fovKick=0,sway=[0,0,0,0],jolt=0,scrape=0
 // Free drive on a road that is no circuit: at its end the picture goes dark for a moment, and the drive goes on from the start, at the same speed
@@ -6467,12 +6499,13 @@ let push=brake&&!gas?4.65:-1.95
 v=Math.max(0,Math.min(9,v+dt*(push-12*gas-9*hand)))
 rpm+=(Math.max(950,550*v+brake*390)-rpm)*dt*8
 roll+=v*dt/.36
+if(Wild.check()){Wild.go(-v*cos(yaw)*dt,-v*sin(yaw)*dt,-v*Math.tan(frontAngle())*dt/2.58);Ride.step(dt,-v)}else{
 let old=s
 s=Math.max(-25,s-v*Math.cos(yaw)*dt)
-yaw=T.MathUtils.clamp(yaw-v*Math.tan(frontAngle())*dt/2.58-(angle(s)-angle(old)),-.83,.83)
+yaw=yaw-v*Math.tan(frontAngle())*dt/2.58-(angle(s)-angle(old));if(!Wild.free)yaw=clamp(yaw,-.83,.83)
 w-=v*Math.sin(yaw)*dt
-if(abs(w)>room()-.03){w=Math.sign(w)*(room()-.04);yaw=Math.sign(w)*.06;v*=.23}
-if(s<=-25)v=0;if(raceMode)separate();Jam.step(dt);Rules.step(dt)
+if(abs(w)>room()-.03&&!Wild.free){w=Math.sign(w)*(room()-.04);yaw=Math.sign(w)*.06;v*=.23}}
+if(s<=-25&&!Wild.loose)v=0;if(raceMode)separate();Jam.step(dt);Rules.step(dt)
 acc+=(-push-acc)*dt*6;corner*=1-dt*7;return}
 if(!raceMode&&!v&&!gas&&!s&&!t){steer+=(turn-steer)*dt*8*prefs.steer/100;return}
 t+=dt;roll-=v*dt/.36
@@ -6481,9 +6514,9 @@ const {ratios,shift:[upAt,downAt],red:limit,pull}=cars[choice]
 if(v*ratios[gear]>upAt&&gear+1<ratios.length){gear++;shift=(audio?.currentTime||0)+.17}
 if(v*ratios[gear]<downAt&&gear>1)gear--
 rpm+=(Math.min(limit,Math.max(920+gas*530,v*ratios[gear]))-rpm)*dt*10
-let more=swell(s),drive=gas*(brake?0:1)*(pull[0]+pull[1]*Math.min(1,v/pull[2]))*mods.power*Math.min(cars[choice].launch*(1+more),cars[choice].power*(1+more)**2/Math.max(1,v))*(.9+.1*sin(rpm*.00061))
-let slope=height(s+.5)-height(s-.5),edge=abs(w)>room()-.38
-let more2=1+.4*more,loose=Ride.air,tyre=cars[choice].grip*mods.grip*more2*Ride.grip(),soft=Ride.on()?Turf().deep(w)+Ride.drag():0,bite=Ride.on()?Math.min(1,tyre/12.5):1 // on snow the tyres hold less, in the air not at all
+const wild=Wild.check();let more=swell(s),drive=gas*(brake?0:1)*(pull[0]+pull[1]*Math.min(1,v/pull[2]))*mods.power*Math.min(cars[choice].launch*(1+more),cars[choice].power*(1+more)**2/Math.max(1,v))*(.9+.1*sin(rpm*.00061))
+let slope=wild?Wild.fall:height(s+.5)-height(s-.5),edge=abs(w)>room()-.38
+let more2=1+.4*more,loose=Ride.air,tyre=cars[choice].grip*mods.grip*more2*Ride.grip(),soft=wild?Wild.drag():Ride.on()?Turf().deep(w)+Ride.drag():0,bite=Ride.on()?Math.min(1,tyre/12.5):1 // on snow the tyres hold less, in the air not at all
 if(Ride.on()){drive=loose?0:Math.min(drive,tyre*.64);edge=false}
 const asked=hand||Drift.held(),slide=loose?null:Drift.step(dt,turn,asked||Ride.slides(turn),tyre*(Ride.on()?1.1:1),!asked)
 if(driftDir)hand=0 // in a slide the tyres do the braking
@@ -6497,25 +6530,26 @@ let r=rear*Math.tanh(-12*Math.atan2(lateral-1.36*spin,Math.max(4,v)))
 let fade=Math.min(1,v/6)
 spin+=dt*((1.22*f-1.36*r)/1.27-spin*(hand?.52:1.3)-Math.max(0,abs(lateral)-2.2)*spin*1.8)
 spin+=(v*delta/2.58-spin)*(1-fade)*dt*14
-let push=f+r;if(slide){push+=(slide.side-push)*drift;spin+=(slide.spin-spin)*Math.min(1,dt*22)*drift}
+let push=f+r-(wild&&!loose?9.81*Wild.tilt:0);if(slide){push+=(slide.side-push)*drift;spin+=(slide.spin-spin)*Math.min(1,dt*22)*drift}
 lateral+=(push-v*spin)*dt
 lateral*=1-dt*(.44+9*(1-fade))*(1-drift)
 corner+=(push-corner)*dt*6
 v=Math.max(0,v+dt*(force+lateral*spin*(1-.8*drift)-abs(f*delta)*(1-drift)))
 let old=s,forward=v*cos(yaw)-lateral*sin(yaw),side=v*sin(yaw)+lateral*cos(yaw)
+if(wild){Wild.go(forward*dt,side*dt,spin*dt);Ride.step(dt,v)}else{
 s=Math.min(finishAt(),s+Math.max(0,forward)*dt/(1-w*(angle(s+.5)-angle(s-.5))))
 yaw+=spin*dt-(angle(s)-angle(old));if(!hand&&!drift)yaw*=1-dt*Math.min(1.15,v*.06)*(1-abs(turn))
 w+=side*dt;Ride.step(dt,(s-old)/dt)
-if(abs(w)>room()){
+if(abs(w)>room()&&!Wild.free){
 // the first touch costs speed once, by how hard it was; after that the car scrapes along and can steer away
 let sign=Math.sign(w),first=t>hitUntil;w=sign*room();if(first){v=Math.max(0,v-(1.05*abs(side)+.7)*mods.wall*(Ride.on()?.55:1));if(Ride.on())Spray.burst(16+abs(side)*8);Impact.wall(sign,abs(side),true);hits++;buzz(35);steer*=.5;jolt=Math.min(1,jolt+abs(side)*.16+.12)}hitUntil=t+.9;scrape=t+.32;driftDir=0
-yaw=-sign*.038;spin=-sign*.08;lateral=0}
+yaw=-sign*.038;spin=-sign*.08;lateral=0}}
 if(t<scrape&&!Ride.on())v=Math.max(0,v-(2+.022*v*v)*mods.wall*dt) // metal on metal: at 100 km/h it brakes like a foot on the pedal, at 40 hardly
 if(raceMode)separate()
 Jam.step(dt);Rules.step(dt)
-if(loops()){goRound(dt);return}
+if(loops()){if(!Wild.loose)goRound(dt);return}
 noteProgress(myMarks,s,t);if(s>=(lapTimes.length+1)*L){lapTimes.push(t-lapStart);lapStart=t;lastSplit=t+3}
-if(s>=finishAt())stop(true)}
+if(s>=finishAt()&&!Wild.loose)stop(true)}
 let lookX=0,lookY=0,lookRest=0,frames=0 // where the driver looks: left +, up +, and how long ago the finger was lifted
 function turnBy(a,d){a=(a+d)%(2*PI);return a>PI?a-2*PI:a<=-PI?a+2*PI:a}
 function mat(color,metalness=.12,roughness=.66){return new T.MeshStandardMaterial({color,metalness,roughness,envMap:env,envMapIntensity:.45})}
@@ -6542,7 +6576,9 @@ const cars=[
 {name:'RALLY 31',kind:'RALLY CAR',traits:['TURBO PUNCH','BEST ON SNOW'],color:0xee7a10,power:172,launch:8.9,grip:11.9,pull:[1.05,-.10,36],desc:'1980s-style rally hatchback • snow rally pack',
  long:4.029,cabin:true,tall:0,sound:0,beat:2.5,red:7800,shift:[7500,4000],ratios:[0,560,372,272,214,175,146],lamp:[.62,.72,-1.90],tail:[.62,.81,1.92],marks:[.805,1.25],plates:[[2.012,.505,.36,0],[-2.018,.378,.40]],rim:.215,roof:[1.335,.55,-.32,1.02],stock:['#ee7a10','#1b1c1f','#8d949b'],snow:.88},
 {name:'DEFENDER 110',bonnet:1.62,kind:'OFF-ROADER',traits:['DIESEL PULL','GOES ANYWHERE'],color:0x4c5a45,power:112,launch:6.6,grip:9.7,pull:[1.16,-.32,24],desc:'2007 Land Rover Defender 110 • meeww',
- long:4.775,cabin:true,tall:.52,sound:1,beat:2,red:5000,shift:[4700,2300],ratios:[0,470,300,212,160,128,104],lamp:[.72,.98,-2.20],tail:[.74,.86,2.14],marks:[.836,1.46],plates:[[2.19,.625,.40,0],[-2.345,.555,.42]],rim:.262,roof:[1.80,.80,-1.1,2.1],stock:['#c9c3ae','#34373b','#8d949b'],snow:.96}]
+ long:4.775,cabin:true,tall:.52,sound:1,beat:2,red:5000,shift:[4700,2300],ratios:[0,470,300,212,160,128,104],lamp:[.72,.98,-2.20],tail:[.74,.86,2.14],marks:[.836,1.46],plates:[[2.19,.625,.40,0],[-2.345,.555,.42]],rim:.262,roof:[1.80,.80,-1.1,2.1],stock:['#c9c3ae','#34373b','#8d949b'],snow:.96},
+{name:'MAHINDRA JEEP',bonnet:1.30,kind:'VILLAGE JEEP',traits:['LOW GEAR','GOES ANYWHERE'],color:0x6a7645,power:96,launch:6.3,grip:9.4,pull:[1.20,-.36,20],desc:'Open village jeep • drawn for this game',
+ long:3.791,cabin:true,tall:.42,sound:1,beat:2,red:4500,shift:[4200,2100],ratios:[0,480,300,205,150,112],lamp:[.322,.915,-1.69],tail:[.634,.93,1.66],marks:[.68,1.16],plates:[[1.676,.524,.40,0],[-1.882,.563,.42]],rim:.222,roof:[1.70,.70,-.6,1.7],stock:['#6a7645','#2b2c2e','#8d949b'],snow:.93}]
 let choice=0,garage=true,ready=false
 let probeMap=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),probe=new T.CubeCamera(.05,2800,probeMap),lastProbe=-999,probeInside=false
 // What the paint mirrors is cleaned on its way there. One broken or absurdly bright pixel, a sliver of rock seen from its edge, was enough to turn the whole car white or black for the next 110 m.
@@ -6555,9 +6591,9 @@ let probeMap=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipma
   R.setRenderTarget(back,face,level);map.needsPMREMUpdate=true}}
 function reflectBody(){
 const inside=Roads.inTunnel(courseId,s-9)>.3&&Roads.inTunnel(courseId,s+4)>.3
-if(!car.visible||abs(lastProbe-s)<110&&inside===probeInside)return
+const at=Wild.loose?s+w:s;if(!car.visible||abs(lastProbe-at)<110&&inside===probeInside)return
 probeInside=inside
-lastProbe=s;car.visible=false;probe.position.copy(p(s,w,1.42));probe.update(R,S);car.visible=true
+lastProbe=at;car.visible=false;probe.position.copy(here(1.42));probe.update(R,S);car.visible=true
 imports[choice].traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.material.envMap=probeMap.texture;o.material.envMapIntensity=1.18}})
 }
 let studio=new T.Scene(),stageCam=new T.PerspectiveCamera(39,1,.05,100)
@@ -6597,6 +6633,7 @@ const specItems=[
  ['Mercedes-AMG G 63','W463 · 2018','4.0 L twin-turbo V8','430 kW / 585 PS','850 Nm','4.5 s','220 km/h¹','9-speed AMG Speedshift · All-wheel drive','Tall, heavy and very strong: brake early and let it settle before a bend. ¹Limited; 240 km/h with the AMG Driver’s Package.','https://www.mbusa.com/vcm/MB/DigitalAssets/AboutUs/PressReleases/PR-2019_Mercedes-AMG_G63.pdf'],
  ['Rally 31','Design car · 1980s style','2.1 L five-cylinder turbo','265 kW / 360 PS','450 Nm','about 5 s','about 200 km/h','6-speed manual · All-wheel drive','Not a real model: it was drawn for this game’s snow stage, with studded tyres, long-travel suspension and four spot lamps. It keeps more of its grip on snow and ice than any road car here.',''],
  ['Land Rover Defender 110','2.4 TDCi · 2007–2011','2.4 L four-cylinder turbo diesel','90 kW / 122 PS','360 Nm','15.8 s','132 km/h','6-speed manual · Permanent four-wheel drive','The real one is slow and stops at nothing. In Drive X it gets more power, so that it can keep up in a race; on snow its tall tyres bite where sports cars slide.','https://cars-data.com/en/land-rover/defender/2007-suv-5241/110-2-4-td-station-wagon-s--44953/specs'],
+ ['Mahindra Jeep','Village jeep · 1980s style','2.5 L four-cylinder diesel','about 43 kW / 58 PS','about 170 Nm','about 30 s','about 100 km/h','5-speed manual · Rear drive, four-wheel drive when needed','The jeep that still carries people, sacks and schoolbooks up the hill roads of Kerala: canvas top, half doors, a bench along each side. The model was drawn for this game and is not a copy of one year or version. In Drive X it gets more power than a real one, so that it can keep up; on snow and mud it is among the best.',''],
  ['Porsche 911 GT3 RS','992 · RS','4.0 L flat-six','386 kW / 525 PS','465 Nm','3.2 s','296 km/h','7-speed PDK · Rear drive','A movable upper rear wing reduces drag on straights. In Drive X the RS presets change the look of the GT3 only.','https://www.porsche.com/international/models/911/911-gt3-rs/911-gt3-rs/']]
 function detailsFor(i){
  let [name,variant,engine,power,torque,sprint,speed,drive,note,url]=specItems[i]
@@ -6658,7 +6695,7 @@ function addFinish(root,i){
   let tuned=m.clone()
   if(type==='body'){
     if(!tuned.isMeshPhysicalMaterial){let finish=new T.MeshPhysicalMaterial();T.MeshStandardMaterial.prototype.copy.call(finish,tuned);tuned=finish}
-    Cars.lacquer(tuned);decorate(tuned)
+    Cars.lacquer(tuned);decorate(tuned);if(i===7)Cars.indoors(tuned,7) // the jeep's body is its cabin wall as well
   }
   if(type==='rims')wheelFinish(tuned)
   kits[i].push({m:tuned,type,original:m})
@@ -6680,6 +6717,9 @@ function decorate(m){
   float op=0.;
   if(dx>.64 && lettering>.5 && min(printUV.x,printUV.y)>0. && max(printUV.x,printUV.y)<1.)op=texture2D(graphic,printUV).a;
   if(bands>.5&&localBody.y>.55&&dx<.155&&(bands<1.5||dx>.025))op=1.;
+  #ifdef INDOORS
+  if(localBody.z>-.60&&localBody.z<1.596&&localBody.y<1.2&&dx<.735)op=0.; // no stripes in the cabin of an open car
+  #endif
   if(carbonRoof>.5 && localBody.y>roof.x && dx<roof.y && localBody.z>roof.z && localBody.z<roof.w){
    float weave=sin(390.*(localBody.x+localBody.z))*sin(390.*(localBody.x-localBody.z));
    diffuseColor.rgb=vec3(.020,.022,.028)+.009*weave;
@@ -6877,7 +6917,7 @@ if(ready&&!imports[choice]){const mine=choice;fetchCar(mine).catch(e=>{console.w
 $('className').textContent=carData.kind+' · '+(choice+1)+' / '+cars.length
 $('model').textContent=carData.name;$('spec').innerHTML='<span class=mood>'+carData.traits.join(' · ')+'</span><span class=from>'+carData.desc+'</span>'
 record=0;try{record=+localStorage[recordKey()]||0}catch{}
-if(Career.where==='garage')Deck.cars()
+if(Career.where==='garage')Deck.cars();Fits.draw()
 }
 // Prime the shared materials in short batches while the driver is in the garage.
 function prepareTrack(){
@@ -6924,7 +6964,7 @@ function finishLoad(){
  }
 }
 
-function showroom(){Finale.clear();Sprint.hide();Jam.begin(0);Dusk.begin(false);Night.set(false);Scenery.night(false);roam=false;dipped=0;Music.hush();document.body.classList.remove('paused','starting');waitingRoute=0;leaving++;Sharp.drive(false);$('curtain').hidden=true;lastProbe=-999;imports.forEach(obj=>obj.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.material.envMap=studioMap;o.material.envMapIntensity=1.05}}));routePage(false);ready&& (lastGarage=-99);document.body.classList.remove("driver");
+function showroom(){Meadow.rest();Finale.clear();Sprint.hide();Jam.begin(0);Dusk.begin(false);Night.set(false);Scenery.night(false);roam=false;dipped=0;Music.hush();document.body.classList.remove('paused','starting');waitingRoute=0;leaving++;Sharp.drive(false);$('curtain').hidden=true;lastProbe=-999;imports.forEach(obj=>obj.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.material.envMap=studioMap;o.material.envMapIntensity=1.05}}));routePage(false);ready&& (lastGarage=-99);document.body.classList.remove("driver");
 $('menu').close();state=0;garage=true;K={};reverse=false;holdBrake=0;s=v=w=yaw=steer=slip=t=lateral=spin=acc=corner=0;gear=1;rpm=1000;view=4;orbit=-2.36;elev=.17;camAngle=angle(0);lookX=lookY=0;document.body.classList.add('selecting');choose(choice)}
 $('prev').onclick=()=>choose(choice-1);$('next').onclick=()=>choose(choice+1);$('change').onclick=showroom;$('dashBack').onclick=()=>{const n=Career.live<0?'home':'levels';showroom();Career.page(n)}
 // The game on the home screen: the whole screen on every phone (Safari on the iPhone keeps its bars on a web page), and one tap to play. Every browser has its own way there.
@@ -6943,7 +6983,7 @@ const Home=(()=>{
  $('homeAdd').onclick=()=>{const q=host.homeAsk;if(!q)return;host.homeAsk=null;q.prompt();q.userChoice.then(c=>{if(c.outcome==='accepted')host.homeDone=true;draw()},draw)}
  draw();return {can,draw}})()
 $('race').onclick=()=>{
- if(!ready||waitingRoute===3||Tilt.before(()=>$('race').onclick()))return
+ if(!ready||waitingRoute===3||garage&&Fits.ask(()=>$('race').onclick())||Tilt.before(()=>$('race').onclick()))return
  if(garage&&!Door.on&&Door.can()&&Save.get('getin',1)&&!seatWarm){seatWarm=true;Career.arm();fetchAhead();Door.open(true);return}seatWarm=false // Settings: get in first. A car that is still on its way waits behind the curtain instead
  Career.arm();routeLoad();const id=+$('course').value,turn=++leaving
  if(!audio&&window.AudioContext)initSound();audio?.resume();Music.wake() // phones allow sound only from a tap
@@ -7120,7 +7160,7 @@ function writeText(id,str){let node=$(id);if(node.textContent!==str)node.textCon
 let calledAt=-1000,lastGuide=-1000,guideReverse=false
 const mapCtx=$('mini').getContext('2d')
 // The next bend within 140 m: how far, which way, whether it is tight and whether you are too fast for it
-function bendAhead(){
+function bendAhead(){if(Wild.loose)return null
  let dist=0,k=0,max=0,near=false;const stop=Math.min(139,finishAt()-s)
  for(let m=0;m<stop;m+=3){
   let cur=(angle(s+m+6)-angle(s+m-6))/12
@@ -7139,7 +7179,7 @@ function routeGuide(){
  lastGuide=now;calledAt=s;guideReverse=reverse
  let c=mapCtx
  c.clearRect(0,0,320,320);c.save();c.translate(160,201)
- let a=angle(s),cs=cos(a),sn=sin(a),me=p(s,w),scale=1.38/(1+v*.008)
+ let a=angle(s)+Wild.turn,cs=cos(a),sn=sin(a),me=p(s,w),scale=Math.min(1.38/(1+v*.008),118/Math.max(60,abs(w)))
  function coords(d,offset=0){
   let q=p(d,offset).sub(me)
   return [scale*(q.x*cs+q.z*sn),scale*(q.z*cs-q.x*sn)]
@@ -7147,6 +7187,7 @@ function routeGuide(){
  c.lineWidth=1;c.strokeStyle='#44597066'
  for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(-160,40*i);c.lineTo(160,40*i);c.moveTo(40*i,-218);c.lineTo(40*i,190);c.stroke()}
  c.lineCap=c.lineJoin='round'
+ if(Wild.loose){const [x,y]=coords(s);c.beginPath();c.setLineDash([3,14]);c.moveTo(0,0);c.lineTo(x,y);c.strokeStyle='#daff39';c.lineWidth=6;c.stroke();c.setLineDash([])}
  let end=Math.min(s+245,loops()&&!endless()?L+60:finishAt()),beg=Math.max(-56,s-108)
  if(circuit)beg=s-115
  c.beginPath()
@@ -7159,15 +7200,15 @@ function routeGuide(){
  }
  if(Signal.on&&Signal.line>beg&&Signal.line<end){const [x,y]=coords(Signal.line);c.beginPath();c.arc(x,y,9,0,2*PI);c.fillStyle={red:'#ff3f2c',amber:'#ffb52e',green:'#2fd58a'}[Signal.state];c.fill();c.lineWidth=3;c.strokeStyle='#121e2a';c.stroke()}
  if(end===finishAt()){c.fillStyle='white';let [x,y]=coords(end);c.fillRect(x-14,y-6,28,12);c.fillStyle='black';c.fillRect(x-14,y-6,7,6);c.fillRect(x,y-6,7,6);c.fillRect(x-7,y,7,6);c.fillRect(x+7,y,7,6)}
- c.rotate(yaw);c.beginPath();c.moveTo(0,-21);c.lineTo(-16,16);c.lineTo(0,10);c.lineTo(16,16);c.closePath();c.fillStyle='#17d9ff';c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.stroke();c.restore()
+ c.rotate(yaw-Wild.turn);c.beginPath();c.moveTo(0,-21);c.lineTo(-16,16);c.lineTo(0,10);c.lineTo(16,16);c.closePath();c.fillStyle='#17d9ff';c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.stroke();c.restore()
  const next=bendAhead();let brake=!!next?.fast
  // Directions only: the next bend and how far it is. It turns red when the speed is too high for it.
  let arrow=next?.dir>0?'↱':'↰',text=next?((next.tight?'TIGHT ':'')+(next.dir>0?'RIGHT':'LEFT')+(next.dist>9?'  '+Math.round(next.dist/5)*5+' m':'')):''
  if(loops()&&!endless()&&L-s<160){arrow='↻';text='BACK TO THE START  '+Math.ceil(Math.max(0,L-s)/5)*5+' m'}
  if(finishAt()-s<120){arrow='⚑';text='FINISH  '+Math.ceil(Math.max(0,finishAt()-s)/5)*5+' m'}
  const light=Signal.note();if(light){arrow=light.mark;text=light.text;brake=light.kind==='alert'}
- if(reverse||countdown>0||Rally.on)text=''
- $('callout').hidden=!text;writeText('turnArrow',arrow);writeText('turnText',text);$('callout').classList.toggle('alert',brake);$('callout').dataset.light=light?light.kind:''
+ if(reverse||countdown>0||Wild.loose&&!Rally.on)text='';else if(Rally.on){[arrow,text]=Rally.line();brake=false}
+ $('callout').hidden=!text;writeText('turnArrow',arrow);writeText('turnText',text);$('callout').classList.toggle('alert',brake);$('callout').classList.toggle('stage',Rally.on);$('callout').dataset.light=light?light.kind:''
  let f=clamp(rpm/(cars[choice].red-(choice===1?100:0)),0,1)
  $('revs').style.width=(f*100).toFixed(1)+'%';$('revs').style.background=f>.87?'#ff482d':'var(--y)'
 }
@@ -7230,12 +7271,12 @@ if(!dirty&&ready&&garage&&!drag&&lastGarage===orbit+elev+choice*100&&lastPlate==
 while(d>0&&state===1&&!waitingRoute){let dt=Math.min(d,.008);tick(dt);d-=dt}
 if(Finale.on)Finale.drive(frame)
 let a=angle(s),pitch=Ride.frame(frame,view),g=gear
-car.position.copy(p(s,w,.025+Ride.lift()+Ride.heave));for(let q=Math.min(frame,.05);q>0;q-=.01){const h=Math.min(q,.01);sway[2]+=(150*(acc*.0036-sway[0])-13*sway[2])*h;sway[3]+=(150*(-corner*.0047-sway[1])-13*sway[3])*h;sway[0]+=sway[2]*h;sway[1]+=sway[3]*h}
+car.position.copy(here(.025+Ride.lift()+Ride.heave));for(let q=Math.min(frame,.05);q>0;q-=.01){const h=Math.min(q,.01);sway[2]+=(150*(acc*.0036-sway[0])-13*sway[2])*h;sway[3]+=(150*(-corner*.0047-sway[1])-13*sway[3])*h;sway[0]+=sway[2]*h;sway[1]+=sway[3]*h}
 car.rotation.set((Ride.on()?Ride.pitch:pitch)+sway[0],-a-yaw,sway[1]+(Ride.on()?Ride.roll:0),'YXZ');car.visible=view!==3
 let coast=T.MathUtils.smoothstep(s,1970,2310),town=T.MathUtils.smoothstep(s,890,1120)-coast
 if(courseId){town=courseId===2?1:0;coast=0}Dusk.frame(frame);Cave.frame(frame);{let q=C.getWorldDirection(new V());Scenery.haze(Math.atan2(q.x,-q.z),S.fog.color)}Scenery.uni.time.value=now/1000;sun.color.setHex(0xfff3dc).lerp(new T.Color(0xffa360),town*.74+coast*.24)
 $('region').textContent=courseLabel().toUpperCase()
-sun.intensity=courseId===2||courseId===5?4.2:3.73;if(courseId===5)sun.color.setRGB(1,.757,.523);if(courseId===6)sun.color.setRGB(1,.90,.72);sun.target.position.copy(p(s+12));sun.position.copy(sun.target.position).add(new V(32,courseId===2?14:courseId===5?11.5:courseId===6?20:31,-32));if(Night.on&&!Dusk.on&&!garage){sun.color.copy(Night.MOON);heaven.color.copy(Night.SKY);heaven.groundColor.copy(Night.SOIL);[sun.intensity,heaven.intensity]=Night.moonlight()}else if(courseId===5&&!garage){heaven.color.setRGB(.53,.68,.98);heaven.groundColor.setRGB(.39,.45,.59);heaven.intensity=1.6}else{heaven.color.setHex(0xd2e5ff);heaven.groundColor.setHex(0x8c8280);heaven.intensity=1.62}if(!garage)Dusk.light(sun,heaven)
+sun.intensity=courseId===2||courseId===5?4.2:3.73;if(courseId===5)sun.color.setRGB(1,.757,.523);if(courseId===6)sun.color.setRGB(1,.90,.72);sun.target.position.copy(Wild.loose?here().add(new V(12*sin(a+yaw),0,-12*cos(a+yaw))):p(s+12));sun.position.copy(sun.target.position).add(new V(32,courseId===2?14:courseId===5?11.5:courseId===6?20:31,-32));if(Night.on&&!Dusk.on&&!garage){sun.color.copy(Night.MOON);heaven.color.copy(Night.SKY);heaven.groundColor.copy(Night.SOIL);[sun.intensity,heaven.intensity]=Night.moonlight()}else if(courseId===5&&!garage){heaven.color.setRGB(.53,.68,.98);heaven.groundColor.setRGB(.39,.45,.59);heaven.intensity=1.6}else{heaven.color.setHex(0xd2e5ff);heaven.groundColor.setHex(0x8c8280);heaven.intensity=1.62}if(!garage)Dusk.light(sun,heaven)
 const [gasNow,brakeNow]=pedals(),braking=!!K.Space&&!driftDir||(reverse?!!gasNow:brakeNow>.12)
 for(let [r,o] of tailSets){
 o.visible=!garage&&(reverse||braking||Night.on);let beam=o.userData.beam
@@ -7248,9 +7289,9 @@ for(const q of axles)if(q.index===choice){q.pivot.rotation.y=q.front<0?-frontAng
 camAngle+=(a+yaw+(.52+.24*drift)*Math.atan2(lateral,Math.max(v,4))-camAngle)*(1-Math.exp(-7*frame))
 let dir=view?a+yaw:camAngle
 const far=Zoom.far(frame),back=(6.25+cars[choice].tall*1.3)*far+v*.022
-const {tall}=cars[choice];C.position.copy(p(s,w,[1.29+.84*far+tall*.8-pitch*6.25*far,1.26,1.14+tall*.72+pitch*1.12,.49+tall*.3+pitch*2.32][view]))
+const {tall}=cars[choice];C.position.copy(here([1.29+.84*far+tall*.8-pitch*6.25*far,1.26,1.14+tall*.72+pitch*1.12,.49+tall*.3+pitch*2.32][view]))
 C.position.add(new V(-sin(dir),0,cos(dir)).multiplyScalar([back,-.48,-(cars[choice].bonnet||1.12),-2.32][view]));C.position.y+=Ride.eye(view)
-if(view===0&&far>1){ // from farther away the camera swings out wider in a slide or a bend: it stays between the rails, and turns to keep the car where it was
+if(view===0&&far>1&&!Wild.loose){ // from farther away the camera swings out wider in a slide or a bend: it stays between the rails, and turns to keep the car where it was
  const q=p(s-back,0),b=angle(s-back),off=(C.position.x-q.x)*cos(b)+(C.position.z-q.z)*sin(b),push=clamp(off,-room()-.57,room()+.57)-off,x=C.position.x+back*sin(dir),z=C.position.z-back*cos(dir)
  if(push){C.position.x+=cos(b)*push;C.position.z+=sin(b)*push;dir=Math.atan2(x-C.position.x,C.position.z-z)}}
 C.lookAt(C.position.clone().add(new V(sin(dir),pitch+[-.135+acc*.0009,-.062,-.112,-.025][view],-cos(dir))))
@@ -7263,17 +7304,17 @@ Cars.glow(ownTails[choice]||[],!garage&&braking&&!reverse)
 if(!garage&&!drag&&v>1.5&&(lookRest+=frame)>1.1){lookX*=Math.exp(-frame*5);lookY*=Math.exp(-frame*5)}
 if(view===1){Cars.head(C,lookX,lookY,frame);C.fov=Math.min(98,Cars.spec.fov+v*.09+Math.max(0,1.22-C.aspect)*19)}
 if(reverse&&view!==4&&view!==1){
-if(view===0){C.position.copy(p(s,w,1.27+1.02*far+tall*.8+pitch*6.83*far)).add(new V(sin(dir),0,-cos(dir)).multiplyScalar(6.83*far));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.149,cos(dir))))}
-else {C.position.copy(p(s,w,1.32+tall));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.05,cos(dir))))}}
+if(view===0){C.position.copy(here(1.27+1.02*far+tall*.8+pitch*6.83*far)).add(new V(sin(dir),0,-cos(dir)).multiplyScalar(6.83*far));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.149,cos(dir))))}
+else {C.position.copy(here(1.32+tall));C.lookAt(C.position.clone().add(new V(-sin(dir),-pitch-.05,cos(dir))))}}
 if(garage){C.fov=62;C.position.lerp(car.position,-Math.max(0,1.25/C.aspect-1)*.85);C.lookAt(car.position.clone().add(new V(0,.61,0)))}
-if(!garage){fovKick+=((nitroOn?8:kick>0?5:0)-fovKick)*Math.min(1,frame*7);C.fov+=fovKick;Goal.frame(frame);Drift.frame(frame);Spray.frame(frame);Impact.frame(frame);Verdure.frame(frame);if(courseId===6)Trail.frame(frame);Thumb.frame(frame)
+if(!garage){fovKick+=((nitroOn?8:kick>0?5:0)-fovKick)*Math.min(1,frame*7);C.fov+=fovKick;Goal.frame(frame);Wild.show(frame);Drift.frame(frame);Spray.frame(frame);Impact.frame(frame);Verdure.frame(frame);if(Wild.open)Meadow.frame(frame);if(courseId===6)Trail.frame(frame);Thumb.frame(frame)
  // the camera shivers a little at high speed and jumps when the car hits something
  jolt*=Math.exp(-frame*6);const shiver=calm.matches||state!==1?0:jolt*.05+clamp((v-42)/40,0,1)*.0045*(view===1?.5:1);if(shiver>.0002){C.position.y+=shiver*sin(now*.061);C.position.x+=shiver*sin(now*.047+1.3);C.rotateZ(shiver*.35*sin(now*.039))}}
-Swing.frame(C,a+yaw,far,frame)
+Swing.frame(C,a+yaw,far,frame);Wild.clearOf(C.position,frame,view===0||view===4||Swing.on)
 if(Finale.on||Finale.shown)Finale.film(C)
 C.updateProjectionMatrix();sky.position.copy(C.position);Night.frame(frame,braking)
 writeSpeed(Math.round(v*3.6));writeText('gear',reverse?'R':String(g));writeText('pace',swell(s)<.01?'':'PACE +'+Math.round(swell(s)*100)+'%')
-$('time').textContent=fmt(t);writeText('best',record?'BEST  '+fmt(record):'');$('dip').style.opacity=dipped
+$('time').textContent=fmt(t);writeText('best',record?'BEST  '+fmt(record):'');$('dip').style.opacity=Math.max(dipped,Wild.dark)
 if((state===1||Finale.loud)&&audio)sound();
 try{render()}catch(e){if(!lost())throw e;requestAnimationFrame(draw);return}finishLoad();if(!ready){ready=true;$('load').remove();fetchRoad();completeBoot()}requestAnimationFrame(draw)}
 openEarly();install().catch(e=>{console.error(e);bootDone=true;dropLogo();$('boot').hidden=false;$("prepText").textContent=e.message})

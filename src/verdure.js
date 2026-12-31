@@ -175,5 +175,7 @@ const far=(()=>{const c=document.createElement('canvas');c.width=1024;c.height=5
   const cx=896;x.strokeStyle='#6d6152';x.lineWidth=9;x.beginPath();x.moveTo(cx+16,512);x.quadraticCurveTo(cx-14,300,cx,120);x.stroke();for(let i=0;i<26;i++){const a=i*2.399,l=86+26*r(),up=.9-1.7*i/26,sx=cos(a);let px=cx,py=118;for(let k=1;k<=12;k++){const t=k/12,nx=cx+sx*l*t,ny=118-up*l*t+88*t*t;x.strokeStyle=`rgb(${60+50*r()|0},${88+50*r()|0},${28+20*r()|0})`;x.lineWidth=2.2;for(const f of [-1,1]){x.beginPath();x.moveTo(nx,ny);x.lineTo(nx+sx*9,ny+9+f*9*(1-t*.6));x.stroke()}x.lineWidth=1.6;x.beginPath();x.moveTo(px,py);x.lineTo(nx,ny);x.stroke();px=nx;py=ny}}
   const im=x.getImageData(0,0,1024,512),d=im.data;for(let k=0;k<d.length;k+=4)if(d[k+3]<8){d[k]=44;d[k+1]=62;d[k+2]=32;d[k+3]=1}
   t.image=im;t.needsUpdate=true})}return t}}})()
-return {far,bed,grove,verge,frame,clear,living,stir,feel,MOVE,TREES,atlas,paint,maker}
+// the parts of a whole forest tree, and the shapes and the material of a small plant, for the place around the car
+const timber=k=>{paint();const [wood,leaf]=(shape['tree'+k]??=[tree(k,FEW),tree(k,true)])[0];return [[wood,woody()],[leaf,leafy(1),depth(1)]]},pieces=k=>{paint();return kindOf(k)}
+return {far,timber,pieces,bed,grove,verge,frame,clear,living,stir,feel,MOVE,TREES,atlas,paint,maker}
 })()

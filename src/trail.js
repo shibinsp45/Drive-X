@@ -66,7 +66,7 @@ const rocky=()=>dress(new T.MeshStandardMaterial({color:0xffffff,roughness:.9}),
  frag:'vec3 w=pow(abs(nW),vec3(4.));w/=w.x+w.y+w.z;vec3 k=texture2D(tRock,vAt.zy/2.1).rgb*w.x+texture2D(tRock,vAt.xz/2.1).rgb*w.y+texture2D(tRock,vAt.xy/2.1).rgb*w.z;vec3 base=diffuseColor.rgb;col=(k*vec3(1.55,1.42,1.28)+.012)*base*(.50+.50*smoothstep(-.4,.6,vMine.y));float m=smoothstep(.45,.75,nW.y+.55*(fb(vAt.xz*2.3)-.5)+.3*(k.g-.2))*smoothstep(.62,.95,base.g);nW=normalize(nW+vec3(k.r-.2,(k.g-.2)*.4,k.b-.2)*1.5);col=mix(col,mix(vec3(.050,.095,.018),vec3(.13,.19,.045),fb(vAt.xz*6.)),m*.9);rough=mix(.62,.95,m);occ=.42+.58*smoothstep(-.6,.2,vMine.y);'})
 function rocks(){
  const g=Frost.kit.boulder(FEW?2:3),low=Frost.kit.boulder(1),near=[],small=[],M=new T.Matrix4,Q=new T.Quaternion,field=Scenery.ground(),r=Frost.kit.rnd(613)
- const add=(list,d,s,z,flat=.75,sink=.12,tone=1)=>{d=place(s,d);const y=spot.y+ground(d,s),h=abs(d)>16?y+(field.at(spot.x,spot.z)-y)*step(16,36,abs(d)):y;list.push([M.compose(new V(spot.x,h-z*sink,spot.z),Q.setFromEuler(new T.Euler(r()*.5-.25,r()*6.28,r()*.5-.25)),new V(z*(1+.4*r()),z*(flat+.3*r()),z)).clone(),tone*(.8+.4*r())])}
+ const add=(list,d,s,z,flat=.75,sink=.12,tone=1)=>{d=place(s,d);const y=spot.y+ground(d,s),h=abs(d)>16?y+(field.at(spot.x,spot.z)-y)*step(16,36,abs(d)):y;list.push([M.compose(new V(spot.x,h-z*sink,spot.z),Q.setFromEuler(new T.Euler(r()*.5-.25,r()*6.28,r()*.5-.25)),new V(z*(1+.4*r()),z*(flat+.3*r()),z)).clone(),tone*(.8+.4*r())]);if(z>.55)Wild.solid(spot.x,spot.z,z*.98,'stone')}
  for(const l of rubble.values())for(const q of l){const d=place(q.s,q.d);small.push([M.compose(new V(spot.x,spot.y+ground(d,q.s)-q.r*.12,spot.z),Q.setFromEuler(new T.Euler(0,q.turn,0)),new V(q.r*1.15,q.h*1.25,q.r)).clone(),.62+.35*q.tone])}
  for(let s=40;s<L+60;s+=zone(s,STONES)>.2?2.2+r()*4:9+r()*22){const z=.45+1.6*r()**2*(1+zone(s,STONES)*.8);if(zone(s,TEA)>.4&&r()<.7)continue;add(near,(r()<.5?-1:1)*(HW+1.0+z*1.25+r()**2*18),s,z,.7,.10,1.05)}
  for(const c of FORDS)for(let i=0;i<(FEW?26:60);i++){const d=(r()<.5?-1:1)*(HW+.4+r()**1.4*34),z=.22+.95*r()**2,s=stream(d,c)+(r()*2-1)*wide(d)*1.15;add(near,d,s,z,.6,-.02,.85)}
@@ -116,7 +116,7 @@ function*plants(){
  // tea: row above row along the slope, with a gap to walk through now and then
  for(let row=0;row<(FEW?13:24);row++)for(const side of [-1,1])for(let s=TEA[0]-6;s<TEA[1]+6;s+=3){const a=HW+3.1+row*1.62;if((Math.floor((s+row*2)/3)%17)===0||wetAt(s,side*a))continue;const d=side*(a+.16*sin(s/6+row)),[x,y,z]=put(d,s);tint.setRGB(.85+.3*r(),.9+.2*r(),.8+.3*r());bed.plant('tea',s,x,y-.12,z,1,{turn:-angle(s),tall:.9+.2*r(),tint:tint.clone()})}
  yield*bed.grow()
- const plant=(d,s,kind,h)=>{const [x,y,z]=put(d,s);wood.plant(kind,s,x,y,z,h)}
+ const plant=(d,s,kind,h)=>{const [x,y,z]=put(d,s);wood.plant(kind,s,x,y,z,h);Wild.solid(x,z,h?.12+.018*h:.42)}
  for(let s=-40;s<L+90;s+=FEW?2.5:1.25){const tea=zone(s,TEA,30),side=r()<.5?-1:1,a=HW+2.8+r()**1.3*38,d=side*a,grove=PALMS.some(q=>zone(s,q,20)>.4);if(wetAt(s,d))continue
   if(tea>.3){if(r()<.055&&a>9)plant(d,s,2,9+4*r());continue}if(grove){if(a<34&&r()<.55)plant(d,s,3);continue}
   if(noise(s/27+side*5,a/24)<.30)continue;plant(d,s,r()<.10?3:r()<.45?1:r()<.6?0:2,a<HW+4.2?8+4*r():0)}
@@ -124,9 +124,9 @@ function*plants(){
 function things(night){
  const {list,at,put}=Frost.kit.marks(night,{half:HW,shape:ground,skip:m=>inFord(m,HW)>.1||inFord(m,-HW)>.1,pole:0xd8d2c2,name:'DRIVE X RALLY'})
  // depth gauges at the water, a fence of split wood along the tea, two houses with tiled roofs
- for(const c of FORDS)for(const r of [-1,1]){const u=r*(HW+.9),m=stream(u,c)-9,B=at(m,u,ground(u,m));for(let i=0;i<6;i++)put(B,i%2?0xf4f6f8:0xd62f22,0,.12+i*.24,0,.10,.24,.10)}
- for(let m=TEA[0]+4;m<TEA[1]-4;m+=2.6)for(const r of [-1,1]){const u=r*(HW+1.75),B=at(m,u,ground(u,m));put(B,0x6d5640,0,.45,0,.09,1.15,.09);for(const h of [.42,.82])put(B,0x7c654c,0,h,-1.3,.05,.075,2.66,0,(ground(u,m+2.6)+height(m+2.6)-ground(u,m)-height(m))/2.6)}
- for(const [m,u,turn] of [[46,-17,.2],[96,16,-.15],[2496,-16,.1],[3030,15,-.1],[3252,-16,.12],[3330,17,.05]]){const B=at(m,u,ground(u,m)-.2,turn),wall=[0xe9dcc0,0x9fc3c9,0xe6c7a0,0xdfe5d8][Math.floor(m)%4]
+ for(const c of FORDS)for(const r of [-1,1]){const u=r*(HW+.9),m=stream(u,c)-9,B=at(m,u,ground(u,m)),n=list.length,{x,y,z}=spot;for(let i=0;i<6;i++)put(B,i%2?0xf4f6f8:0xd62f22,0,.12+i*.24,0,.10,.24,.10);Wild.frail(x,y+ground(u,m),z,.05,list,n)}
+ for(let m=TEA[0]+4;m<TEA[1]-4;m+=2.6)for(const r of [-1,1]){const u=r*(HW+1.75),B=at(m,u,ground(u,m)),n=list.length,{x,y,z}=spot;put(B,0x6d5640,0,.45,0,.09,1.15,.09);for(const h of [.42,.82])put(B,0x7c654c,0,h,-1.3,.05,.075,2.66,0,(ground(u,m+2.6)+height(m+2.6)-ground(u,m)-height(m))/2.6);Wild.frail(x,y+ground(u,m),z,.42,list,n)}
+ for(const [m,u,turn] of [[46,-17,.2],[96,16,-.15],[2496,-16,.1],[3030,15,-.1],[3252,-16,.12],[3330,17,.05]]){const B=at(m,u,ground(u,m)-.2,turn);Wild.house(spot.x,spot.z,4.5,3.6,-angle(m)+turn);const wall=[0xe9dcc0,0x9fc3c9,0xe6c7a0,0xdfe5d8][Math.floor(m)%4]
   put(B,0x8a8177,0,.12,0,9.0,.7,7.2);put(B,wall,0,1.95,0,7.4,3.1,5.6);put(B,0x7a3a26,0,.72,0,7.44,.62,5.64)
   for(const r of [-1,1]){put(B,0x9c4427,r*2.35,4.18,0,5.2,.12,8.0,-r*.46);for(let i=0;i<9;i++)put(B,i%2?0xa94d2d:0x8c3b22,r*(.35+i*.52),5.02-i*.258,0,.30,.10,8.04,-r*.46)}put(B,0x7f331d,0,5.18,0,.36,.16,8.06)
   for(const z of [-3.4,-1.1,1.1,3.4])put(B,0xf1ece0,3.95,1.75,z,.22,3.0,.22);put(B,0x5b3a26,3.73,1.5,0,.08,2.2,1.05)
@@ -135,7 +135,8 @@ function things(night){
  Frost.kit.raise(list,dress(new T.MeshStandardMaterial({roughness:.8}),{dry:true,key:'trailthings',frag:'col*=.80+.38*fb(vAt.xz*3.+vAt.y*2.);col=mix(col,col*vec3(.62,.50,.40),smoothstep(.55,.0,fract(vAt.y*.0)+.5*fb(vAt.xz*1.3))*.25);'}))}
 function*build(strip,night){
  yield*Frost.kit.snowfield(ground,earth,(d,s)=>[inFord(s,d),mud(s)],(u,s)=>abs(u)<1.6?sway(s,Math.sign(u))*(abs(u)<.9?abs(u):1):0);yield;streams();rocks();yield;yield*plants();yield;things(night)}
-return {HW,CREST,FORDS,STONES,MUD,TEA,noise,ground,surf,deep,land,open,build,water,mud,zone,kindAt,frame,ripple,onLake:()=>0}
+const strip=Frost.kit.reader(ground)
+return {strip,skin:earth,HW,CREST,FORDS,STONES,MUD,TEA,noise,ground,surf,deep,land,open,build,water,mud,zone,kindAt,frame,ripple,onLake:()=>0}
 })()
-// the ground of the rally stage that is being driven
-const Turf=()=>courseId===6?Trail:Frost
+// the ground beside the road that is being driven
+const Turf=()=>courseId===6?Trail:courseId===5?Frost:Country

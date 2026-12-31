@@ -1,11 +1,11 @@
 // ---- night: moonlight instead of the sun, street lamps, headlights, a wet road and rain. By day nothing here has any effect. ----
 const Night=(()=>{
 const FEW=innerWidth<1000&&matchMedia('(pointer:coarse)').matches,NEAR=FEW?6:9 // street lamps whose light is worked out one by one; the road itself knows all of them
-// One list for every shader. 0: how dark, how wet, sides with lamps, how red the evening is · 1: headlights at x y z, how strong · 2: their direction, one lamp's strength · 3: metres between lamps, the first one, how far from the middle, how high · then the nearest lamps
-const data=Array.from({length:4+NEAR},()=>new T.Vector4)
+// One list for every shader. 0: how dark, how wet, sides with lamps, how red the evening is · 1: headlights at x y z, how strong · 2: their direction, one lamp's strength · 3: metres between lamps, the first one, how far from the middle, how high · then the nearest lamps · last: where the car stands, and how far leaves in front of it give way
+const data=Array.from({length:5+NEAR},()=>new T.Vector4)
 for(const k of ['physical','lambert','basic'])T.ShaderLib[k].uniforms.night={value:data}
 const GLSL=`
-uniform vec4 night[${4+NEAR}];
+uniform vec4 night[${5+NEAR}];
 vec3 soft(vec3 l){return l/(1.+.10*max(l.r,l.b));}
 #define LAMPLIGHT vec3(1.,.70,.40)
 vec3 headlights(vec3 at,vec3 n){
@@ -26,9 +26,9 @@ vec3 roadLamps(vec3 r){
  return LAMPLIGHT*I*night[2].w*(1.-r.z);}
 `
 const CH=T.ShaderChunk
-CH.clipping_planes_pars_fragment+='\n#if defined(STANDARD)||defined(FOLIAGE)\n'+GLSL+'#endif\n#ifdef FOLIAGE\nvarying vec3 vLeaf;\n#endif\n'
-CH.clipping_planes_pars_vertex+='\n#ifdef FOLIAGE\nvarying vec3 vLeaf;\n#endif\n'
-CH.project_vertex+='\n#ifdef FOLIAGE\nvLeaf=cameraPosition+(vec4(mvPosition.xyz,0.)*viewMatrix).xyz;\n#endif\n'
+CH.clipping_planes_pars_fragment+='\n#if defined(STANDARD)||defined(FOLIAGE)||defined(LEAF)\n'+GLSL+'#endif\n#if defined(FOLIAGE)||defined(LEAF)\nvarying vec3 vLeaf;\n#endif\n'
+CH.clipping_planes_pars_vertex+='\n#if defined(FOLIAGE)||defined(LEAF)\nvarying vec3 vLeaf;\n#endif\n'
+CH.project_vertex+='\n#if defined(FOLIAGE)||defined(LEAF)\nvLeaf=cameraPosition+(vec4(mvPosition.xyz,0.)*viewMatrix).xyz;\n#endif\n'
 CH.opaque_fragment=CH.opaque_fragment.replace('outgoingLight*=cave;','outgoingLight*=cave;\n#ifndef ROADBED\n'+`if(night[0].x>.001){
  vec3 nAt=cameraPosition-(vec4(vViewPosition,0.)*viewMatrix).xyz,nUp=inverseTransformDirection(normal,viewMatrix),nEye=normalize(cameraPosition-nAt);float nShine;
  vec3 nLit=lamps(nAt,nUp,reflect(-nEye,nUp),nShine)+headlights(nAt,nUp);
@@ -53,6 +53,20 @@ CH.opaque_fragment=CH.opaque_fragment.replace('outgoingLight*=cave;','outgoingLi
 }
 #endif`)
 CH.opaque_fragment='#ifdef FOLIAGE\noutgoingLight*=mix(vec3(1.),vec3(.86,.55,.42),night[0].w);if(night[0].x>.001){float s;outgoingLight=mix(outgoingLight,diffuseColor.rgb*vec3(.052,.070,.112),night[0].x)+diffuseColor.rgb*(lamps(vLeaf,vec3(0.,1.,0.),vec3(0.,1.,0.),s)*.55+headlights(vLeaf,vec3(0.,1.,0.))*.7);}\n#endif\n'+CH.opaque_fragment
+// Off the road a tree can come between the camera and the car. Its leaves give way along that line, grain by grain, and stay above the grass.
+CH.alphatest_fragment+=`
+#if defined(USE_ALPHATEST)&&(defined(STANDARD)||defined(FOLIAGE)||defined(LEAF))
+if(night[${4+NEAR}].w>.01){
+ #if defined(FOLIAGE)||defined(LEAF)
+ vec3 gAt=vLeaf-cameraPosition;
+ #else
+ vec3 gAt=-(vec4(vViewPosition,0.)*viewMatrix).xyz;
+ #endif
+ vec3 gTo=night[${4+NEAR}].xyz-cameraPosition;float gT=dot(gAt,gTo)/dot(gTo,gTo);
+ if(gT<.93){gT=max(gT,0.);float gR=night[${4+NEAR}].w,gD=distance(gAt,gTo*gT),gH=gAt.y-mix(-2.1,gTo.y,gT);
+  if(gD<gR&&mix(1.,smoothstep(gR*.62,gR,gD),smoothstep(.2,.6,gH))<fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;}}
+#endif
+`
 // The asphalt of a wet night: pools of lamplight, two beams ahead, and everything bright drawn out in the wet
 const ROAD=`
 if(night[0].x>.001){
@@ -97,7 +111,7 @@ function lampPosts(id){
  if(id!==2){ // Sunset Bay has its posts by day too
   const curve=new T.CatmullRomCurve3([[0,-1.2,0],[0,high*.55,0],[0,high*.86,0],[-arm*.32,high+.10,0],[-arm*.8,high+.16,0]].map(q=>new V(...q))),g=new T.TubeGeometry(curve,FEW?10:18,id===4?.115:.075,FEW?6:9),head=new T.BoxGeometry(id===4?1.05:.72,.10,.30)
   const steel=new T.MeshStandardMaterial({color:id===4?0xb7b9bb:0x5b6470,roughness:.55,metalness:.3,defines:{STANDARD:'',FARLIT:''}}),lens=shining(new T.MeshBasicMaterial({color:0xffdfae})),list=[[g,steel],[head,steel],[new T.BoxGeometry(id===4?.86:.56,.035,.22),lens]].map(([g,m])=>new T.InstancedMesh(g,m,posts.length))
-  posts.forEach((o,i)=>{const a=angle(o.m),turn=o.r<0?PI:0,at=p(o.m,o.r*far,0),M=new T.Matrix4().makeRotationY(-a+turn).setPosition(at);list[0].setMatrixAt(i,M)
+  posts.forEach((o,i)=>{const a=angle(o.m),turn=o.r<0?PI:0,at=p(o.m,o.r*far,0);if(Country.on)Wild.solid(at.x,at.z,.12);const M=new T.Matrix4().makeRotationY(-a+turn).setPosition(at);list[0].setMatrixAt(i,M)
    for(const [k,h] of [[1,.12],[2,.05]])list[k].setMatrixAt(i,new T.Matrix4().makeRotationY(-a).setPosition(o.q.clone().add(new V(0,h,0))))})
   for(const o of list){o.computeBoundingSphere();o.matrixAutoUpdate=false;o.userData.reach=6000;o.userData.mirror=o===list[2]?6000:900;S.add(o)}}
  // the lamps in tunnels light the cars, the tunnel shades itself
@@ -154,5 +168,5 @@ function frame(dt,braking){
   const end=far.length?far.at(-1)[1]:0;for(const [o,d] of far)data[4+n++].set(o.q.x,o.q.y,o.q.z,(o.in?70*k:row.power*lit.value)*Roads.step(-30,-20,d)*(d>40?1-Roads.step(end-14,end+1,d):1))}
  for(;n<NEAR;n++)data[4+n].w=0
  const wet=wide?(1-inside)*.85*Roads.step(.7,1,k):0;rain.visible=wet>.02;rain.material.uniforms.much.value=wet;rain.material.uniforms.pull.value.set(sin(angle(s))*v,0,-cos(angle(s))*v)}
-return {beamGeo,beamMat,redGeo,redMat,glowMat,set,blend,forget,moonlight,frame,lampPosts,points,spark,pane,carLights,move,ROAD,SOIL,SKY,MOON,get on(){return dark},get level(){return garage?0:k},data}
+return {see:data[4+NEAR],beamGeo,beamMat,redGeo,redMat,glowMat,set,blend,forget,moonlight,frame,lampPosts,points,spark,pane,carLights,move,ROAD,SOIL,SKY,MOON,get on(){return dark},get level(){return garage?0:k},data}
 })()

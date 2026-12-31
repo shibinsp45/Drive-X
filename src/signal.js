@@ -32,7 +32,8 @@ function place(){
 function begin(yes){
  on=!!yes;state='green';since=99;done=null;first=true;waited=honked=ran=false
  if(on){if(!group)make();place();aim()}
- if(group)group.visible=paint.visible=dots.visible=on}
+ if(group)group.visible=paint.visible=dots.visible=on;for(const q of Country.posts)q.r=on?.14:-9}
+const stands=()=>AT[courseId]===undefined?[]:[-1,1].map(r=>p(AT[courseId]+.6,r*LEFT))
 const aim=()=>{line=circuit?AT[courseId]+L*Math.ceil((s-AT[courseId]-14)/L):AT[courseId]}
 const nose=()=>line-s-2.3 // from the front of your car to the line
 const turn=to=>{state=to;since=0}
@@ -72,5 +73,5 @@ function draw(){
  const which=state==='red'?0:state==='amber'?1:2;lens.forEach((o,i)=>o.material.color.setRGB(...(i===which?LIT:OFF)[i]))
  const say=state==='red'&&left?String(Math.ceil(left)):'';if(say!==shown){shown=say;const c=face.getContext('2d');c.fillStyle='#050607';c.fillRect(0,0,128,96);c.font='italic 900 86px Race,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ff3a22';c.fillText(say,62,52);board.needsUpdate=true}
  const a=dots.geometry.attributes,c=LIT[which],near=C.position.distanceTo(group.position);for(let i=0;i<4;i++){const [x,y]=dots.userData[i],k=i>1?1.12:1,q=new V(x,y+(1-which)*.31*k,.34).applyMatrix4(group.matrixWorld);a.position.setXYZ(i,q.x,q.y,q.z);a.tint.setXYZW(i,c[0]*.42,c[1]*.42,c[2]*.42,near<140?.85:1.2)}a.position.needsUpdate=a.tint.needsUpdate=true}
-return {begin,step,draw,closed,calm:calm4,limit,note,get on(){return on},get line(){return line},get state(){return state},get left(){return left},force(){done=null;first=true}}
+return {stands,begin,step,draw,closed,calm:calm4,limit,note,get on(){return on},get line(){return line},get state(){return state},get left(){return left},force(){done=null;first=true}}
 })()

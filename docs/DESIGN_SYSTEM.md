@@ -40,6 +40,10 @@ One source of truth: the custom properties and rules in `src/game.html`, `src/ho
 | Steering slider | The middle is wherever the thumb lands, so nobody has to look down; past the end the middle comes along |
 | Choice of steering | Four picture tiles (`.ways`), icon above, name below, chosen one lime; the same in the driver page and in Controls |
 | Counter in a race | Big number, small line on a dark backing under it |
+| Co-driver's call | One dark sign: arrow and distance, a word only for water, mud, stones, ice and jumps. Inside a bend its own arrow stays with NOW until the bend is over, so it never points against the road. A second small arrow if the next bend follows at once. Amber arrow: tight. Red with BRAKE: too fast. Hidden while nothing is near |
+| Way back (`#road`) | Same place and size as the call, because only one of the two can be true. Lime arrow turning towards the road, distance in steps of five metres. At least 44 px high. Filled lime with BACK TO THE ROAD when the car is stuck or near the border |
+| Note under the car (`#unfit`) | Amber line and sign, a few words, and the way out in the same line: Not made for Rally, Change car |
+| Question about the car (`#swap`) | Says why in one sentence, then the cars that fit as cards, then the way to keep the car. Never only a refusal |
 | Loading | Name of what is on its way, a turning ring, and "Waiting for the network" when the line is gone |
 
 ## Night
@@ -52,7 +56,7 @@ Map in the colours of the road's land, own way in the accent colour of the cabin
 
 ## Picture on the road
 
-The look of the daytime roads must stay: the colour curve changes nothing below 70 % brightness. Glow is for lamps, sun and reflections, never for walls. The player's own car always stays sharp; only the surroundings blur with speed.
+The look of the daytime roads must stay: the colour curve changes nothing below 70 % brightness. Glow is for lamps, sun and reflections, never for walls. The player's own car always stays sharp; only the surroundings blur with speed. Nothing may hide it: leaves in between give way, and the camera comes closer before a wall.
 
 ## Movement
 

@@ -61,7 +61,7 @@ chunk.aomap_fragment+=`
   #else
   float lit=.05+.95*vShade;
   #ifdef INDOORS
-  lit=mix(lit,.75+2.3*pow(vShade,.55)+fill*(1.15+.9*vShade),min(fill,1.)*step(abs(vCar.x),.845)*step(-1.13,vCar.z)*step(.8,vCar.y));
+  lit=mix(lit,.75+2.3*pow(vShade,.55)+fill*(1.15+.9*vShade),min(fill,1.)*INDOORS);
   #endif
   float shine=clamp(pow(dot(geometryNormal,geometryViewDir)+vShade,exp2(-16.*material.roughness-1.))-1.+vShade,.03,1.);
   reflectedLight.directDiffuse*=mix(.35,1.,smoothstep(.05,.6,vShade));reflectedLight.directSpecular*=smoothstep(.02,.35,vShade);
@@ -126,8 +126,9 @@ function cabinCoat(m,grain,from){
   top(sh,NOISE+GRAIN);const k=(+grain).toFixed(2);sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nfloat fine=1.-smoothstep(.5,1.8,length(fwidth(vCar*560.)));roughnessFactor*=.86+.28*mix(.5,grain(vCar*330.),fine);diffuseColor.rgb*=.88+.24*mix(.5,grain(vCar*800.),fine);')
   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
   {float g=grain(vCar*620.)*.00022*${k}*fine;vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float d=dot(sx,r1);vec3 gr=sign(d)*(dFdx(g)*r1+dFdy(g)*r2);normal=normalize(abs(d)*normal+gr);}`)}}
-// Parts that belong to the body and to the cabin: seen from the seat, what is indoors gets the light of the cabin
-function indoors(m){const was=m.onBeforeCompile,key=m.customProgramCacheKey();m.customProgramCacheKey=()=>'indoors'+(key.length>40?'':key);m.onBeforeCompile=(sh,r)=>{was?.call(m,sh,r);sh.uniforms.fill=fill;if(!/uniform float fill;/.test(sh.fragmentShader))sh.fragmentShader='#define INDOORS\nuniform float fill;\n'+sh.fragmentShader}}
+// Parts that belong to the body and to the cabin: seen from the seat, what is indoors gets the light of the cabin. ROOM: where that is, in metres from the middle of the car. The jeep is open and its body is one sheet, so there only what looks towards the middle of the cabin counts.
+const ROOM={6:'float(abs(vCar.x)<.845&&vCar.z>-1.13&&vCar.y>.8)',7:'(float(abs(vCar.x)<.78&&vCar.z>-.60&&vCar.z<1.63&&vCar.y>.60)*smoothstep(-.05,.30,dot(normalize(cross(dFdx(vCar),dFdy(vCar))),normalize(vec3(0.,1.15,.45)-vCar))))'}
+function indoors(m,i){const room=ROOM[i];const was=m.onBeforeCompile,key=m.customProgramCacheKey();m.customProgramCacheKey=()=>'indoors'+i+(key.length>40?'':key);m.onBeforeCompile=(sh,r)=>{was?.call(m,sh,r);sh.uniforms.fill=fill;if(!/uniform float fill;/.test(sh.fragmentShader))sh.fragmentShader='#define INDOORS '+room+'\nuniform float fill;\n'+sh.fragmentShader}}
 // ---- where things sit in each car, in metres (measured on the models) ----
 const SPEC=[
  {eye:[-.3405,1.100,.250],lean:[.25,.02,-.16],look:-.165,fov:54,seats:[[0,1.02,-.40],[0,.80,.30]],board:[1024,512],
@@ -147,7 +148,10 @@ const SPEC=[
  {eye:[-.36,1.15,.20],lean:[.25,.02,-.10],look:-.165,fov:55,seats:[[0,1.10,-.32],[0,.82,.36]],late:[[/Ext_Mirror|DarkGlass/,[-1.1,.9,-.50,-.8,1.1,-.42],null,[.10,.42]],[/Ext_Mirror|DarkGlass/,[.8,.9,-.50,1.1,1.1,-.42],null,[.58,.90]]]},
  // Defender: right-hand drive, with the dashboard of the model
  {eye:[.555,1.600,-.265],lean:[-.28,.02,-.10],look:-.185,fov:57,seats:[[0,1.62,-.86],[0,1.18,.10]],board:[8,8],screens:[],mirrors:[],wheel:[[.565,1.22,-.84],.48,.262],
-  late:[[/Ext_Mirror/,[-.2,1.8,-.95,.2,2,-.6],null,[.30,.70]],[/Ext_Mirror/,[-1.3,1.3,-1.2,-.8,1.8,-.8],null,[.10,.42]],[/Ext_Mirror/,[.8,1.3,-1.2,1.3,1.8,-.8],null,[.58,.90]]]}]
+  late:[[/Ext_Mirror/,[-.2,1.8,-.95,.2,2,-.6],null,[.30,.70]],[/Ext_Mirror/,[-1.3,1.3,-1.2,-.8,1.8,-.8],null,[.10,.42]],[/Ext_Mirror/,[.8,1.3,-1.2,1.3,1.8,-.8],null,[.58,.90]]]},
+ // village jeep: right-hand drive as well; src/models/jeep.mjs has all the measures
+ {eye:[.365,1.525,.255],lean:[-.26,.02,-.10],look:-.185,fov:57,seats:[[0,1.50,-.26],[0,1.10,.62]],board:[8,8],screens:[],mirrors:[],
+  late:[[/Ext_Mirror/,[-.2,1.55,-.5,.2,1.78,-.3],null,[.30,.70]],[/Ext_Mirror/,[-1.1,1.2,-.7,-.7,1.6,-.4],null,[.10,.42]],[/Ext_Mirror/,[.7,1.2,-.7,1.1,1.6,-.4],null,[.58,.90]]]}]
 const cabins=[],innerFaces=[],back=new T.WebGLRenderTarget(...innerWidth<850?[640,160]:[1024,256]),rear=new T.PerspectiveCamera(27,4,.2,2800),mirror=new T.MeshBasicMaterial({map:back.texture})
 const facing=n=>{const z=new V(...n).normalize(),x=new V(0,1,0).cross(z).normalize();return new T.Matrix4().makeBasis(x,z.clone().cross(x),z)}
 function panel(root,[at,n,[w,h]],mat,uv){ // a flat piece laid on a surface that faces n
@@ -179,7 +183,7 @@ function drawM5(c,x,y,h,plate){
 let badge
 function badgeMat(){if(badge)return badge;const t=document.createElement('canvas');t.width=512;t.height=164;drawM5(t.getContext('2d'),46,32,100,true);const x=new T.CanvasTexture(t);x.colorSpace=T.SRGBColorSpace;x.anisotropy=8;return badge=new T.MeshBasicMaterial({map:x,transparent:true})}
 // ---- called for each model as it is loaded, before its parts are merged ----
-function prepare(gltf,rig,root,i,raw){ // raw: src/blobs/shade0 to shade6
+function prepare(gltf,rig,root,i,raw){ // raw: src/blobs/shade0 to shade7
  const J=gltf.parser.json,first=[];let n=0
  J.meshes.forEach((m,a)=>{first[a]=[];m.primitives.forEach((q,b)=>{first[a][b]=n;n+=J.accessors[q.attributes.POSITION].count})})
  if(n!==raw.length)console.error('Car light data does not fit the model',i,n,raw.length)
@@ -222,10 +226,11 @@ function prepare(gltf,rig,root,i,raw){ // raw: src/blobs/shade0 to shade6
  cabins[i]={steer,board:spec.screens.length?cv.getContext('2d'):null,tx,view}
  }
  for(const m of spec?.late||[]){const o=face(root,list,m,mirror);if(o){o.visible=false;innerFaces.push([i,o])}}
- if(i===6)for(const m of new Set(list.map(o=>o.material)))if(/^Ext_(Dark|Plastic|Gloss|Mirror)$/.test(m.name)&&m.isMeshStandardMaterial)indoors(m)
+ if(i===6)for(const m of new Set(list.map(o=>o.material)))if(/^Ext_(Dark|Plastic|Gloss|Mirror)$/.test(m.name)&&m.isMeshStandardMaterial)indoors(m,6)
+ if(i===7)for(const m of new Set(list.map(o=>o.material)))if(/^Ext_(Dark|Plastic|Gloss|Mirror|Canvas|Stitch|Steel|Chrome)$/.test(m.name))indoors(m,7)
  // materials
  const seen=new Set;root.traverse(o=>{if(!o.isMesh||seen.has(o.material))return;const m=o.material;seen.add(m)
-  if(i===6&&/Interior/.test(m.name)){m.map=null;m.metalness=0;m.vertexColors=false;cabinCoat(m,1,/leather/.test(m.name)?'seat':null);m.userData.cabin=true}
+  if(i>5&&/Interior/.test(m.name)){m.map=null;m.metalness=0;m.vertexColors=false;cabinCoat(m,1,/leather/.test(m.name)?'seat':null);m.userData.cabin=true}
   else if(/Interior|ManufacturerPlate/.test(m.name)){cabinFinish(m,i===1);m.userData.cabin=true;if(/Tilling/.test(m.name)){cabins[i].cloth=m;m.map=null;m.vertexColors=false;m.metalness=0;m.specularColor?.set(0xffffff)}}
   else if(/Glass_WindowFront|Window_Material/.test(m.name))glass(m,.34)
   else if(/LightGlassNormal_Clear/.test(m.name))glass(m,.06)
@@ -291,7 +296,7 @@ function boardM5(c){
 let drawn=0
 function boards(now,unseen){const k=cabins[choice];if(!k?.board)return;k.steer.rotation.z=garage?0:-frontAngle()*7.7;const at=performance.now();if(!now&&(unseen||at-drawn<44&&at>=drawn))return;drawn=at;(k.draw||(choice===1?boardM5:board911))(k.board);k.tx.needsUpdate=true}
 // What the mirrors show: one wide picture of the road behind, of which each mirror takes its part
-function behind(hallNow){if(hallNow){rear.position.set(0,1.25,1.5);rear.lookAt(0,1.6,12);car.visible=false;R.setRenderTarget(back);R.render(hallNow,rear);R.setRenderTarget(null);car.visible=true;return}rear.position.copy(p(s,w,1.23));rear.lookAt(p(s-12,w,1));const was=car.visible;car.visible=false;R.setRenderTarget(back);R.render(S,rear);R.setRenderTarget(null);car.visible=was}
+function behind(hallNow){if(hallNow){rear.position.set(0,1.25,1.5);rear.lookAt(0,1.6,12);car.visible=false;R.setRenderTarget(back);R.render(hallNow,rear);R.setRenderTarget(null);car.visible=true;return}rear.position.copy(here(1.23));if(Wild.loose){const a=angle(s)+yaw;rear.lookAt(rear.position.x-12*sin(a),rear.position.y-.23-12*Wild.fall,rear.position.z+12*cos(a))}else rear.lookAt(p(s-12,w,1));const was=car.visible;car.visible=false;R.setRenderTarget(back);R.render(S,rear);R.setRenderTarget(null);car.visible=was}
 // The driver's head. It turns the full circle; on the way back it leans in between the seats, past its own headrest. It also gives way a little when the car brakes, corners and shakes.
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),sway=new V
 function head(cam,turn,tip,frame=0){
@@ -304,5 +309,5 @@ const inside=(on,light=1)=>{pane.value=on?0:1;fill.value=on?light*(1+.9*Night.le
 const enter=k=>{Cockpit.show(true,k<.5);pane.value=1-k;fill.value=1.5-.5*k}
 const tails=root=>{const l=new Set;root.traverse(o=>{if(o.isMesh&&o.material.userData.tail)l.add(o.material)});return [...l]}
 const glow=(list,on)=>{for(const m of list)m.emissiveIntensity=m.userData.tail[+!!on]*(Night.on&&!on?2.4:1)}
-return {cabins,innerFaces,mirror,panel,cabinCoat,ink:{text,dial,needle},coat:coat[0],marks:coat,day,prepare,settle,outside,glass,enter,hall,flakes,flake,lacquer,dress,boards,behind,head,inside,tails,glow,drawM5,back,get spec(){return SPEC[choice]}}
+return {cabins,innerFaces,mirror,panel,cabinCoat,indoors,ink:{text,dial,needle},coat:coat[0],marks:coat,day,prepare,settle,outside,glass,enter,hall,flakes,flake,lacquer,dress,boards,behind,head,inside,tails,glow,drawM5,back,get spec(){return SPEC[choice]}}
 })()

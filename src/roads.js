@@ -64,7 +64,7 @@ const shade=(id,s)=>{s=wrap(id,s);let k=0;for(const q of SPANS[id])if(q.tunnel)k
 const mass=(id,m)=>{let k=0;for(const q of SPANS[id])if(q.tunnel)k=Math.max(k,step(q.from-4,q.from+38,m)*(1-step(q.to-38,q.to+4,m)));return k}
 const gorge=(id,m)=>{let k=0;for(const q of SPANS[id])if(!q.tunnel)k=Math.max(k,step(q.from-4,q.from+30,m)*(1-step(q.to-30,q.to+4,m)));return k}
 // ground beside the road, matching the verge strips
-const verge=(id,m,u)=>{const a=Math.abs(u);if(a<5.25)return -.05;if(a<11)return u<0?-.03+(a-5.25)*.5:-.03-(a-5.25)*.333;const j=Math.min(1,(a-10)/34);return u<0?1+j*(24+10*sin(m/60)):-1-110*j}
+const verge=(id,m,u)=>{if(Country.on)return Country.shape(u,m);const a=Math.abs(u);if(a<5.25)return -.05;if(a<11)return u<0?-.03+(a-5.25)*.5:-.03-(a-5.25)*.333;const j=Math.min(1,(a-10)/34);return u<0?1+j*(24+10*sin(m/60)):-1-110*j}
 const zone=(id,s)=>{const q=at(id,s);if(q)return q.name
  if(id===0)return s<1000?'Cedar Pass':s<2100?'Valle Rosa':'Lake Azzurro'
  if(id===3)return s<900?'Pine Gate':s<1240?'Eagle Gorge':s<2540?'The Hairpins':s<3280?'Summit':s<4300?'Glacier Road':'Lake Verde'

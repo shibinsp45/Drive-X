@@ -4,7 +4,7 @@
 
 **[Play in the browser](https://drivexracing.vercel.app/)**, or choose **Code → Download ZIP**, unzip it and open **Drive X.html**.
 
-A racing game for the browser: three ways to play, seven cars from the Porsche 911 GT3 to the Land Rover Defender, seven roads by day and by night, eleven kinds of race and fourteen levels. Open **Drive X.html** with a double click in Chrome, Edge, Firefox or Safari. Everything is inside that one file, so it also works without internet.
+A racing game for the browser: three ways to play, eight cars from the Porsche 911 GT3 to the jeep of the villages, seven roads by day and by night, open land beside them, eleven kinds of race and fourteen levels. Open **Drive X.html** with a double click in Chrome, Edge, Firefox or Safari. Everything is inside that one file, so it also works without internet.
 
 ## First start
 
@@ -24,7 +24,7 @@ Steps 2 and 3 show on the first visit, and after that once a day at most. If you
 | --- | --- |
 | Home | The car and its name, which leads to the garage; the three ways to play (on the right on a computer, on the left on phones and tablets); **Get in** and **Start** |
 | Road and race | A second press on the chosen way to play: its roads with the time of day, and its kinds of race with traffic, level and laps |
-| Garage | All seven cars side by side, with their details, the 360° view and paint |
+| Garage | All eight cars side by side, with their details, the 360° view and paint |
 | Levels | The fourteen levels, your stars and your perks |
 | Paint (in the garage) | Paint, details and cabin colors |
 | Settings (the gear) | View at the start, getting in first, sound, detail of the picture, controls, number plate, driver name, help |
@@ -33,17 +33,28 @@ Steps 2 and 3 show on the first visit, and after that once a day at most. If you
 
 ## Getting in
 
-**Start** begins beside the car: you walk to the driver's door, it opens, you sit down, it falls shut, the starter turns and the engine catches. Then the road begins. **Get in** does the same but leaves you in the seat, where you can look around as long as you like (drag, or the arrow keys); **Start engine** drives off, **Get out** or Escape goes back. All seven doors open; the one of the Defender is on the right, where its steering wheel is. **Skip** (or a tap on Enter) saves the walk, and Settings, "Get in first", turns it off. Restarts and the next level begin at once: you are already in the car.
+**Start** begins beside the car: you walk to the driver's door, it opens, you sit down, it falls shut, the starter turns and the engine catches. Then the road begins. **Get in** does the same but leaves you in the seat, where you can look around as long as you like (drag, or the arrow keys); **Start engine** drives off, **Get out** or Escape goes back. All eight doors open; those of the Defender and the jeep are on the right, where the steering wheel is. **Skip** (or a tap on Enter) saves the walk, and Settings, "Get in first", turns it off. Restarts and the next level begin at once: you are already in the car.
 
 ## Three ways to play
 
 | Mode | Roads | What it is |
 | --- | --- | --- |
 | Road Rush | Midnight Bridge and all village roads | Open highway and fast traffic: Clean weave, Crystal, Bomb, One streak, Sprint, Breakaway, races |
-| Village Mode | Lake Run, Pine Ring, Sunset Bay, Summit Pass | The original roads of Drive X, for driving and looking around, with calm traffic and a light that turns red |
-| Rally | Monsoon Trail, Frostline | Off the asphalt: mud, stones, streams, snow and ice, against the clock |
+| Village Mode | Lake Run, Pine Ring, Sunset Bay, Summit Pass | The original roads of Drive X, for driving and looking around, with calm traffic and a light that turns red. In Free drive you may also leave the road |
+| Rally | Monsoon Trail, Frostline | Off the asphalt: mud, stones, streams, snow and ice, against the clock, and out into the land. Only for the four cars that are made for it |
 
 Each mode remembers its own road, race and time of day.
+
+**Rally needs a car for it:** the G 63, Rally 31, the Defender or the jeep. With one of the low road cars the first page says *Not made for Rally*, and **Start** shows the four that fit: one tap changes the car and begins. Or keep your car and drive Village Mode with it. The same goes for the two levels on snow.
+
+## Drive anywhere
+
+- **Rally:** both stages are open. Leave the road where you like: up the hills, between the trees, over the frozen lake, through the tea gardens.
+- **Village Mode and Road Rush:** choose Free drive, then **Where: Anywhere** (the usual setting is **On the road**). Then the land beside the four village roads is open: meadows, woods, the shore, the back gardens of the village.
+
+Away from the road an arrow and a distance ("ROAD 60 m") show the way back; the small map turns with the car. A tap on it, or the key **R**, puts you back on the road at once. This also happens by itself 330 m away from the road, in deep water, or when you fall into a gorge. If the car is stuck, the same button says **BACK TO THE ROAD**.
+
+Trees, rocks, houses and lamp posts stop the car. Marker posts, signs and small arrows fall over. Leaves between the camera and the car give way, so the car stays in sight in the thickest wood, and before a wall the camera comes closer. Soft ground slows a road car more than the jeep. In tunnels and on bridges the walls and rails hold you as before. In Rally and against the clock a short cut costs time: about one second for every 18 metres saved.
 
 ## Cars
 
@@ -56,6 +67,7 @@ Each mode remembers its own road, race and time of day.
 | Mercedes-AMG G 63 | Tall and heavy, brake early | Yes |
 | Rally 31 | Holds on to snow and mud, long springs | Yes, a stripped rally cabin |
 | Land Rover Defender 110 | Slow and tall, pulls through anything | Yes |
+| Mahindra Jeep | The slowest and the shortest, low gears, goes anywhere | Yes, open, with round dials |
 
 The first two load with the game, the others when you choose them the first time. Best times count per car. The rivals drive the 911 GT3 and the M5, on snow and mud Rally 31.
 
@@ -72,7 +84,7 @@ The first two load with the game, the others when you choose them the first time
 | One streak | Only the longest streak counts |
 | Sprint | One kilometre from a standstill |
 | Breakaway | Get 150 m ahead of three rivals |
-| Rally | A timed stage: the cars start one after the other, a co-driver shows the bends, and the best time wins |
+| Rally | A timed stage: the cars start one after the other, the co-driver gives one short call before each bend, and the best time wins |
 
 The rivals are always driven by the computer.
 
@@ -112,8 +124,8 @@ Finish a level to open the next one. Each gives up to three stars, and stars rai
 | 10 Pine Ring pursuit | Pine Ring, 3 laps | Top 3, Medium | Tuned engine |
 | 11 Last light | Sunset Bay, 2 laps | Win the duel, Medium | |
 | 12 King of the summit | Summit Pass | Top 3, Hard | Champion plate |
-| 13 First snow | Frostline | Finish within 2:45 | Studded tyres |
-| 14 Northern lights rally | Frostline, by night | Top 3, Medium | Frost plate |
+| 13 First snow (rally cars) | Frostline | Finish within 2:45 | Studded tyres |
+| 14 Northern lights rally (rally cars) | Frostline, by night | Top 3, Medium | Frost plate |
 
 ## Roads
 
@@ -138,6 +150,7 @@ Grass, ferns, flowers and leaves are made of real blades and leaves. They move i
 | Drift | Space in a bend | Tap or hold the road with a finger while you lean into a bend |
 | Nitro (perk; always there in Free drive) | Hold Shift | Swipe up on the road when SWIPE UP shows |
 | Change view | C | Camera button |
+| Back to the road, when you have left it | R | Tap ROAD … m |
 | Next song, music off (Free drive) | M | ♪ button |
 | Look round (cockpit), 360° (outside views) | Drag with the mouse | Swipe sideways |
 | Zoom (chase view) | | Pinch with two fingers, or the slider under Controls |
@@ -160,9 +173,11 @@ After the finish line the camera shows the car passing the flag, then rises roun
 
 Apart from SWIPE UP, no hints appear while you drive. The map shows the road in green, you in cyan and rivals in orange. Small text shows the next bend and how far away it is; it turns orange when you are too fast for it.
 
+In Rally the screen stays almost empty: your place and the kilometres left beside the map, the clock under the speed, and the co-driver's call, an arrow with a distance, only when a bend, water, mud, stones, ice or a jump is near. It turns red with the word BRAKE when you are too fast. Two soft notes go with it: rising for a bend to the right, falling for one to the left.
+
 Touching the rail or a rock throws sparks, stones or snow, jolts the car, and leaves scratches on that side until the next start.
 
-The view "Cockpit 360°", which a new driver starts in, shows the interior of the car: working dials, a live map on the car's own screen with the next bend, speed and bend projected on the windscreen, mirrors and a turning steering wheel. The 911 GT3, the M5, the 911 Turbo S and the Defender have the interior of their models. For the GT-R, the G 63 and Rally 31, whose models come without one, an interior was drawn for this game. Drag or swipe to look round the full circle, also over your shoulder through the rear window. About a second after you let go, your eyes go back to the road. While the car stands, they stay where you look. The same works in the garage, under Customize, Cabin. The M5 has black seats with the M5 badge and black and grey trim. Seat and stitching colors can be changed under Customize.
+The view "Cockpit 360°", which a new driver starts in, shows the interior of the car: working dials, a live map on the car's own screen with the next bend, speed and bend projected on the windscreen, mirrors and a turning steering wheel. The 911 GT3, the M5, the 911 Turbo S, the Defender and the jeep have the interior of their models. For the GT-R, the G 63 and Rally 31, whose models come without one, an interior was drawn for this game. Drag or swipe to look round the full circle, also over your shoulder through the rear window. About a second after you let go, your eyes go back to the road. While the car stands, they stay where you look. The same works in the garage, under Customize, Cabin. The M5 has black seats with the M5 badge and black and grey trim. Seat and stitching colors can be changed under Customize.
 
 ## On a phone
 
@@ -180,6 +195,7 @@ Phones load smaller pictures and a lighter film, and fetch the roads while the g
 - [Nissan GTR R35](https://sketchfab.com/3d-models/nissan-gtr-r35-51c912a8310c4e00a82ad7673d84228a) by Ciasny, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed: fewer triangles, new materials, dark windows, an interior drawn for this game.
 - [Mercedes-Benz G-Class G63 AMG](https://sketchfab.com/3d-models/mercedes-benz-g-class-g63-amg-fa70ea228e5749c2b4951a895385b055) by pranav27, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed: shorter wheelbase, new wheels, mirrors, side pipes, grille and lamps, new materials, dark windows, an interior drawn for this game.
 - [Land Rover Defender 110](https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f) by meeww, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed: fewer triangles, new materials, panels that faced inwards turned round, dashboard and screens drawn for this game. `src/models/make.mjs` holds every step of the added cars.
+- The village jeep, called Mahindra Jeep in the game, was made for this game with code: `src/models/jeep.mjs` draws the body, the canvas, the wheels and the whole inside. No other model was used, so no licence is needed. It is not made or approved by Mahindra and carries no badge.
 - Rally 31, and the snow, ice, sky, mountains and branches of Frostline, come from the snow rally pack supplied for this game. They were made with code, and its licence says: “You may use and change all of it.” Rally 31 is not a model of a real car.
 - The GLBs of the 911 GT3 and the M5 are embedded as supplied. Drive X adjusts their scale, orientation, materials, wheel animation and number plates at runtime. It also turns the steering wheel, replaces the dials, screens and mirrors with working ones, recolors the M5 interior in black and grey with a redrawn M5 badge, and adds light and shade worked out by `src/bake.mjs`. The model adaptations retain their respective licenses.
 - [Rock Face 03](https://polyhaven.com/a/rock_face_03) from Poly Haven, CC0, for the textured cliff faces.
@@ -219,13 +235,16 @@ node src/check.mjs                 # syntax check
 | `src/career.js`, `career.css` | Levels, stars, perks, dashboard pages |
 | `src/cars.js` | The cars: paint, glass, lamps, interiors, dials, garage reflections |
 | `src/bake.mjs` | Works out light and shade for every point of the cars (one to three minutes per car, only needed when a model changes) |
-| `src/models/` | How the five added cars were made from their source models |
+| `src/models/` | How five added cars were made from their source models (`make.mjs`), and the jeep, which is drawn from nothing (`jeep.mjs`) |
 | `src/night.js`, `src/night/` | Night: moon, lamps, headlights, wet road; and the scripts that painted the night skies |
 | `src/dusk.js` | From day to night during a drive |
 | `src/lens.js` | Between scene and screen: soft shading, glow, light shafts, motion blur, colour curve, in three levels |
 | `src/strait.js` | Midnight Bridge |
 | `src/frost.js`, `src/snow/` | Frostline, the snow stage |
 | `src/trail.js` | Monsoon Trail, the forest stage |
+| `src/wild.js` | Off the road: the ground under the wheels, what stands in the way, the way back |
+| `src/country.js` | The open land beside the four village roads |
+| `src/meadow.js` | Grass and plants around the car when it is off the road |
 | `src/verdure.js` | Living grass, plants and trees on every road |
 | `src/spray.js` | What the wheels throw up: snow, mud, mist, dust |
 | `src/impact.js` | Crash reactions: sparks, chips, jolt, scratches |
@@ -254,4 +273,4 @@ node src/check.mjs                 # syntax check
 
 The folder [`docs/`](docs/PROJECT_CONTEXT.md) holds the project records: requirements, design system, flows, technical decisions and changes.
 
-The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `open-test.mjs` (logo, headphones and home-screen page, sound of the film, on many devices), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, rally stages, all fourteen levels), `free-test.mjs` (Free drive, music, swipe up, 360° view, guests, the film once a day), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `look-test.mjs` (looking round in the cockpit, with the mouse and with fingers), `tilt-test.mjs` (tilt, permission, arrows), `tilt-levels.mjs` (all levels by tilt), `touch-test.mjs` (drifting by finger, stray touches), `thumb-test.mjs` (the wheel and the slider by finger, together with brake, drift and look round), `fit-test.mjs` (every page on 21 screen sizes), `full-test.mjs` (full screen), `load-test.mjs` (loading time), `sharp-test.mjs` (sharpness and detail on slow computers), `door-test.mjs` (getting in and out of all seven cars), `ways-test.mjs` (rally, from day to night, red light, crash, all seven cabins), `recover.mjs` and `listen.mjs`. `around.mjs` photographs both cabins in every direction. On a computer without a graphics chip add `FLAT=1` to the phone tests: the 3D pictures stay empty, and the driving runs at full speed.
+The tests drive the real game in Chromium through the Playwright copy that comes with gstack: `start.mjs` (first and return visit), `open-test.mjs` (logo, headphones and home-screen page, sound of the film, on many devices), `pages-test.mjs` (dashboard), `race-test.mjs` (all roads, rally stages, all fourteen levels), `free-test.mjs` (Free drive, music, swipe up, 360° view, guests, the film once a day), `drive-shots.mjs` (directions and results), `phone.mjs` (upright phone from a website), `look-test.mjs` (looking round in the cockpit, with the mouse and with fingers), `tilt-test.mjs` (tilt, permission, arrows), `tilt-levels.mjs` (all levels by tilt), `touch-test.mjs` (drifting by finger, stray touches), `thumb-test.mjs` (the wheel and the slider by finger, together with brake, drift and look round), `fit-test.mjs` (every page on 21 screen sizes), `full-test.mjs` (full screen), `load-test.mjs` (loading time), `sharp-test.mjs` (sharpness and detail on slow computers), `door-test.mjs` (getting in and out of all eight cars), `wild-test.mjs` (off the road on every course, the way back, short cuts, which cars fit Rally), `ways-test.mjs` (rally, from day to night, red light, crash, all eight cabins), `recover.mjs` and `listen.mjs`. `around.mjs` photographs both cabins in every direction. On a computer without a graphics chip add `FLAT=1` to the phone tests: the 3D pictures stay empty, and the driving runs at full speed.

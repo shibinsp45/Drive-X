@@ -30,6 +30,8 @@ function land(id,x,z,d,lat,m,y,big,peak){
  const side=d*lat,lean=sin(m/390+.6)*.17,k=zone(m,[LAKE.from,LAKE.to],120)
  let h=y+.1+(big-.44)*70*step(24,190,d)+peak*peak*170*step(170,620,d)+lean*lat*min(d,260)*step(20,90,d)*(1-k)+zone(m,DARK,60)*9*step(12,46,d)
  const q=inLake(side,m),wet=step(-46,3,q);if(m>LAKE.from-120&&m<LAKE.to+120)h+=(LAKE.y-.35-h)*wet*step(8,30,d+30*k)
+ // The lake lies in a hollow: all around it the land comes up from the shore. Measured on the map, because far to the side the nearest piece of road changes suddenly.
+ if(q<0){const u=x-LAKE.x,v=z-LAKE.z,r=Math.hypot((u*LAKE.sin-v*LAKE.cos)/270,(u*LAKE.cos+v*LAKE.sin-70)/300);if(r<1.7)h+=max(0,LAKE.y-.35+min(7,-q*.07)-h)*(1-step(1.05,1.7,r))}
  return d<37?min(h,y-.4)-2.4*(1-step(24,37,d)*.5):h}
 // ---- pictures: only fetched when this stage is chosen ----
 const keep=[],shot=(id,srgb)=>{const t=new T.Texture();t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=FEW?4:8;if(srgb)t.colorSpace=T.SRGBColorSpace;keep.push(t);t.userData.id=id;return t}
@@ -88,16 +90,24 @@ const spot={x:0,y:0,z:0};function place(s,d){const n=Math.floor(s),a=angle(s),f=
 const HALFWAY=FEW?[0,.55,.93,1.18,1.43,1.9,2.8,3.7,4.25,4.6,5.0,5.5,6.2,7.4,9.4,12.5,17,24,34,48]:[0,.35,.70,.93,1.06,1.18,1.30,1.43,1.66,2.1,2.8,3.5,4.0,4.25,4.45,4.65,4.9,5.2,5.6,6.1,6.8,7.8,9.2,11,13.6,17,22,28,36,48]
 const ACROSS=[...HALFWAY.slice(1).map(d=>-d).reverse(),...HALFWAY],START=-56,till=()=>L+130
 // One wide strip of ground that follows the road, 60 m at a time. shape: height at (metres to the side, metres along) · info: two more numbers for the material
-function*snowfield(shape=ground,skin=ground_,info=(d,s,a)=>[step(HW+.1,HW+.9,a)*(1-step(HW+1.4,HW+3.4,a)),onLake(s)],wander=(u,s)=>abs(u)<2?sway(s,Math.sign(u))*(abs(u)<.9?abs(u):1):0){
- const rows=FEW?2:1,CH=60,field=Scenery.ground(),nc=ACROSS.length,end=till()
- const at=(s,j,o)=>{const u=ACROSS[j],w=u+wander(u,s),d=place(s,w);let h=spot.y+shape(d,s);const a=abs(u);if(a>16){const f=field.at(spot.x,spot.z);h+=(f-h)*step(16,36,a)-1.5*step(38,48,a)+.12*(1-step(36,46,a))}o[0]=spot.x;o[1]=h;o[2]=spot.z;o[3]=d}
- for(let s0=START;s0<end;s0+=CH){
-  const nr=CH/rows,pos=new Float32Array((nr+1)*nc*3),nor=new Float32Array(pos.length),at4=new Float32Array((nr+1)*nc*4),cross=new Float32Array((nr+1)*nc*2),ix=[],grid=new Float32Array((nr+3)*nc*3),o=[0,0,0,0]
+// height of the drawn strip at column j; o: x, height, z, metres to the side
+const column=(shape,wander,field)=>(s,j,o)=>{const u=ACROSS[j],w=u+wander(u,s),d=place(s,w);let h=spot.y+shape(d,s);const a=abs(u);if(a>16){const f=field.at(spot.x,spot.z);h+=(f-h)*step(16,36,a)-1.5*step(38,48,a)+.12*(1-step(36,46,a))}o[0]=spot.x;o[1]=h;o[2]=spot.z;o[3]=d}
+// The same strip for the wheels: the very triangles that are drawn. Rows are worked out when a car comes near them.
+function reader(shape=ground,wander=()=>0){
+ let field=null,at=null,rows=new Map();const step_=FEW?2:1,nc=ACROSS.length,o=[0,0,0,0]
+ const row=i=>{let r=rows.get(i);if(!r){if(rows.size>600)rows=new Map();r=new Float32Array(nc);for(let j=0;j<nc;j++){at(START+i*step_,j,o);r[j]=o[1]}rows.set(i,r)}return r}
+ return (s,d)=>{const f0=Scenery.ground();if(f0!==field){field=f0;at=column(shape,wander,field);rows=new Map()}
+  const f=(clamp(s,START,till()-1)-START)/step_,i=Math.floor(f),v=f-i;d=clamp(d,-47.99,47.99);let j=0,k=nc-1;while(k-j>1){const m=(j+k)>>1;ACROSS[m]<=d?j=m:k=m}const u=(d-ACROSS[j])/(ACROSS[j+1]-ACROSS[j]),a=row(i),b=row(i+1)
+  return u>v?a[j]+(a[j+1]-a[j])*u+(b[j+1]-a[j+1])*v:a[j]+(b[j]-a[j])*v+(b[j+1]-b[j])*u}}
+function*snowfield(shape=ground,skin=ground_,info=(d,s,a)=>[step(HW+.1,HW+.9,a)*(1-step(HW+1.4,HW+3.4,a)),onLake(s)],wander=(u,s)=>abs(u)<2?sway(s,Math.sign(u))*(abs(u)<.9?abs(u):1):0,skip=null){
+ const rows=FEW?2:1,CH=60,field=Scenery.ground(),nc=ACROSS.length,end=circuit?L:till(),at=column(shape,wander,field)
+ for(let s0=circuit?0:START;s0<end;s0+=CH){ // a round closes exactly where it began
+  const nr=(circuit?min(CH,end-s0):CH)/rows,pos=new Float32Array((nr+1)*nc*3),nor=new Float32Array(pos.length),at4=new Float32Array((nr+1)*nc*4),cross=new Float32Array((nr+1)*nc*2),ix=[],grid=new Float32Array((nr+3)*nc*3),o=[0,0,0,0]
   for(let i=-1;i<=nr+1;i++)for(let j=0;j<nc;j++){const s=s0+i*rows,g=((i+1)*nc+j)*3;at(s,j,o);grid[g]=o[0];grid[g+1]=o[1];grid[g+2]=o[2]
    if(i>=0&&i<=nr){const k=i*nc+j,a=abs(o[3]);let more;pos[k*3]=o[0];pos[k*3+1]=o[1];pos[k*3+2]=o[2];more=info(o[3],s,a);at4[k*4]=o[3];at4[k*4+1]=s;at4[k*4+2]=more[0];at4[k*4+3]=more[1];cross[k*2]=cos(angle(s));cross[k*2+1]=sin(angle(s))}}
   for(let i=0;i<=nr;i++)for(let j=0;j<nc;j++){const g=((i+1)*nc+j)*3,l=j?g-3:g,r=j<nc-1?g+3:g,b=g-nc*3,f=g+nc*3,ax=grid[r]-grid[l],ay=grid[r+1]-grid[l+1],az=grid[r+2]-grid[l+2],bx=grid[f]-grid[b],by=grid[f+1]-grid[b+1],bz=grid[f+2]-grid[b+2]
    let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx;const m=1/(Math.hypot(x,y,z)||1),n=(i*nc+j)*3,up=y<0?-m:m;nor[n]=x*up;nor[n+1]=y*up;nor[n+2]=z*up
-   if(i&&j){const k=i*nc+j;ix.push(k-nc-1,k-nc,k,k-nc-1,k,k-1)}}
+   if(i&&j&&!(skip&&skip(s0+(i-.5)*rows,ACROSS[j-1],ACROSS[j]))){const k=i*nc+j;ix.push(k-nc-1,k-nc,k,k-nc-1,k,k-1)}}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setAttribute('roadAt',new T.BufferAttribute(at4,4));g.setAttribute('across',new T.BufferAttribute(cross,2));g.setIndex(ix)
   const q=new T.Mesh(g,skin.clone());q.material.onBeforeCompile=skin.onBeforeCompile;q.material.customProgramCacheKey=skin.customProgramCacheKey;q.receiveShadow=true;q.matrixAutoUpdate=false;S.add(q);if(((s0-START)/CH)%8===7)yield}}
 // ---- the frozen lake: clear black ice with cracks under a little drifting snow ----
@@ -130,7 +140,7 @@ function card(kind){const [H]=SPRUCE[kind],w=.66*H/2,pos=[],nor=[],uv=[],ix=[];[
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);return g}
 function*forest(){
  seedling=4242;const field=Scenery.ground(),cells=new Map(),far=new Map(),M=new T.Matrix4,P=new V,Q=new T.Quaternion,Z=new V,Y=new V(0,1,0)
- const plant=(d,s,k,size)=>{d=place(s,d);const y=spot.y+ground(d,s),a=abs(d),h=a>16?y+(field.at(spot.x,spot.z)-y)*step(16,36,a):y;M.compose(P.set(spot.x,h-.15,spot.z),Q.setFromAxisAngle(Y,rnd()*6.28),Z.set(size,size*(.92+.2*rnd()),size));const c=Math.floor(s/90)+':'+k;if(!cells.has(c))cells.set(c,[]);cells.get(c).push(M.clone())}
+ const plant=(d,s,k,size)=>{d=place(s,d);const y=spot.y+ground(d,s),a=abs(d),h=a>16?y+(field.at(spot.x,spot.z)-y)*step(16,36,a):y;M.compose(P.set(spot.x,h-.15,spot.z),Q.setFromAxisAngle(Y,rnd()*6.28),Z.set(size,size*(.92+.2*rnd()),size));Wild.solid(spot.x,spot.z,.16+.013*SPRUCE[k][0]*size);const c=Math.floor(s/90)+':'+k;if(!cells.has(c))cells.set(c,[]);cells.get(c).push(M.clone())}
  // near the road: thick in the pine woods and the dark forest, thin in the open
  for(let s=START+4;s<L+110;s+=FEW?1.5:.9){
   const thick=max(zone(s,PINES),zone(s,DARK)),r=rnd()<.5?-1:1,a=HW+2.4+(1-thick)*3+rnd()**1.5*(FEW?22:30),k=Math.floor(rnd()*6),size=.62+.62*rnd(),d=r*a
@@ -144,7 +154,7 @@ function*forest(){
  // the woods on the hills, one picture each that turns to the camera
  const {D,H,nx,nz,x0,z0,CELL}=field,many=FEW?4200:12000;for(let i=0,got=0;i<many*9&&got<many;i++){const u=rnd()*(nx-2),v=rnd()*(nz-2),k=(v|0)*nx+(u|0),d=abs(D[k]);if(d<40||d>720)continue;const slope=Math.hypot(H[k+1]-H[k],H[k+nx]-H[k])/CELL,x=x0+u*CELL,z=z0+v*CELL;if(slope>.8||rnd()>1.15-d/760||fbm(x/120+7,z/120,3)+.1*rnd()<.43)continue
   const y=field.at(x,z);if(y<LAKE.y+.4&&abs(y-LAKE.y)<1.2)continue
-  const c=Math.floor(x/300)+':'+Math.floor(z/300),kind=Math.floor(rnd()*6),h=SPRUCE[kind][0]*(.6+.6*rnd());if(!far.has(c))far.set(c,[]);far.get(c).push(M.compose(P.set(x,y-.4,z),Q.identity(),Z.set(.66*h,h,kind+1)).clone());got++}
+  const c=Math.floor(x/300)+':'+Math.floor(z/300),kind=Math.floor(rnd()*6),h=SPRUCE[kind][0]*(.6+.6*rnd());if(!far.has(c))far.set(c,[]);far.get(c).push(M.compose(P.set(x,y-.4,z),Q.identity(),Z.set(.66*h,h,kind+1)).clone());if(d<390)Wild.far(x,z,.16+.013*h,far.get(c),kind);got++}
  const mat=new T.ShaderMaterial({uniforms:{...uni,leaf:{value:trees}},alphaToCoverage:true,side:T.DoubleSide,
   vertexShader:`varying vec2 uvs;varying vec3 wp;varying float tone,up;void main(){vec3 b=instanceMatrix[3].xyz;vec2 sc=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));float k=floor(length(instanceMatrix[2].xyz)-.5);
   vec2 f=normalize(cameraPosition.xz-b.xz);float s=fract(b.x*.37+b.z*.71);wp=b+vec3(f.y,0.,-f.x)*position.x*sc.x+vec3(0.,(position.y+.5)*sc.y,0.);uvs=vec2((k+.5+position.x*(s>.5?.98:-.98))/6.,.602+uv.y*.396);tone=.80+.35*fract(s*7.3);up=uv.y;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
@@ -153,7 +163,9 @@ function*forest(){
   vec3 ray=wp-cameraPosition;float dist=length(ray);ray/=dist;float back=pow(max(dot(ray,sunDir),0.),3.);vec3 col=t.rgb*tone*(sunCol*(1.15+.9*back)*(.35+.65*up)+amb*(.5+.5*up));col=aerial(col,ray,dist,1500.)*expo;gl_FragColor=vec4(col,a);
   #include <colorspace_fragment>
   }`})
- for(const list of far.values()){const o=new T.InstancedMesh(new T.PlaneGeometry(1,1),mat,list.length);list.forEach((m,i)=>o.setMatrixAt(i,m));o.computeBoundingSphere();o.boundingSphere.radius+=14;o.matrixAutoUpdate=false;o.userData.reach=1500;o.userData.mirror=0;S.add(o)}}
+ for(const list of far.values()){const o=new T.InstancedMesh(new T.PlaneGeometry(1,1),mat,list.length);list.forEach((m,i)=>o.setMatrixAt(i,m));o.computeBoundingSphere();o.boundingSphere.radius+=14;o.matrixAutoUpdate=false;o.userData.reach=1500;o.userData.mirror=0;S.add(o);Wild.raised(list,o)}}
+// a whole tree of one kind, for the place around the car: [shape, material, material of its shadow]
+const timber=k=>[[FEW?card(k):near(k),needles(),new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:trees,alphaTest:.4,side:T.DoubleSide})]]
 // ---- boulders with snow on their backs ----
 function boulder(detail){
  const g=new T.IcosahedronGeometry(1,detail),q=g.attributes.position,v=new V;for(let i=0;i<q.count;i++){v.fromBufferAttribute(q,i).normalize();const n=.74+.42*fbm(v.x*1.7+3,v.y*1.7+v.z*2.3+5,3)+.12*noise(v.x*5+9,v.z*5+v.y*4);v.multiplyScalar(n);v.y*=.82;q.setXYZ(i,v.x,v.y,v.z)}
@@ -161,7 +173,7 @@ function boulder(detail){
  return g}
 function rocks(){
  const g=boulder(FEW?2:3);seedling=99
- const list=[],M=new T.Matrix4,Q=new T.Quaternion,field=Scenery.ground();const add=(d,s,z)=>{d=place(s,d);const y=spot.y+ground(d,s),h=abs(d)>16?y+(field.at(spot.x,spot.z)-y)*step(16,36,abs(d)):y;list.push(M.compose(new V(spot.x,h+z*.12,spot.z),Q.setFromEuler(new T.Euler(rnd()*.5-.25,rnd()*6.28,rnd()*.5-.25)),new V(z*(1+.5*rnd()),z*(.7+.5*rnd()),z)).clone())}
+ const list=[],M=new T.Matrix4,Q=new T.Quaternion,field=Scenery.ground();const add=(d,s,z)=>{d=place(s,d);const y=spot.y+ground(d,s),h=abs(d)>16?y+(field.at(spot.x,spot.z)-y)*step(16,36,abs(d)):y;list.push(M.compose(new V(spot.x,h+z*.12,spot.z),Q.setFromEuler(new T.Euler(rnd()*.5-.25,rnd()*6.28,rnd()*.5-.25)),new V(z*(1+.5*rnd()),z*(.7+.5*rnd()),z)).clone());if(z>.5)Wild.solid(spot.x,spot.z,z*.98,'stone')}
  for(let s=ROCKS[0]-30;s<ROCKS[1]+20;s+=4+rnd()*7){const r=rnd()<.5?-1:1,z=.6+2.5*rnd()**2;add(r*(HW+1.7+z*1.35+rnd()**2*20),s,z)}
  for(let s=60;s<L+60;s+=30+rnd()*44){if(s>LAKE.from-30&&s<LAKE.to+30)continue;const z=.5+1.3*rnd();add((rnd()<.5?-1:1)*(HW+2.2+z*1.35+rnd()*16),s,z)}
  for(let i=0;i<9;i++){const s=LAKE.from+20+i*27,z=.5+.9*rnd();let d=-20;while(inLake(d,s)>-2&&d>-120)d-=3;add(d,s,z)}
@@ -177,29 +189,32 @@ function marks(night,{half,shape,skip=()=>false,pole=0xe8542a,name}){
  const list=[],at=(m,u,h,turn=0)=>{place(m,u);return new T.Matrix4().makeRotationY(-angle(m)+turn).setPosition(spot.x,spot.y+h,spot.z)},e=new T.Euler,q=new T.Quaternion
  const put=(B,color,x,y,z,w,h,l,roll=0,tip=0)=>list.push([B.clone().multiply(new T.Matrix4().compose(new V(x,y,z),q.setFromEuler(e.set(tip,0,roll)),new V(w,h,l))),color])
  // poles every 24 m show where the road goes
- for(let m=10;m<L;m+=24)for(const r of [-1,1]){const u=r*(half+1.05),h=shape(u,m);if(skip(m))continue;const B=at(m,u,h);put(B,pole,0,.62,0,.07,1.35,.07);put(B,0xf4f6f8,0,1.06,0,.076,.17,.076);if(night)Night.spark(p(m,u,h+1.06),r>0?0xff5a2c:0xeaf2ff,.22)}
+ for(let m=10;m<L;m+=24)for(const r of [-1,1]){const u=r*(half+1.05),h=shape(u,m);if(skip(m))continue;const B=at(m,u,h),n=list.length,{x,y,z}=spot;put(B,pole,0,.62,0,.07,1.35,.07);put(B,0xf4f6f8,0,1.06,0,.076,.17,.076);Wild.frail(x,y+h,z,.05,list,n);if(night)Night.spark(p(m,u,h+1.06),r>0?0xff5a2c:0xeaf2ff,.22)}
  // arrows on the outside of every tight bend, pointing the way it goes
  const bend=m=>(angle(m+9)-angle(m-9))/18;for(let m=120,last=0;m<L-60;m+=3){const k=bend(m);if(abs(k)<.0138||abs(bend(m-3))>abs(k)||abs(bend(m+3))>abs(k)||m-last<40)continue;last=m
-  const r=-Math.sign(k);for(const j of [-10,0,10]){const u=r*(half+2.7),B=at(m+j,u,shape(u,m+j));put(B,0x8c939b,-.5,.5,.05,.07,1.5,.07);put(B,0x8c939b,.5,.5,.05,.07,1.5,.07);put(B,0x14181e,0,1.25,0,1.55,.9,.06)
-   for(const x of [-.36,.36])for(const v of [-1,1])put(B,0xffd21f,x,1.25+v*.165,.036,.50,.13,.012,-v*r*-.72)}}
- for(const m of [0,L]){const B=at(m,0,0);for(const r of [-1,1]){put(B,0x1b2029,r*6.35,2.7,0,.5,5.9,.5);put(B,0xe8542a,r*6.35,.7,0,.58,1.3,.58);put(B,0xf2f4f7,r*6.35,5.8,0,.7,.22,.7);if(night)Night.spark(p(m,r*6.35,5.2),0xffe0b0,1.5)}
+  const r=-Math.sign(k);for(const j of [-10,0,10]){const u=r*(half+2.7),h=shape(u,m+j),B=at(m+j,u,h),n=list.length,{x,y,z}=spot;put(B,0x8c939b,-.5,.5,.05,.07,1.5,.07);put(B,0x8c939b,.5,.5,.05,.07,1.5,.07);put(B,0x14181e,0,1.25,0,1.55,.9,.06)
+   for(const x of [-.36,.36])for(const v of [-1,1])put(B,0xffd21f,x,1.25+v*.165,.036,.50,.13,.012,-v*r*-.72);Wild.frail(x,y+h,z,.6,list,n)}}
+ for(const m of [0,L]){const B=at(m,0,0);for(const r of [-1,1]){place(m,r*6.35);Wild.solid(spot.x,spot.z,.35,'stone');put(B,0x1b2029,r*6.35,2.7,0,.5,5.9,.5);put(B,0xe8542a,r*6.35,.7,0,.58,1.3,.58);put(B,0xf2f4f7,r*6.35,5.8,0,.7,.22,.7);if(night)Night.spark(p(m,r*6.35,5.2),0xffe0b0,1.5)}
   put(B,0x1b2029,0,5.35,0,12.7,1.3,.4);put(B,0xf2f4f7,0,6.08,0,12.9,.18,.6);for(let i=0;i<24;i++)for(let j=0;j<2;j++)put(B,(i+j)%2?0xf5f5f2:0x15181e,(i-11.5)*.5125,4.32+j*.25,0,.512,.25,.41)
   banner(m,5.35,name,m?'FINISH':'START')}
  return {list,at,put}}
 function raise(list,skin){const o=new T.InstancedMesh(new T.BoxGeometry(),skin,list.length)
- list.forEach(([m,c],i)=>{o.setMatrixAt(i,m);o.setColorAt(i,new T.Color(c))});o.computeBoundingSphere();o.castShadow=o.receiveShadow=true;o.matrixAutoUpdate=false;o.userData.reach=9e9;o.userData.mirror=0;S.add(o)}
+ list.forEach(([m,c],i)=>{o.setMatrixAt(i,m);o.setColorAt(i,new T.Color(c))});o.computeBoundingSphere();o.castShadow=o.receiveShadow=true;o.matrixAutoUpdate=false;o.userData.reach=9e9;o.userData.mirror=0;S.add(o);Wild.raised(list,o)}
 function things(night){
  const {list,at,put}=marks(night,{half:HW,shape:ground,skip:m=>onLake(m)>.3&&m%48>24,name:'DRIVE X RALLY'})
  // log cabins: walls of beams, a steep roof, thick snow on it
- for(const [m,u,turn] of [[26,-15,.25],[52,17.5,-.3],[925,-19,.3],[1302,20,-.2],[2668,-17,.12],[3478,17,-.15],[3536,-18,.2],[3570,20,.1]]){const B=at(m,u,ground(u,m)-.35,turn)
+ for(const [m,u,turn] of [[26,-15,.25],[52,17.5,-.3],[925,-19,.3],[1302,20,-.2],[2668,-17,.12],[3478,17,-.15],[3536,-18,.2],[3570,20,.1]]){const B=at(m,u,ground(u,m)-.35,turn);Wild.house(spot.x,spot.z,3.3,2.75,-angle(m)+turn)
   for(let i=0;i<9;i++)for(const r of [-1,1]){put(B,[0x5a3f2b,0x664730,0x4e3726][i%3],0,.3+i*.3,r*2.5,6.5,.29,.3);put(B,[0x664730,0x5a3f2b][i%2],r*3,.4+i*.3,0,.3,.29,5.5)}put(B,0x33251a,0,1.5,0,5.8,2.9,4.8)
   for(const r of [-1,1])for(let i=0;i<5;i++)put(B,[0x5a3f2b,0x664730][i%2],0,3.05+i*.36,r*2.42,5.6-i*1.16,.37,.26)
   for(const r of [-1,1]){put(B,0x35261b,r*1.74,3.86,0,4.35,.14,6.7,-r*.56);put(B,0xf1f4f8,r*1.70,4.06,0,4.3,.30,6.8,-r*.56)}put(B,0x4a4c52,1.5,4.7,1.1,.6,1.5,.6);put(B,0xf1f4f8,1.5,5.5,1.1,.7,.16,.7)
   for(const z of [-2.7,2.7])for(const x of [-1.6,1.5]){put(B,0xd9cdb8,x,1.6,z,1.24,1.18,.08);if(night){const o=new V(x,1.6,z*1.025).applyMatrix4(B);Night.pane(o,1.02,.96,.08,angle(m)-turn,0xffbe6e);Night.spark(o,0xffa94d,1.0)}else put(B,0x223040,x,1.6,z*1.012,1.02,.96,.08)}}
  raise(list,dress(new T.MeshStandardMaterial({roughness:.75}),{key:'things',frag:'col*=.84+.30*fb(vAt.xz*3.+vAt.y*2.);col=mix(col,vec3(.86,.89,.94),smoothstep(.75,.95,nW.y));'}))}
 function*build(strip,night){
- LAKE.y=height((LAKE.from+LAKE.to)/2);yield*snowfield();lake();yield;yield*forest();yield;rocks();things(night)}
+ yield*snowfield();lake();yield;yield*forest();yield;rocks();things(night)}
 // how deep a car stands in the loose snow at the side: 0 on the road, 1 at the wall
 const deep=d=>step(3.45,5.1,abs(d))*(1-.7*onLake(s))
-return {kit:{dress,place,spot,snowfield,marks,raise,fbm,boulder,rnd:n=>{seedling=n;return rnd}},HW,CREST,noise,deep,LAKE,DARK,build,load,land,surf,ground,inLake,onLake,zone,icy,keep,get ready(){return here}}
+const strip=reader()
+// the lake lies as high as the road that crosses it. The hills around it need to know that before they are made.
+const level=()=>{const m=(LAKE.from+LAKE.to)/2,q=p(m,0),a=angle(m);Object.assign(LAKE,{x:q.x,z:q.z,sin:sin(a),cos:cos(a),y:height(m)})}
+return {level,strip,skin:ground_,timber,TALL:SPRUCE.map(q=>q[0]),ice:inLake,kit:{dress,place,spot,snowfield,reader,marks,raise,fbm,boulder,rnd:n=>{seedling=n;return rnd}},HW,CREST,noise,deep,LAKE,DARK,build,load,land,surf,ground,inLake,onLake,zone,icy,keep,get ready(){return here}}
 })()

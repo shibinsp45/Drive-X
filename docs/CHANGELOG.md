@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-31
+
+- Drive anywhere: in both rally stages the car may leave the road, over snow, hills, ice, between trees and through the tea gardens. An arrow and the distance show the way back; a tap or the key R puts the car back on the road.
+- Village roads: Free drive has a new choice, Where: On the road or Anywhere. With Anywhere the meadows, woods, shores and the village itself are open. On the road stays as it was, and stays the start setting.
+- Trees, rocks, houses and lamp posts stop the car; marker posts and signs fall over.
+- Against the clock, a short cut costs time.
+- Rally screen: one short call instead of a list, only when something is near, and the arrow of a bend stays until the bend is over; place and kilometres in one line; fewer panels.
+- Rally asks for another car when a low road car is chosen, with one tap to change. Those cars can still drive Village Mode. Levels 13 and 14 ask the same way.
+- New car: Mahindra Jeep, the open jeep of the villages, drawn for this game, with interior, door, light and card.
+- Garage: the names of the cars stand in the middle of their cards.
+- Larger choice buttons on phones. The first page also fits tall windows.
+- Fixed: the water of the lakes no longer shows through the shore.
+
 ## 2026-12-29, third update
 
 - Getting in: START begins beside the car. The door opens, you sit down, it falls shut, the engine starts. For all seven cars, with sound, SKIP, and a switch in Settings.

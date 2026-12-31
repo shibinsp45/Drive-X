@@ -1,10 +1,10 @@
 // node src/bake.mjs [car numbers] : works out, once, how much daylight reaches every point of the car models, inside and out, with one bounce.
-// Writes src/blobs/shade0.b64 (911 GT3), shade1 (M5), shade2 (911 Turbo S), shade3 (GT-R), shade4 (G 63), shade5 (the rally car) and shade6 (Defender): one byte for each vertex, in file order. Low 7 bits: light 0-127. Top bit: part of the steering wheel.
+// Writes src/blobs/shade0.b64 (911 GT3), shade1 (M5), shade2 (911 Turbo S), shade3 (GT-R), shade4 (G 63), shade5 (the rally car), shade6 (Defender) and shade7 (village jeep): one byte for each vertex, in file order. Low 7 bits: light 0-127. Top bit: part of the steering wheel.
 import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url'; import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads'; import os from 'node:os'; import {Unpack} from './pack.mjs';
 const here = fileURLToPath(import.meta.url), blobs = path.join(path.dirname(here), 'blobs');
 // The points are shared out over the processor cores; after each round everyone gets everyone's results.
-const NAMES = ['911 GT3', 'M5', '911 Turbo S', 'GT-R', 'G 63', 'Rally 31', 'Defender'], LONG = [4.575, 4.9, 4.534, 4.7, 4.72, 4.029, 4.775]; // metres, as in src/game.html
-if (isMainThread) for (const car of process.argv.length > 2 ? process.argv.slice(2).map(Number) : [0, 1, 2, 3, 4, 5, 6]) await new Promise((done, fail) => { const N = Math.max(2, Math.min(7, os.cpus().length - 1)), crew = Array.from({length: N}, (_, me) => new Worker(here, {workerData: {car, me, N}})); let got = [], left = N;
+const NAMES = ['911 GT3', 'M5', '911 Turbo S', 'GT-R', 'G 63', 'Rally 31', 'Defender', 'Village jeep'], LONG = [4.575, 4.9, 4.534, 4.7, 4.72, 4.029, 4.775, 3.791]; // metres, as in src/game.html
+if (isMainThread) for (const car of process.argv.length > 2 ? process.argv.slice(2).map(Number) : [0, 1, 2, 3, 4, 5, 6, 7]) await new Promise((done, fail) => { const N = Math.max(2, Math.min(7, os.cpus().length - 1)), crew = Array.from({length: N}, (_, me) => new Worker(here, {workerData: {car, me, N}})); let got = [], left = N;
   for (const w of crew) { w.on('error', fail); w.on('exit', () => { if (!--left) done(); }); w.on('message', m => { got[m.me] = m.part; if (got.filter(Boolean).length < N) return; const all = new Float32Array(got.reduce((a, p) => a + p.length, 0)); got.forEach((p, k) => p.forEach((e, i) => { all[i * N + k] = e; })); got = []; crew.forEach(c => c.postMessage(all)); }); } });
 else {
 const {car, me, N: crew} = workerData, t0 = Date.now(), b = Buffer.from(await Unpack.model(new Uint8Array(Buffer.from(fs.readFileSync(path.join(blobs, 'car' + car + '.b64'), 'utf8'), 'base64'))));

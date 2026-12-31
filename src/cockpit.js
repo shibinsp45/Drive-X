@@ -15,7 +15,7 @@ function nav(c,X,Y,W,H,col){
  if(garage){ // no road yet: the screen greets
   c.save();c.beginPath();c.rect(X,Y,W,H);c.clip();const g=c.createLinearGradient(0,Y,0,Y+H);g.addColorStop(0,'#101a26');g.addColorStop(1,'#060a10');c.fillStyle=g;c.fillRect(X,Y,W,H);c.textAlign='left';c.textBaseline='alphabetic';c.font='italic 900 '+Math.round(H*.27)+'px Race';const a=c.measureText('DRIVE ').width,b=c.measureText('X').width,x=X+(W-a-b)/2,y=Y+H*.56;c.fillStyle='#fff';c.fillText('DRIVE',x,y);c.fillStyle='#daff39';c.fillText('X',x+a,y)
   c.textAlign='center';c.font='600 '+Math.round(H*.082)+'px Road';c.fillStyle='#b4c6d8';c.fillText(playerName?'Welcome, '+playerName:'Welcome',X+W/2,Y+H*.73,W*.86);c.fillStyle=col;c.fillRect(X+W/2-H*.13,Y+H*.83,H*.26,Math.max(2,H*.014));c.restore();return}
- const night=Night.level,[land,hill,valley]=LAND[courseId],E=62,F=H*.90,up=Y+H*.17,cw=W*.36,L0=TOUCH?X+W-cw+10*H/206:X+12*H/206,cx=X+W*(TOUCH?.345:.655),a=angle(s),me=p(s,0),cs=cos(a),sn=sin(a),reach=230+v*3.2
+ const night=Night.level,[land,hill,valley]=LAND[courseId],E=62,F=H*.90,up=Y+H*.17,cw=W*.36,L0=TOUCH?X+W-cw+10*H/206:X+12*H/206,cx=X+W*(TOUCH?.345:.655),a=angle(s)+Wild.turn,me=p(s,Wild.loose?w:0),cs=cos(a),sn=sin(a),reach=230+v*3.2
  const at=(d,off,high=0)=>{const q=p(d,off).sub(me),r=q.x*cs+q.z*sn,f=q.x*sn-q.z*cs,D=Math.max(9,f+E);return [cx+F*r/D,up+F*(43-high)/D,D]}
  c.save();c.beginPath();c.rect(X,Y,W,H);c.clip()
  let g=c.createLinearGradient(0,up,0,Y+H);g.addColorStop(0,'#0c1319');g.addColorStop(.14,land);g.addColorStop(1,land);c.fillStyle=g;c.fillRect(X,Y,W,H)
@@ -31,14 +31,17 @@ function nav(c,X,Y,W,H,col){
  const spot=(d,x,fill,big)=>{if(d-s<-40||d-s>reach)return;const [px,py,D]=at(d,x,.8),r=Math.max(2.4,F*big/D);c.beginPath();c.ellipse(px,py,r,r*.72,0,0,2*PI);c.fillStyle=fill;c.fill();c.lineWidth=Math.max(1,r*.25);c.strokeStyle='#05080bcc';c.stroke()}
  for(const b of Jam.list)spot(b.d,b.x,'#f3f6f8',1.45);if(raceMode)for(const b of rivals)if(!b.finished)spot(b.d,b.x,'#ff7946',1.8)
  if(Signal.on&&Signal.line-s>-20&&Signal.line-s<reach){const [x0,y0]=at(Signal.line,half+3),[x1,y1,D]=at(Signal.line,half+3,9);c.strokeStyle='#05080b';c.lineWidth=Math.max(1.5,F*.8/D);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.beginPath();c.arc(x1,y1,Math.max(4,F*2.6/D),0,2*PI);c.fillStyle={red:'#ff3f2c',amber:'#ffb52e',green:'#2fd58a'}[Signal.state];c.fill();c.lineWidth=2;c.stroke()}
+ // off the road: the straight way back to it
+ if(Wild.loose){const [x0,y0]=at(s,w,.5),[x1,y1]=at(s,0,.5);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.setLineDash([H*.03,H*.03]);c.strokeStyle='#daff39';c.lineWidth=H*.018;c.stroke();c.setLineDash([])}
  // you
- const [mx,my]=at(s,w,.5),z=H*.075;c.save();c.translate(mx,my);c.scale(1,.80);c.rotate(yaw);c.beginPath();c.moveTo(0,-z*1.15);c.lineTo(-z*.80,z*.85);c.lineTo(0,z*.45);c.lineTo(z*.80,z*.85);c.closePath();c.fillStyle='#fff';c.shadowColor='#000';c.shadowBlur=z*.5;c.fill();c.restore()
+ const [mx,my]=at(s,w,.5),z=H*.075;c.save();c.translate(mx,my);c.scale(1,.80);c.rotate(yaw-Wild.turn);c.beginPath();c.moveTo(0,-z*1.15);c.lineTo(-z*.80,z*.85);c.lineTo(0,z*.45);c.lineTo(z*.80,z*.85);c.closePath();c.fillStyle='#fff';c.shadowColor='#000';c.shadowBlur=z*.5;c.fill();c.restore()
  // dusk and night make the map darker, as in a real car
  if(night>.02){c.fillStyle='rgba(4,8,18,'+(.42*night).toFixed(2)+')';c.fillRect(X,Y,W,H);const [qx,qy]=at(s,w,.5);const m=c.createRadialGradient(qx,qy,0,qx,qy,H*.5);m.addColorStop(0,'rgba(255,240,200,'+(.20*night).toFixed(2)+')');m.addColorStop(1,'rgba(255,240,200,0)');c.fillStyle=m;c.fillRect(X,Y,W,H)}
  // the card: next bend, road, how far
  const u=H/206,edge=TOUCH?X+W:X;g=c.createLinearGradient(edge,0,TOUCH?edge-cw*1.12:edge+cw*1.12,0);g.addColorStop(0,'#070b10f5');g.addColorStop(.82,'#070b10e0');g.addColorStop(1,'#070b1000');c.fillStyle=g;c.fillRect(TOUCH?X+W-cw*1.12:X,Y,cw*1.12,H)
  const n=garage?null:bendAhead(),hint=Signal.note(),far=n?Math.round(n.dist/10)*10:0
  if(hint){c.beginPath();c.arc(L0+21*u,Y+42*u,15*u,0,2*PI);c.fillStyle=hint.kind==='go'?'#2fd58a':'#ff3f2c';c.fill();text(c,hint.kind==='go'?'Go':Signal.left?Math.ceil(Signal.left)+' s':Math.max(0,Math.round(Signal.line-s-2))+' m',L0+48*u,Y+54*u,34*u,INK,'Road','left')}
+ else if(Wild.loose&&!garage){c.save();c.translate(L0+20*u,Y+42*u);c.rotate(Wild.way);arrow(c,0,0,22*u,0,false,'#daff39');c.restore();text(c,Math.round(Wild.metres()/5)*5+' m',L0+52*u,Y+54*u,34*u,INK,'Road','left')}
  else{arrow(c,L0+20*u,Y+42*u,22*u,n?n.dir:0,n&&n.tight,n&&n.fast?'#ff8a5c':INK);text(c,n?(far?far+' m':'Now'):'Ahead',L0+52*u,Y+54*u,(n?34:26)*u,INK,'Road','left')}
  text(c,courseNames[courseId],L0,Y+98*u,21*u,INK,'Road','left',cw-14*u)
  text(c,((loops()?roamed+Math.max(0,s):Math.max(0,finishAt()-s))/1000).toFixed(1)+(loops()?' km driven':' km to go'),L0,Y+124*u,17*u,DIM,'Road','left',cw-14*u)
@@ -70,7 +73,16 @@ const FACE={
  // Defender: plain round dials with green light behind them
  6(c,W,H){c.fillStyle='#0a0c0b';c.fillRect(0,0,W,H);const col='#e8f3e6',o={a:-2.30,b:2.30,n:8,minor:'#9fb49d',size:.19,skip:2,label:k=>k*20},r=H*.45,y=H*.51;round(c,W*.135,y,r);dial(c,W*.135,y,r*.96,o);needle(c,W*.135,y,r*.93,o,sweep(v*3.6,160)/20,'#ff6a2a');text(c,kmh(),W*.135,y+r*.60,26,col)
   round(c,W*.405,y,r*.92);const q=REVS(6,5);dial(c,W*.405,y,r*.88,{...q,minor:'#9fb49d',size:.19});needle(c,W*.405,y,r*.85,q,sweep(rpm,6000)/1000,'#ff6a2a');text(c,'x1000',W*.405,y+r*.55,15,'#9fb49d')
-  const small=(x,k,word)=>{const R=H*.30,Y=H*.44;round(c,x,Y,R);const w={a:-1.2,b:1.2,n:4,minor:'#9fb49d',size:.2,skip:9,label:()=>''};dial(c,x,Y,R*.94,w);needle(c,x,Y,R*.9,w,k*4,'#ff6a2a');text(c,word,x,H*.94,17,'#9fb49d')};small(W*.655,.78-Math.min(.6,t/2400),'FUEL');small(W*.875,.30+.2*Math.min(1,t/120),'TEMP');text(c,reverse?'R':gear,W*.765,H*.30,34,col)}}
+  const small=(x,k,word)=>{const R=H*.30,Y=H*.44;round(c,x,Y,R);const w={a:-1.2,b:1.2,n:4,minor:'#9fb49d',size:.2,skip:9,label:()=>''};dial(c,x,Y,R*.94,w);needle(c,x,Y,R*.9,w,k*4,'#ff6a2a');text(c,word,x,H*.94,17,'#9fb49d')};small(W*.655,.78-Math.min(.6,t/2400),'FUEL');small(W*.875,.30+.2*Math.min(1,t/120),'TEMP');text(c,reverse?'R':gear,W*.765,H*.30,34,col)},
+ // village jeep: white dials with dark figures, each behind its own ring; between them the steel of the dashboard is seen
+ 7(c,W,H){c.clearRect(0,0,W,H);const m=W/.392,col='#1c1f1a',at=(x,y,r)=>[W/2+(x-.265)*m,H/2-(y+.008)*m,r*m],face=(X,Y,R)=>{c.beginPath();c.arc(X,Y,R,0,2*PI);const g=c.createRadialGradient(X,Y-R*.2,R*.2,X,Y,R),n=clamp(Night.level*1.4,0,1),t=(a,b)=>Math.round(a+(b-a)*n);g.addColorStop(0,`rgb(${t(236,150)},${t(232,142)},${t(214,104)})`);g.addColorStop(1,`rgb(${t(206,92)},${t(201,84)},${t(182,58)})`);c.fillStyle=g;c.fill()}
+  const scale=(X,Y,R,o)=>{const an=k=>o.a+(o.b-o.a)*k/o.n;if(o.red!==undefined){c.beginPath();c.arc(X,Y,R*.90,an(o.red)-PI/2,an(o.n)-PI/2);c.strokeStyle='#b8261c';c.lineWidth=R*.07;c.stroke()}c.strokeStyle=col;for(let k=0;k<=o.n*o.fine;k++){const big=k%o.fine===0,a=an(k/o.fine);c.beginPath();c.moveTo(X+sin(a)*R*.94,Y-cos(a)*R*.94);c.lineTo(X+sin(a)*R*(big?.78:.86),Y-cos(a)*R*(big?.78:.86));c.lineWidth=R*(big?.034:.016);c.stroke()}
+   c.textBaseline='middle';for(let k=0;k<=o.n;k++)if(o.label&&k%(o.skip||1)===0){const a=an(k);text(c,o.label(k),X+sin(a)*R*.60,Y-cos(a)*R*.60,R*.20,col)}c.textBaseline='alphabetic'}
+  const hand=(X,Y,R,o,k)=>{needle(c,X,Y,R*.96,o,k,'#a81d12');c.beginPath();c.arc(X,Y,R*.10,0,2*PI);c.fillStyle='#1a1b18';c.fill()}
+  {const [X,Y,R]=at(.275,-.008,.0515),o={a:-2.30,b:2.30,n:7,fine:4,label:k=>k*20};face(X,Y,R);scale(X,Y,R,o);text(c,'km/h',X,Y-R*.22,R*.15,'#5a5c50');c.fillStyle='#17180f';c.beginPath();c.roundRect(X-R*.32,Y+R*.44,R*.64,R*.25,R*.04);c.fill();text(c,kmh(),X,Y+R*.64,R*.23,'#f2eed8');hand(X,Y,R,o,sweep(v*3.6,140)/20)}
+  {const [X,Y,R]=at(.385,-.008,.0515),o={a:-2.30,b:2.30,n:5,fine:5,red:4.5,label:k=>k*10};face(X,Y,R);scale(X,Y,R,o);text(c,'x100 rpm',X,Y-R*.22,R*.14,'#5a5c50');text(c,reverse?'R':gear,X,Y+R*.66,R*.34,col);hand(X,Y,R,o,sweep(rpm,5000)/1000)}
+  const small=(x,y,k,word,lo,hi,red)=>{const [X,Y,R]=at(x,y,.0268),o={a:-1.15,b:1.15,n:4,fine:2,red};face(X,Y,R);scale(X,Y,R,o);text(c,lo,X-R*.52,Y+R*.10,R*.24,col);text(c,hi,X+R*.52,Y+R*.10,R*.24,col);text(c,word,X,Y+R*.64,R*.28,col);hand(X,Y,R,o,k*4)}
+  small(.1865,.0245,.80-Math.min(.6,t/2400),'FUEL','E','F');small(.1865,-.0405,.28+.22*Math.min(1,t/120),'TEMP','C','H',3.4);small(.1245,.0245,.34+.36*clamp(rpm/3600,0,1),'OIL','0','6');small(.1245,-.0405,.5+.14*clamp(rpm/2600,0,1),'AMP','−','+')}}
 const nitroLeft=()=>nitro
 // ---- the projection on the windscreen ----
 let plate=null,ink=null,shown=0
@@ -97,14 +109,21 @@ function make(i){
   const h=what==='dials'?246:256,W=Math.round(h*size[0]/size[1]),y=what==='dials'?0:256;kit[what]=[W,h];Cars.panel(root,[at,n,size],lit,[0,1-(y+h)/512,W/1024,h/512])}
  kit.draw=c=>{c.save();c.beginPath();c.rect(0,0,...kit.dials);c.clip();FACE[i](c,...kit.dials);c.restore();nav(c,0,256,...kit.map,mark(i,Cabin.PLAN[i].accent))}
  root.visible=false;car.add(root);Cars.cabins[i]=kit;return kits[i]=kit}
-// The Defender has its own dashboard; it only needs live dials and a navigation unit, and doors and roof that can be seen from inside
-function fitOut(){
+// The Defender and the jeep have their own dashboard; they only need live dials and a navigation unit, and the Defender doors and roof that can be seen from inside
+function fitOut(i){if(i===7){jeep();return}
  const P={...Cabin.PLAN[4],floor:.55,foot:[1.25],accent:0xffb35c,roof:0x9a9c98},b=Cabin.bench(P),root=new T.Group,mapAt=Cabin.screen(b,[.140,1.262,-.858],.208,.120,.42,-.16,.026);for(const r of [-1,1])b.add('red',Cabin.slab(.012,.036,.020,.004),[.140+r*.112*cos(.42),1.262,-.858-r*.112*sin(.42)],[0,.42,0]);b.add('metal',Cabin.pipe([[.13,1.30,-.97],[.135,1.285,-.92],[.140,1.262,-.875]],.012));b.finish(root)
  const cv=document.createElement('canvas');cv.width=1024;cv.height=512;const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;tx.minFilter=T.LinearFilter;tx.generateMipmaps=false;const lit=new T.MeshBasicMaterial({map:tx,toneMapped:false}),W=Math.round(256*208/120),D=Math.round(200*.366/.094)
  Cars.panel(root,mapAt,lit,[0,0,W/1024,.5]);Cars.panel(root,[[.538,1.176,-1.052],[.287,.0,.958],[.366,.094]],lit,[0,1-200/512,D/1024,200/512])
  const k=Cars.cabins[6]??={};Object.assign(k,{root,tx,board:cv.getContext('2d'),draw:c=>{c.save();c.beginPath();c.rect(0,0,D,200);c.clip();FACE[6](c,D,200);c.restore();nav(c,0,256,W,256,mark(6,0xffb35c))}});root.visible=false;car.add(root);kits[6]=k
  // the inside of the body panels
  line(6,/X_CarPaint|Ext_Dark/,0x55585a,.22)}
+// In the jeep the map stands on a bracket that is screwed to the dashboard, beside the wheel
+function jeep(){
+ const b=Cabin.bench({...Cabin.PLAN[4],accent:0xffb35c}),root=new T.Group,X=.012,Y=1.222,Z=-.405,yaw=.40,[MW,MH]=[.196,.112],mapAt=Cabin.screen(b,[X,Y,Z],MW,MH,yaw,-.16,.024),cv=document.createElement('canvas'),A=720,B=246,W=Math.round(256*MW/MH)
+ b.add('metal',Cabin.pipe([[X-.012,1.118,-.500],[X-.012,1.150,-.490],[X-.010,1.195,-.452],[X-.004,Y,Z-.018]],.0075));b.add('metal',Cabin.slab(.052,.040,.010,.006,.002),[X-.012,1.106,-.494],[-.20,0,0]);for(const q of [-1,1])b.add('chrome',Cabin.knob(.0045,.004,8),[X-.012+q*.018,1.106,-.488],[-.20,0,0]);b.add('plastic',Cabin.knob(.017,.022,18),[X-.006,Y-.004,Z-.026],[-.16,yaw,0]);b.finish(root)
+ cv.width=1024;cv.height=512;const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;tx.minFilter=T.LinearFilter;tx.generateMipmaps=false;tx.anisotropy=4;const lit=new T.MeshBasicMaterial({map:tx,toneMapped:false}),dials=new T.MeshBasicMaterial({map:tx,transparent:true})
+ Cars.panel(root,mapAt,lit,[0,0,W/1024,.5]);Cars.panel(root,[[.265,1.0355,-.4502],[0,.1987,.980],[.392,.134]],dials,[0,1-B/512,A/1024,B/512])
+ const k=Cars.cabins[7]??={};Object.assign(k,{root,tx,board:cv.getContext('2d'),draw:c=>{c.save();c.beginPath();c.rect(0,0,A,B);c.clip();FACE[7](c,A,B);c.restore();nav(c,0,256,W,256,mark(7,0xffb35c))}});root.visible=false;car.add(root);kits[7]=k}
 // The body panels of a car, seen from behind them: a material of their own, on the same points
 function line(i,which,color,shade,part){
  const m=new T.MeshStandardMaterial({color,roughness:.85,metalness:0,side:T.BackSide,envMap:probeMap.texture,envMapIntensity:1});Cars.cabinCoat(m,.6);const list=[]
@@ -118,7 +137,7 @@ const hollow=[]
 function open(i){if(i!==5)return;imports[i].traverse(o=>{if(!o.isMesh||!/X_CarPaint|DarkGlass|Ext_/.test(o.material.name)||!o.geometry.index)return;const g=o.geometry,q=g.attributes.position,ix=g.index,keep=[],m=(n,f)=>(q[f](ix.getX(n))+q[f](ix.getX(n+1))+q[f](ix.getX(n+2)))/3,shell=[]
  for(let k=0;k<ix.count;k+=3){const x=abs(m(k,'getX')),y=m(k,'getY'),z=m(k,'getZ');if(!(z>-.80&&z<1.74&&y>.25&&(y>.965?x<.80:x<.70)))keep.push(ix.getX(k),ix.getX(k+1),ix.getX(k+2));if(!(z>-.80&&z<1.74&&y>.25&&y<.965&&x<.70))shell.push(ix.getX(k),ix.getX(k+1),ix.getX(k+2))}
  if(keep.length===ix.count)return;const h=new T.BufferGeometry;for(const n in g.attributes)h.setAttribute(n,g.attributes[n]);h.setIndex(keep);h.boundingSphere=g.boundingSphere;const u=new T.BufferGeometry;for(const n in g.attributes)u.setAttribute(n,g.attributes[n]);u.setIndex(shell);u.boundingSphere=g.boundingSphere;hollow.push([o,g,h,u])})}
-function ready(i){if(!plate)beamer();if(kits[i]||i<3||!imports[i])return;own(i)?make(i):fitOut();open(i)}
+function ready(i){if(!plate)beamer();if(kits[i]||i<3||!imports[i])return;own(i)?make(i):fitOut(i);open(i)}
 let was=false,clear
 // from: somebody looks into the car from outside, through the windows or the open door. The body stays whole then, and the dark glass is glass.
 function show(on,from=false){

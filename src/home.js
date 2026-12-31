@@ -4,7 +4,7 @@ const MODES=Career.MODES
 const pic=(name,night)=>'view'+name+(night?'n':'d')
 const cross='<svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 5l14 14M19 5 5 19"/></svg>'
 // The same way out on every page: a plate with a cross
-for(const [id,word] of [['specClose','CLOSE'],['dismiss','CLOSE'],['roundShut','CLOSE'],['setShut','CLOSE'],['saveLook','DONE']]){const b=$(id);b.classList.add('exit');b.innerHTML=(id==='saveLook'?'<svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 13l5.500 5.500L20 6.500"/></svg>':cross)+'<span>'+word+'</span>'}
+for(const [id,word] of [['specClose','CLOSE'],['dismiss','CLOSE'],['roundShut','CLOSE'],['setShut','CLOSE'],['swapShut','CLOSE'],['saveLook','DONE']]){const b=$(id);b.classList.add('exit');b.innerHTML=(id==='saveLook'?'<svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 13l5.500 5.500L20 6.500"/></svg>':cross)+'<span>'+word+'</span>'}
 let drawn=''
 function draw(){
  const here=Career.world,W=Career.WORLDS,now=[here,...W.map((_,i)=>Career.setup(i).join())].join('|')
@@ -21,7 +21,8 @@ const BARS=[['Top speed',c=>part(c.power,60,245)],['Acceleration',c=>part(c.laun
 function cars_(){
  const c=cars[choice];$('bars').innerHTML=BARS.map(([name,f])=>{const n=f(c);return '<div><span>'+name+'</span><i role=img aria-label="'+n+' of 100"><u style="width:'+n+'%"></u></i></div>'}).join('')
  if(!$('lineup').children.length)cars.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<img alt="" draggable=false src="'+Files.address('car-'+i)+'"><span>'+q.name+'</span>';b.onclick=()=>choose(i);$('lineup').append(b)})
- ;[...$('lineup').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===choice);if(i===choice&&b.offsetParent){const r=$('lineup');if(b.offsetLeft<r.scrollLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2}})}
+ const dirt=Fits.rough()
+ ;[...$('lineup').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===choice);b.classList.toggle('unfit',dirt&&!Fits.car(i));b.title=dirt&&!Fits.car(i)?'Not made for Rally':'';if(i===choice&&b.offsetParent){const r=$('lineup');if(b.offsetLeft<r.scrollLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2}})}
 // ---- settings ----
 const VIEWS=[[0,'Chase'],[1,'Cockpit'],[2,'Hood'],[3,'Bumper']]
 const SETS=[
@@ -37,6 +38,24 @@ function sheet(){
 function open(){sheet();$('setName').textContent=playerName?'DRIVER: '+playerName.toUpperCase():'DRIVER NAME';$('settings').showModal();$('settings').scrollTop=0}
 $('setOpen').onclick=$('setPause').onclick=open;$('setShut').onclick=()=>$('settings').close()
 for(const [id,f] of [['setPads',()=>openControls()],['setName',()=>openProfile(2,true)],['setPlate',()=>openProfile(3,true)],['setHelp',()=>openHelp()]])$(id).onclick=()=>{$('settings').close();if(id!=='setHelp'&&!garage)$('menu').close();f()}
-for(const d of ['settings','specs','support'])$(d).addEventListener('click',e=>{if(e.target===$(d)){const r=$(d).getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$(d).close()}}) // a click beside it closes it as well
+for(const d of ['settings','specs','support','swap'])$(d).addEventListener('click',e=>{if(e.target===$(d)){const r=$(d).getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$(d).close()}}) // a click beside it closes it as well
 return {draw,cars:cars_,open,SETS}
+})()
+// ---- not every car fits every way to play: Rally needs a car that is made for stones, mud and snow. A low road car gets a word under its name,
+// and START, GET IN and the levels on snow ask for another car first: one tap changes it and goes on. ----
+const Fits=(()=>{
+const car=i=>cars[i].snow>=.8,rough=()=>(Career.where==='levels'?LEVELS[Career.pick].road:+$('course').value)>4
+let then=null
+const wrong=()=>rough()&&!car(choice)
+function draw(){const on=garage&&wrong(),b=$('unfit');b.hidden=!on;if(on)b.querySelector('b').textContent='Not made for Rally'}
+// true: this car cannot start here, the driver is being asked
+function ask(go){
+ if(!wrong())return false
+ then=go||null;seatWarm=false;const c=cars[choice],level=Career.where==='levels'
+ $('swapSay').textContent='The '+c.name+' sits too low for stones, mud and snow. '+(go?'Take one of these to start:':'These cars are made for it:')
+ const box=$('swapCars');box.innerHTML='';cars.forEach((q,i)=>{if(!car(i))return;const b=document.createElement('button');b.type='button';b.innerHTML='<img alt="" draggable=false src="'+Files.address('car-'+i)+'"><span>'+q.name+'</span>';b.onclick=()=>done(()=>choose(i));box.append(b)})
+ $('swapStay').hidden=level;$('swapStay').innerHTML='Keep the '+c.name+' and drive <b>Village Mode</b>';$('swap').showModal();box.firstChild.focus({preventScroll:true});return true}
+function done(change){const go=then;then=null;$('swap').close();change();Career.page(Career.where);if(go)go()}
+$('swapStay').onclick=()=>done(()=>Career.enter(1));$('swapShut').onclick=()=>$('swap').close();$('swap').addEventListener('close',()=>{then=null});$('unfit').onclick=()=>ask()
+return {car,rough,wrong,draw,ask}
 })()

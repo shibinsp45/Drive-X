@@ -15,7 +15,7 @@ const where=()=>BESTWAIT+[now?now.key:'free',courseId,...(now?[choice]:[])].join
 function begin(){
  const m=+$('mode').value;now=(Career.live<0||m===10)&&BOOK[m]||null;free=roam;points=streak=run=passed=idle=lead=side=0;clean=true;fuse=FUSE;armed=false;over=null;ending=0;won=fresh=false;seen=0
  record=0;try{record=+localStorage[where()]||0}catch{}
- finish(null);Jam.begin(now?(now.key==='rally'?0:now.key==='breakaway'?1:2):roam?+$('crowd').value:0);$('pops').innerHTML='';$('tally').hidden=true;Rally.begin()}
+ finish(null);Jam.begin(now?(now.key==='rally'?0:now.key==='breakaway'?1:2):roam?+$('crowd').value:0);$('pops').innerHTML='';$('tally').hidden=true;Rally.begin();Wild.begin()}
 // A car is behind you. gap: how much air was left between the two, in metres
 function pass(gap,on){
  if(ending||over)return

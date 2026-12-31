@@ -8,6 +8,8 @@ Same day      logo → home
 Run           home → way to play → START → walk to the car, door, seat, engine (SKIP at any time) → 3 2 1 GO
 Other road    home → press the chosen way again → ROAD (road, time) or RACE (kind, traffic, level, laps) → START
 Sit inside    home or garage → GET IN → look around → START ENGINE, or GET OUT
+Rally, road car   "Not made for Rally" under its name → START → four cars that fit (one tap: change and begin), or keep it and drive Village Mode
+Anywhere      home → Village Mode again → RACE → Free drive → Where: Anywhere → START → leave the road → arrow and metres → road, tap or R
 Career        Levels → START; afterwards home shows the player's own choices again
 Car           home → its name, or Garage → choose, details, 360°, paint
 After a race  finish film → result → next level, again, change car, dashboard
@@ -24,5 +26,7 @@ After a race  finish film → result → next level, again, change car, dashboar
 - **Slow device:** sharpness goes down first, then the detail of the picture. Under Settings the player can decide it alone.
 - **While driving:** swipe up is nitro, a finger held in a bend is a drift, a sideways swipe swings the camera, two fingers zoom. The four are told apart by direction, speed and number of fingers.
 - **Choosing how to steer:** on the driver page before the first drive, or later under Controls, where each choice shows at once. If a phone cannot feel tilt or the player says no, arrows appear.
+- **Off the road:** the player is never lost. The arrow turns towards the road, the distance counts down, one tap ends the trip. Nothing is taken away in Free drive; against the clock a short cut costs the time it saved.
+- **A car that does not fit:** it is said before START, not after loading. The question always holds a way forward with one tap.
 - **Losing in a mode:** the reason stands first ("Shattered. You touched the barrier"), then the result and RESTART.
 - **Back gesture:** pauses, never leaves.

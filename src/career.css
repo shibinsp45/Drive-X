@@ -121,7 +121,7 @@ body.selecting #topMid{display:none}
 .picks{position:sticky;bottom:calc(-1px - var(--under,0px));z-index:1;margin:0 -6px;padding:1px 6px calc(5px + var(--under,0px));background:#0a111cf5;box-shadow:0 -9px 12px -5px #0a111cd9}
 #shop[data-page=mode] #levels{grid-template-columns:repeat(2,minmax(0,1fr))}#shop[data-page=mode] #levels .kind{grid-template-columns:clamp(24px,2.1vw,42px) 1fr;gap:1px clamp(7px,.7vw,14px);padding:clamp(8px,.72vw,14px) clamp(7px,.7vw,13px);align-content:center}#shop[data-page=mode] #levels .kind span{line-height:1.2}
 @media(max-width:760px){.pickRow{grid-template-columns:4em 1fr;gap:5px;letter-spacing:.06em}.pickRow div{gap:3px}#shop .pickRow button{flex:1 1 auto;font-size:11.5px;letter-spacing:0}}
-@media(max-height:520px),(max-width:980px){.pickRow{margin-top:5px}#shop .pickRow button{padding:.62em .2em}#shop[data-page=mode] #levels .kind{padding:6px 7px!important}#shop[data-page=mode] #levels .kind strong{font-size:17px}#shop[data-page=mode] #levels{gap:5px}}
+@media(max-height:520px),(max-width:980px){.pickRow{margin-top:5px}#shop .pickRow button{padding:.3em .2em;min-height:clamp(29px,9.4vh,44px)}#shop[data-page=mode] #levels .kind{padding:6px 7px!important}#shop[data-page=mode] #levels .kind strong{font-size:17px}#shop[data-page=mode] #levels{gap:5px}}
 /* the finish */
 body.finale :is(aside,#topMid,#standings,#guide,#drivePad,#count,#toast,nav,header){display:none!important}
 #finale{position:fixed;inset:0;z-index:3;pointer-events:none;color:#fff;overflow:hidden}#finale[hidden]{display:none}
@@ -158,12 +158,13 @@ body.finale :is(aside,#topMid,#standings,#guide,#drivePad,#count,#toast,nav,head
 
 /* a car that is still on its way */
 #carWait{display:flex;align-items:center;gap:.7em;margin:.5em 0 .7em;font:600 clamp(12px,1vw,19px) Road;letter-spacing:.1em;color:var(--y)}#carWait[hidden]{display:none}#carWait::before{content:'';flex:none;width:1em;height:1em;border:2px solid #daff3940;border-top-color:var(--y);border-radius:50%;animation:carWait .8s linear infinite}html.nonet #carWait::after{content:'WAITING FOR THE NETWORK';color:var(--ice)}@keyframes carWait{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#carWait::before{animation-duration:3s}}
-/* The co-driver's calls: the next one large with its distance, two more behind it */
-#notes{display:flex;align-items:stretch;gap:6px;margin-top:.5vh;font:600 clamp(11px,min(.9vw,2.1vh),15px)/1.1 Road;letter-spacing:.06em;color:#fff}#notes[hidden]{display:none}
-#notes .call,#notes .then{display:grid;align-items:center;background:#08121fd9;border-radius:4px}
-#notes .call{grid-template-columns:auto auto;column-gap:.7em;padding:.5em .95em .5em .7em;border-left:4px solid var(--y)}
-#notes .call svg{grid-row:1/3;width:clamp(26px,min(2.7vw,6vh),44px);color:var(--y)}#notes strong{font:italic 900 clamp(16px,min(1.55vw,3.7vh),27px)/1 Race;letter-spacing:.01em;white-space:nowrap}
-#notes .call span{color:#cfe0f2;font-variant-numeric:tabular-nums;white-space:nowrap}
-#notes .then{justify-items:center;align-content:center;gap:.25em;padding:.35em .7em;opacity:.86;min-width:4.6em}#notes .then+.then{opacity:.62}#notes .then svg{width:clamp(17px,min(1.5vw,3.4vh),25px)}#notes .then span{font-size:.82em;white-space:nowrap}
-#notes .hot{background:#7d1709f2;border-left-color:#fff}#notes .hot svg,#notes .hot span{color:#fff}
-@media(max-width:740px){#notes .then+.then{display:none}}
+/* The co-driver: one short call, a sign and its distance, only when it is near */
+#notes{margin-top:.5vh}#notes[hidden]{display:none}
+#notes .call{display:flex;align-items:center;gap:.45em;padding:.26em .7em .26em .5em;background:#08121fc7;border-radius:4px;color:#fff;font:italic 900 clamp(18px,min(1.8vw,4.4vh),32px)/1 Race;font-variant-numeric:tabular-nums}
+#notes svg{display:block;width:1.6em;height:1.6em;color:var(--y)}#notes .tight svg{color:#ffb52e}#notes span{font:600 .72em/1 Road;letter-spacing:.06em}
+#notes i{display:block;margin:0 0 0 .1em;padding-left:.5em;border-left:1px solid #ffffff4d}#notes i svg{width:.95em;height:.95em;color:#ffffffc7}
+/* Off the road: an arrow to it and how far it is. It stands where the co-driver's call stands on the road. A tap puts the car back. */
+#road{pointer-events:auto;transition:none;display:flex;align-items:center;gap:.5em;min-height:44px;margin-top:.5vh;padding:0 .85em 0 .6em;border:0;border-radius:4px;background:#08121fc7;color:#fff;font:italic 900 clamp(16px,min(1.5vw,3.9vh),27px)/1 Race;font-variant-numeric:tabular-nums;letter-spacing:.01em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#road[hidden],body.selecting #road,body.paused #road{display:none}#road svg{display:block;width:1.35em;height:1.35em;fill:var(--y);flex:none}
+#road b{font:inherit}#road.lost{background:var(--y);color:#101a06}#road.lost svg{fill:#101a06}#road:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#notes .hot{background:#8c1a0af2}#notes .hot svg{color:#fff}

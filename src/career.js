@@ -61,10 +61,10 @@ const plural=(n,w)=>n+' '+w+(n===1?'':'s')
 function sights(id){const list=Roads.SPANS[id]||[],t=list.filter(q=>q.tunnel).length,b=list.length-t;return [t&&plural(t,'tunnel'),b&&plural(b,'bridge')].filter(Boolean).join(' · ')}
 // The three ways to play. Village Mode is Drive X as it always was; Road Rush is the open highway with its traffic; Rally leaves the asphalt.
 // Every one of them remembers its own road, race, rivals, laps, time of day and traffic.
-const SETUP=['course','mode','difficulty','laps','daytime','crowd'],WORLDS=[
- {name:'Road Rush',say:'Open highway, fast traffic',few:'Highway traffic',roads:[4,0,1,2,3],modes:[4,1,2,5,6,7,8,9,0,3],start:['4','4','1','1','1','2']},
- {name:'Village Mode',say:'Lake, forest and quiet roads',few:'Lakes and forest',roads:[0,1,2,3],modes:[3,0,1,2],start:['0','3','1','1','2','1']},
- {name:'Rally',say:'Stones, mud, water and snow',few:'Mud, stones, snow',roads:[6,5],modes:[10,0,1,2,3],start:['6','10','1','1','0','0']}]
+const SETUP=['course','mode','difficulty','laps','daytime','crowd','range'],WORLDS=[
+ {name:'Road Rush',say:'Open highway, fast traffic',few:'Highway traffic',roads:[4,0,1,2,3],modes:[4,1,2,5,6,7,8,9,0,3],start:['4','4','1','1','1','2','0']},
+ {name:'Village Mode',say:'Lake, forest and quiet roads',few:'Lakes and forest',roads:[0,1,2,3],modes:[3,0,1,2],start:['0','3','1','1','2','1','0']},
+ {name:'Rally',say:'Stones, mud, water and snow',few:'Mud, stones, snow',roads:[6,5],modes:[10,0,1,2,3],start:['6','10','1','1','0','0','0']}]
 let world=1,setups=WORLDS.map(q=>[...q.start]),lent=false // lent: a level has put its own road and race into the lists
 const read=()=>SETUP.map(k=>$(k).value),write=q=>SETUP.forEach((k,i)=>$(k).value=q[i]),fits=(q,c,m)=>q.roads.includes(+c)&&q.modes.includes(+m)
 function keep(){const q=read();if(!fits(WORLDS[world],q[0],q[1])){let n=WORLDS.findIndex(o=>fits(o,q[0],q[1]));if(n<0)n=WORLDS.findIndex(o=>o.roads.includes(+q[0]));world=n}
@@ -72,7 +72,7 @@ function keep(){const q=read();if(!fits(WORLDS[world],q[0],q[1])){let n=WORLDS.f
 function enter(i){world=i;write(setups[i]);Save.set('modes',{world,setups});settings()}
 function restore(){
  const q=Save.get('modes',null),old=Save.get('setup',null)
- if(q?.setups?.length===3){world=clamp(q.world|0,0,2);q.setups.forEach((o,i)=>{if(o?.length===6&&WORLDS[i].roads.includes(+o[0]))setups[i]=o.map(String)})}
+ if(q?.setups?.length===3){world=clamp(q.world|0,0,2);q.setups.forEach((o,i)=>{if(o?.length>=6&&WORLDS[i].roads.includes(+o[0]))setups[i]=setups[i].map((q,j)=>String(o[j]??q))})}
  else if(old?.length>=4){const n=WORLDS.findIndex(o=>o.roads[0]===+old[0]||fits(o,old[0],old[1]));if(n>=0){world=n;setups[n]=setups[n].map((v,i)=>String(old[i]??v))}} // saves from before there were three
  write(setups[world])}
 // ---- pages: home, garage, levels, tune (customize), and the two lists behind home: race (the roads) and mode (the kinds of race) ----
@@ -92,9 +92,10 @@ function draw(){
  Scenery.night(run&&atNight());Scenery.use(run?+$('course').value:l.road)
  $('ticket').innerHTML=run?ticket():'Level '+(pick+1)+'<span>'+courseNames[l.road]+(l.night?' by night':'')+'</span>'
  $('plateChip').getContext('2d').drawImage(plateMaterial?.map.image||$('plateChip'),0,0,$('plateChip').width,$('plateChip').height)
- if(where==='levels')drawLevels();else if(where==='race')drawRoads();else if(where==='mode')drawModes();else if(where==='home')Deck.draw();else if(where==='garage')Deck.cars()}
+ if(where==='levels')drawLevels();else if(where==='race')drawRoads();else if(where==='mode')drawModes();else if(where==='home')Deck.draw();else if(where==='garage')Deck.cars()
+ Fits.draw()}
 // What a press on START leads to, in words
-function ticket(){const id=+$('course').value,m=+$('mode').value,loop=Roads.LOOP[id];return MODES[m][0]+'<span>'+courseNames[id]+(atNight()?' by night':evening()?', day to night':'')+(m===3?'':m===6?' · as far as you can':m===9?' · 3 minutes at most':m===8?' · 1.0 km':m>3?' · '+(Roads.LENGTHS[id]*(loop?Math.max(1,Math.round(3300/Roads.LENGTHS[id])):1)/1000).toFixed(1)+' km':loop?' · '+$('laps').value+($('laps').value==='1'?' lap':' laps'):' · '+(Roads.LENGTHS[id]/1000).toFixed(1)+' km')+'</span>'}
+function ticket(){const id=+$('course').value,m=+$('mode').value,loop=Roads.LOOP[id];return MODES[m][0]+'<span>'+courseNames[id]+(atNight()?' by night':evening()?', day to night':'')+(m===3?(id<4&&$('range').value==='1'?' · anywhere':''):m===6?' · as far as you can':m===9?' · 3 minutes at most':m===8?' · 1.0 km':m>3?' · '+(Roads.LENGTHS[id]*(loop?Math.max(1,Math.round(3300/Roads.LENGTHS[id])):1)/1000).toFixed(1)+' km':loop?' · '+$('laps').value+($('laps').value==='1'?' lap':' laps'):' · '+(Roads.LENGTHS[id]/1000).toFixed(1)+' km')+'</span>'}
 function drawLevels(){
  const box=$('routeInfo'),keep=$('shop').querySelector('.summary').scrollTop
  box.innerHTML='<div class=eyebrow>'+rank(total())+' · ★ '+total()+' / '+LEVELS.length*3+'</div><div id=levels></div>'
@@ -128,7 +129,7 @@ const row=(name,key,list)=>'<div class=pickRow><span>'+name+'</span><div role=gr
 function wire(box){const pane=box.closest('.summary'),bar=box.querySelector('.picks');if(pane&&bar){bar.style.setProperty('--under',getComputedStyle(pane).paddingBottom);const show=()=>{const on=box.querySelector('#levels [aria-pressed=true]');if(!on)return;const a=on.getBoundingClientRect(),b=pane.getBoundingClientRect(),low=bar.getBoundingClientRect().top;if(a.bottom>low)pane.scrollTop+=a.bottom-low+8;else if(a.top<b.top+4)pane.scrollTop-=b.top-a.top+(box.querySelector('#levels').firstChild.getBoundingClientRect().top===a.top?40:8)};show();requestAnimationFrame(show)}for(const b of box.querySelectorAll('.pickRow button'))b.onclick=()=>{$(b.dataset.key).value=b.dataset.v;settings()}}
 function drawModes(){
  const m=+$('mode').value,id=+$('course').value,box=$('routeInfo'),keep=$('shop').querySelector('.summary').scrollTop
- box.innerHTML='<div class=eyebrow>'+WORLDS[world].name.toUpperCase()+'</div><div id=levels></div><div class=picks>'+(m===3?row('TRAFFIC','crowd',[[0,'None'],[1,'Light'],[2,'Busy']]):'')+(m===1||m===2||m===9||m===10?row('LEVEL','difficulty',DIFFICULTY.map((n,i)=>[i,n])):'')+(Roads.LOOP[id]&&m<3?row('LAPS','laps',[1,2,3,4,5].map(n=>[n,n])):'')+'</div>'
+ box.innerHTML='<div class=eyebrow>'+WORLDS[world].name.toUpperCase()+'</div><div id=levels></div><div class=picks>'+(m===3?(id<4?row('WHERE','range',[[0,'On the road'],[1,'Anywhere']]):'')+row('TRAFFIC','crowd',[[0,'None'],[1,'Light'],[2,'Busy']]):'')+(m===1||m===2||m===9||m===10?row('LEVEL','difficulty',DIFFICULTY.map((n,i)=>[i,n])):'')+(Roads.LOOP[id]&&m<3?row('LAPS','laps',[1,2,3,4,5].map(n=>[n,n])):'')+'</div>'
  WORLDS[world].modes.forEach(i=>{const [name,text,d,few]=MODES[i],b=document.createElement('button');b.type='button';b.className='road kind';b.setAttribute('aria-pressed',i===m)
   b.innerHTML='<svg viewBox="0 0 24 24" fill=none stroke="'+(i===m?'#daff39':'#83e9ff')+'" stroke-width=1.700 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="'+d+'"/></svg><strong>'+name+'</strong><span>'+short(few,text)+'</span>';b.onclick=()=>{if(i===3&&m!==3&&world===1&&!atNight())$('daytime').value='2';$('mode').value=i;settings()};$('levels').append(b)})
  wire(box)
@@ -168,7 +169,7 @@ function status(){
  const l=LEVELS[live],a=l.at
  if(l.goal==='time'){const n=t<=a[2]?3:t<=a[1]?2:t<=a[0]?1:0;return n?'★'.repeat(n)+'  '+clock(a[n-1]):'TIME IS UP · FINISH ANYWAY'}
  if(l.goal==='clean')return 'RAIL TOUCHES  '+hits+' / '+a[0];if(l.goal==='speed')return 'TOP  '+Math.round(topKmh)+' / '+a[topKmh>=a[1]?2:topKmh>=a[0]?1:0]+' KM/H';return ''}
-return {page,back,enter,ticket,freeDrive,WORLDS,MODES,get world(){return world},setup:i=>setups[i],get choosing(){return choosing(where)},draw,arm,begin,finish,goNext,status,fit,stars,open,owns,total,rank,goal,get where(){return where},get live(){return live},set pick(i){pick=i},restore}
+return {page,back,enter,ticket,freeDrive,WORLDS,MODES,get world(){return world},setup:i=>setups[i],get choosing(){return choosing(where)},draw,arm,begin,finish,goNext,status,fit,stars,open,owns,total,rank,goal,get where(){return where},get live(){return live},get pick(){return pick},set pick(i){pick=i},restore}
 })()
 // Perk forces while driving: returns extra push in m/s²
 function perkPush(dt,gas,brake){

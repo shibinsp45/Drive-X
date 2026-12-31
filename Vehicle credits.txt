@@ -39,3 +39,6 @@ Changed: spot lamps turned to the front, bumper, grille, fog lamps and towing ey
 https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f
 CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 Changed: fewer triangles, new materials without textures, panels that faced inwards turned round, wheels made to turn, dashboard and screens drawn for this game.
+
+Village jeep ("Mahindra Jeep")
+Made for this game with code (src/models/jeep.mjs): body, canvas, wheels, interior and dashboard. No other model was used, so no licence is needed. Not made or approved by Mahindra; it carries no badge.

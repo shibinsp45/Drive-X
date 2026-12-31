@@ -45,7 +45,7 @@ function frame(dt){
  const bite=clamp((abs(lateral-1.36*spin)-1.5)/4,0,1)*clamp(v/7,0,1),soft=Ride.on(),snowy=courseId===5,ice=snowy?Frost.onLake(s):0,wetHere=courseId===6&&Trail.water(s,w)>.3,on=(state===1||Finale.burn)&&!reverse&&(bite>.05||soft&&ice<.5&&v>1)&&!Ride.air&&!wetHere
  for(let k=0;k<2;k++){
   if(!on){last[k]=null;continue}
-  wheel.set((k?1:-1)*cars[choice].marks[0],0,cars[choice].marks[1]);car.localToWorld(wheel);wheel.y=height(s)+.035+(soft?Turf().surf(w+(k?1:-1)*cars[choice].marks[0],s)+(ice>.5?.01:snowy?-.012:-.004):wheel.y-car.position.y)
+  wheel.set((k?1:-1)*cars[choice].marks[0],0,cars[choice].marks[1]);car.localToWorld(wheel);wheel.y=Wild.loose?Wild.wheels(-cars[choice].marks[1],(k?1:-1)*cars[choice].marks[0])+.035:height(s)+.035+(soft?Turf().surf(w+(k?1:-1)*cars[choice].marks[0],s)+(ice>.5?.01:snowy?-.012:-.004):wheel.y-car.position.y)
   const before=last[k];if(before&&before.distanceTo(wheel)<(soft?.7:.34))continue
   if(before&&before.distanceTo(wheel)<4){
    near.subVectors(wheel,before).normalize();const x=-near.z*.12,z=near.x*.12,i=at*12;at=(at+1)%MARKS
@@ -86,7 +86,7 @@ let turn=0,lift=.10,k=0,rest=0;const eye=new V,look=new V,q=new T.Quaternion,m=n
 const can=()=>view===0||view===2||view===3
 function by(dx,dy){turn=turnBy(turn,-dx*Math.max(.0036,5/innerWidth));lift=clamp(lift+dy*.0045,.02,1.0);rest=0;if(abs(turn)>.5)Save.set('swung',true)}
 // The camera stays inside the rails: beyond them are rocks, houses and water
-function inside(point){const b=angle(s),o=p(s,0),off=(point.x-o.x)*cos(b)+(point.z-o.z)*sin(b),far=room()+1.35,cut=clamp(off,-far,far)-off;if(cut){point.x+=cos(b)*cut;point.z+=sin(b)*cut}return point}
+function inside(point){if(Wild.loose)return point;const b=angle(s),o=p(s,0),off=(point.x-o.x)*cos(b)+(point.z-o.z)*sin(b),far=room()+1.35,cut=clamp(off,-far,far)-off;if(cut){point.x+=cos(b)*cut;point.z+=sin(b)*cut}return point}
 function frame(cam,dir,far,dt){
  if(!can()||garage||Finale.on){turn=k=0;return}
  const held=drag&&drag[3];if(!held&&v>1.5&&(rest+=dt)>1.2){turn*=Math.exp(-dt*3.2);lift+=(.10-lift)*(1-Math.exp(-dt*3));if(abs(turn)<.012)turn=0}

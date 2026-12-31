@@ -21,10 +21,10 @@ const V0=new V
 function spot(sign,z=null,y=null){if(sign)V0.set(sign*.93,y??.42+r()*.26,z??-1.75+r()*3.3);else V0.set((r()-.5)*1.5,y??.40+r()*.3,-2.18);return car.localToWorld(V0)}
 function spark(sign,power,glow){
  const o=spot(sign),a=angle(s)+yaw,fx=sin(a),fz=-cos(a),rx=cos(a),rz=sin(a),b=bits[next=(next+1)%N],along=v*(.45+.60*r()),off=sign?-sign*(.4+r()*2.6)*power:(r()-.5)*5
- Object.assign(b,{age:0,life:glow?.07:.22+r()*.62,x:o.x,y:o.y,z:o.z,vx:glow?fx*v:fx*along+rx*off,vy:glow?0:(-.2+r()*4.4)*power,vz:glow?fz*v:fz*along+rz*off,wide:glow?.42+.3*r():.006+r()*.009,glow,floor:height(s)+.03});live=true}
+ Object.assign(b,{age:0,life:glow?.07:.22+r()*.62,x:o.x,y:o.y,z:o.z,vx:glow?fx*v:fx*along+rx*off,vy:glow?0:(-.2+r()*4.4)*power,vz:glow?fz*v:fz*along+rz*off,wide:glow?.42+.3*r():.006+r()*.009,glow,floor:height(s)+Wild.up+.03});live=true}
 function chip(sign,power,colour,big=1){
  const o=spot(sign),a=angle(s)+yaw,fx=sin(a),fz=-cos(a),rx=cos(a),rz=sin(a),i=nextChip=(nextChip+1)%K,along=v*(.35+.5*r()),off=(sign?-sign*(.2+r()*1.8):(r()-.5)*4)*power
- Object.assign(lot[i],{age:0,life:1.4+r()*1.2,x:o.x,y:o.y,z:o.z,vx:fx*along+rx*off,vy:(.8+r()*2.8)*power,vz:fz*along+rz*off,size:(.012+r()*.030)*big,spin:6+r()*20,turn:r()*6,floor:height(s)+.03});chips.setColorAt(i,tint.set(colour));chips.instanceColor.needsUpdate=true;liveChips=true}
+ Object.assign(lot[i],{age:0,life:1.4+r()*1.2,x:o.x,y:o.y,z:o.z,vx:fx*along+rx*off,vy:(.8+r()*2.8)*power,vz:fz*along+rz*off,size:(.012+r()*.030)*big,spin:6+r()*20,turn:r()*6,floor:height(s)+Wild.up+.03});chips.setColorAt(i,tint.set(colour));chips.instanceColor.needsUpdate=true;liveChips=true}
 // ---- the marks on the car: coat[1] left, coat[2] right. x how much · y how high · z where along the car · w how long ----
 function scratch(sign,much,z=.1,long=2.1){const q=coat[sign<0?1:2];if(q.x<.02)q.set(0,.50+.06*r(),z,long*.6);q.x=Math.min(1,q.x+much);q.z+=(z-q.z)*.25;q.w=Math.min(2.3,q.w+much*long*.5)}
 // ---- what is on this side of the road? a rail or a wall gives sparks, a bank only earth and leaves ----
@@ -38,6 +38,13 @@ function wall(sign,speed,first){
   if(!FEW||k>.3)for(let i=0;i<2+k*9;i++)chip(sign,.6+k*.6,metal?(r()<.6?paint():'#1a1c20'):r()<.5?'#4a5a22':'#6b5a45',metal?1:1.3)
   if(!Ride.on())scratch(sign,.16+k*.34,sign*0+.2-1.2*r(),1.2+k)
   crash(k*(metal?1:.55),metal)}}
+// against a trunk, a rock or a wall of a house, out on the land
+function knock(sign,speed,kind){
+ const k=clamp(speed/11,.12,1),wood=kind==='wood';if(!wood)for(let i=0;i<(FEW?6:20)*k;i++)spark(sign,.5+k*.7,i<1)
+ for(let i=0;i<3+k*(FEW?7:14);i++)chip(sign,.5+k*.8,wood?['#5b4632','#3c2e20','#4a5a22','#7a6546'][i%4]:[paint(),'#8d8a84','#1a1c20','#6d6a66'][i%4],wood?1.6:1)
+ if(sign)scratch(sign,.10+k*.25,.6-r()*1.4,1);sway[sign?3:2]+=(sign||1)*k*1.0;crash(.25+k*.75,!wood);Spray.burst(6+speed*3,clamp(speed/9,.4,1.1))}
+// a thin pole or a board breaks off its post
+function snap(k){for(let i=0;i<3;i++)chip(0,.5+k*.5,['#e8542a','#f4f6f8','#6d5640'][i],.8);sway[3]+=(r()-.5)*.25*k;crash(.10+.16*k,false)}
 // against another car: sign 0 is the front
 let since=0
 function bump(sign,speed){
@@ -70,5 +77,5 @@ function frame(dt){
   g.instanceCount=n;A.needsUpdate=B.needsUpdate=true;R.getDrawingBufferSize(m.uniforms.size.value);sparks.visible=n>0}
  if(liveChips){liveChips=false;lot.forEach((b,i)=>{b.age+=dt;const k=b.age/b.life;if(k>=1){chips.setMatrixAt(i,M.makeScale(0,0,0));return}liveChips=true;b.vy-=9.81*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;if(b.y<b.floor&&b.vy<0){b.y=b.floor;b.vy*=-.35;b.vx*=.55;b.vz*=.55;b.spin*=.5}b.turn+=b.spin*dt;const z=b.size*Math.min(1,(1-k)*5);chips.setMatrixAt(i,M.compose(P.set(b.x,b.y,b.z),Q.setFromEuler(E.set(b.turn,b.turn*.7,i)),Z.set(z,z*.35,z*1.3)))});chips.instanceMatrix.needsUpdate=true;chips.visible=liveChips}}
 function clear(){for(const b of bits)b.age=9;for(const b of lot)b.age=9;live=liveChips=false;g.instanceCount=0;sparks.visible=chips.visible=false;coat[1].set(0,0,0,0);coat[2].set(0,0,0,0);level=owed=0;scrapeSound(0)}
-return {wall,bump,frame,clear,scratch}
+return {wall,bump,knock,snap,frame,clear,scratch}
 })()

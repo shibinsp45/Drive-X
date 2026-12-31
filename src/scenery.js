@@ -72,15 +72,15 @@ const step=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
 // with headlands and islands further out. The road corridor always stays clear.
 let field=null
 function hills(id,level){
- const CELL=15,road=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9
+ const CELL=15,soft=Country.on,road=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9
  for(let m=circuit?0:-60;m<L+(circuit?0:100);m+=6){const q=points[m],a=angle(m);road.push(q.x,q.z,q.y,sin(a),-cos(a),m);x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);z0=Math.min(z0,q.z);z1=Math.max(z1,q.z)}
  x0-=780;x1+=780;z0-=780;z1+=780
- const nx=Math.ceil((x1-x0)/CELL)+1,nz=Math.ceil((z1-z0)/CELL)+1,n=nx*nz,H=new Float32Array(n),D=new Float32Array(n),n6=road.length
+ const nx=Math.ceil((x1-x0)/CELL)+1,nz=Math.ceil((z1-z0)/CELL)+1,n=nx*nz,H=new Float32Array(n),D=new Float32Array(n),M=new Float32Array(n),n6=road.length
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
-  const x=x0+i*CELL,z=z0+j*CELL;let best=1e12,b=0,sw=0,sy=0,ss=0
-  for(let k=0;k<n6;k+=6){const dx=x-road[k],dz=z-road[k+1],d2=dx*dx+dz*dz;if(d2<best){best=d2;b=k}const w=1/((d2+400)*(d2+400));sw+=w;sy+=w*road[k+2]}
-  const d=Math.sqrt(best),y=d<70?road[b+2]:road[b+2]+(sy/sw-road[b+2])*step(70,220,d),m=road[b+5]
-  const lat=((x-road[b])*-road[b+4]+(z-road[b+1])*road[b+3])/Math.max(d,1),left=1-step(-.35,.35,lat)
+  const x=x0+i*CELL,z=z0+j*CELL;let best=1e12,b=0,sw=0,sy=0,sl=0
+  for(let k=0;k<n6;k+=6){const dx=x-road[k],dz=z-road[k+1],d2=dx*dx+dz*dz;if(d2<best){best=d2;b=k}const w=1/((d2+400)*(d2+400));sw+=w;sy+=w*road[k+2];if(soft)sl+=w*Math.sign(dz*road[k+3]-dx*road[k+4])}
+  const d=Math.sqrt(best),y=soft?road[b+2]+(sy/sw-road[b+2])*step(24,70,d):d<70?road[b+2]:road[b+2]+(sy/sw-road[b+2])*step(70,220,d),m=road[b+5]
+  let lat=((x-road[b])*-road[b+4]+(z-road[b+1])*road[b+3])/Math.max(d,1);if(soft)lat+=(sl/sw-lat)*step(24,64,d);const left=soft?1-step(-.7,.7,lat):1-step(-.35,.35,lat)
   const verge=y+1+(24+10*sin(m/60))*(Math.min(d,44)-10)/34
   const big=fbm(x/520+id*9,z/520,4),peak=ridged(x/430+3,z/430+id*7,5)
   let up=verge+(d<44?(d-40)*.32:1.3+20*(1-Math.exp((44-d)/60)))+step(60,330,d)*(id===2?46:92)*Math.max(0,peak*1.5+big-.72)
@@ -89,14 +89,14 @@ function hills(id,level){
   const isle=(big*.8+peak*.75-(id===1?.70:.74))*(id===2?150:240)
   let down=level-34+(isle>0?34+isle*step(id===1?95:230,id===1?210:430,d):34*Math.exp(isle/26))*step(id===1?80:190,id===1?150:330,d)
   down+=(level-36-down)*step(560,740,d)
-  if(d<70)down=Math.min(down,y-14-d*.4)
+  if(soft)up=down=Country.land(id,d,y,big,peak,left,level,down);else if(d<70)down=Math.min(down,y-14-d*.4)
   const jag=(fbm(x/52,z/52,3)-.47)*96*step(38,95,d),over=Roads.mass(id,m+jag*.5),cut=Roads.gorge(id,m+jag)
   if(over>0){const crest=y+30+34*(peak-.35)+10*(ridged(x/95,z/95,3)-.45),shut=Roads.at(id,m,6)?.open?0:1,e=step(36,62,d)
    up+=Math.max(0,crest+18*step(60,170,d)-up)*over*e;const spur=crest+(level-36-crest)*step(70,330,d);down+=Math.max(0,spur-down)*over*e*shut}
   if(cut>0){const bed=level-15-9*big;up+=Math.min(0,bed+(d>70?(d-70)*.30:0)-up)*cut*(1-step(120,420,d))+cut*step(48,90,d)*(1-step(200,420,d))*34*(ridged(x/74+4,z/74,3)-.40);down+=Math.min(0,bed-down)*cut*(1-step(170,460,d))}
   if(id===4)up=down=level-36 // open water all round
   if(id>4)up=down=(id===5?Frost:Trail).land(id,x,z,d,lat,m,y,big,peak)
-  const k=j*nx+i;H[k]=down+(up-down)*left;D[k]=d*(left>.5?-1:1)}
+  const k=j*nx+i;H[k]=down+(up-down)*left;D[k]=d*(left>.5?-1:1);M[k]=m}
  // normals and a soft sun shadow, computed once
  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),lit=new Float32Array(n),S0=new V(...MOOD[id].sun).normalize()
  const at=(x,z)=>{const u=Math.min(nx-1.001,Math.max(0,(x-x0)/CELL)),v=Math.min(nz-1.001,Math.max(0,(z-z0)/CELL)),i=u|0,j=v|0,f=u-i,g=v-j,k=j*nx+i;return (H[k]*(1-f)+H[k+1]*f)*(1-g)+(H[k+nx]*(1-f)+H[k+nx+1]*f)*g}
@@ -111,7 +111,7 @@ function hills(id,level){
  const half=new Uint16Array(n);for(let k=0;k<n;k++)half[k]=T.DataUtils.toHalfFloat(H[k])
  field?.tex.dispose()
  const tex=new T.DataTexture(half,nx,nz,T.RedFormat,T.HalfFloatType);tex.minFilter=tex.magFilter=T.LinearFilter;tex.needsUpdate=true
- field={id,at,D,H,nx,nz,x0,z0,CELL,tex,box:new T.Vector4(x0-CELL/2,z0-CELL/2,1/(nx*CELL),1/(nz*CELL))}
+ field={id,at,D,H,M,nx,nz,x0,z0,CELL,tex,box:new T.Vector4(x0-CELL/2,z0-CELL/2,1/(nx*CELL),1/(nz*CELL))}
  const m=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...uni,soil:{value:soil},rock:{value:cliff},level:{value:level}},
   vertexShader:'attribute float lit;varying vec3 wp,n;varying float sh;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;n=normal;sh=lit;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}',
   fragmentShader:PANO+HAZE+`
@@ -185,16 +185,16 @@ function forest(id,level){
  const {at,D,H,nx,nz,x0,z0,CELL}=field,cells=new Map();let q=9001+id;const r=()=>(q=q*16807%2147483647)/2147483647
  if(id===4||id===5)return
  const many=(SMALL?5000:13000)*(id===6?1.9:1),M=new T.Matrix4,P=new V,Q=new T.Quaternion,Z=new V
- function plant(x,y,z,h){const k=id===6?(r()<.12?3:Math.floor(r()*3)):r()<(id===2?.42:.14)?3:Math.floor(r()*3);if(k===3&&id<6)h*=.72;if(id===6)h*=1.05
-  M.compose(P.set(x,y-.5,z),Q,Z.set(h*(k===3||id===6?.80:.64)*(.85+.3*r()),h,k+1));const c=Math.floor(x/300)+':'+Math.floor(z/300);if(!cells.has(c))cells.set(c,[]);cells.get(c).push(M.clone())}
+ function plant(x,y,z,h,far){const k=id===6?(r()<.12?3:Math.floor(r()*3)):r()<(id===2?.42:.14)?3:Math.floor(r()*3);if(k===3&&id<6)h*=.72;if(id===6)h*=1.05
+  M.compose(P.set(x,y-.5,z),Q,Z.set(h*(k===3||id===6?.80:.64)*(.85+.3*r()),h,k+1));const c=Math.floor(x/300)+':'+Math.floor(z/300);if(!cells.has(c))cells.set(c,[]);cells.get(c).push(M.clone());if((id===6||Country.on)&&far)Wild.far(x,z,.10+.02*h,cells.get(c),k)}
  for(let i=0,got=0;i<many*12&&got<many;i++){
   const u=r()*(nx-2),v=r()*(nz-2),k=(v|0)*nx+(u|0),d=D[k],x=x0+u*CELL,z=z0+v*CELL,y=at(x,z)
-  if(y<level+3||(d<0?d>-50:d<70)||y>snowAt+20+40*r())continue
+  if(y<level+3||(Country.on?abs(d)<47:d<0?d>-50:d<70)||y>snowAt+20+40*r())continue
   const slope=Math.hypot(H[k+1]-H[k],H[k+nx]-H[k])/CELL;if(slope>(id===6?1.4:1.05)||r()>(id===6?Math.exp(-abs(d)/260)*1.5:1.12-abs(d)/900))continue;if(id===6&&abs(d)<260&&Trail.open(x,z))continue
   if(fbm(x/140+40,z/140,3)+.10*r()<(id===2?.45:id===6?.12:.30))continue
-  plant(x,y,z,9+r()*10);got++}
+  plant(x,y,z,9+r()*10,abs(d)<390);got++}
  // the bare upper verge between the roadside trees and the hills
- if(id<5)for(let m=circuit?0:-40;m<L;m+=id===2?4.2:2.1){const d=25+r()*21,a=angle(m);if(!id&&m>985&&m<2100&&d<33)continue;if(fbm(m/38,d/30+5,2)<(id===2?.40:.27)||Roads.at(id,m,14)||id===3&&m>2100&&m<3700&&r()<.6)continue
+ if(id<5&&!Country.on)for(let m=circuit?0:-40;m<L;m+=id===2?4.2:2.1){const d=25+r()*21,a=angle(m);if(!id&&m>985&&m<2100&&d<33)continue;if(fbm(m/38,d/30+5,2)<(id===2?.40:.27)||Roads.at(id,m,14)||id===3&&m>2100&&m<3700&&r()<.6)continue
   const o=p(m,-d,1+(d-10)/34*(24+10*sin(m/60)));plant(o.x,o.y,o.z,8+r()*8)}
  for(const {q,h} of covers)for(let m=q.from+3;m<q.to-2;m+=1.1){const u=q.open?-10-52*r():(r()<.5?-1:1)*(5+58*r()),o=p(m,u);if(fbm(o.x/40,o.z/40,2)<.33||height(m)>snowAt-34&&r()<.7)continue;plant(o.x,h(m,u)-.4,o.z,8+r()*10)}
  const mat=new T.ShaderMaterial({uniforms:{...uni,leaf:{value:id===6?Verdure.far.tex:sprites}},alphaToCoverage:true,side:T.DoubleSide,
@@ -209,7 +209,7 @@ function forest(id,level){
   gl_FragColor=vec4(col,a);
   #include <colorspace_fragment>
   }`})
- for(const list of cells.values()){const o=new T.InstancedMesh(quad,mat,list.length);list.forEach((m,i)=>o.setMatrixAt(i,m));o.computeBoundingSphere();o.boundingSphere.radius+=12;o.matrixAutoUpdate=false;o.userData.reach=1500;o.userData.mirror=0;S.add(o)}}
+ for(const list of cells.values()){const o=new T.InstancedMesh(quad,mat,list.length);list.forEach((m,i)=>o.setMatrixAt(i,m));o.computeBoundingSphere();o.boundingSphere.radius+=12;o.matrixAutoUpdate=false;o.userData.reach=1500;o.userData.mirror=0;S.add(o);Wild.raised(list,o)}}
 
 // ---- water: mirrors the panorama and the 3D hills, with moving ripples and sun glitter ----
 const ripples=(()=>{const n=256,h=new Float32Array(n*n),d=new Uint8Array(n*n*4),t=new T.DataTexture(d,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4
